@@ -14,7 +14,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 : "${URU_URL:?}" "${URU_CLIENT_ID:?}" "${URU_CLIENT_SECRET:?}"
 
 # shellcheck disable=SC2086 # the arguments are meant to split
-run $DOCKER_NETWORK_ARGS -v "$root:/repo:ro" \
+run ${DOCKER_NETWORK_ARGS:-} -v "$root:/repo:ro" \
 	-e URU_URL -e URU_CLIENT_ID -e URU_CLIENT_SECRET \
 	"$composer_image" sh -c '
 		cp -r /repo /tmp/sdk &&
