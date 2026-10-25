@@ -40,6 +40,7 @@ rm composer.json.bak
 
 scripts/validate.sh
 scripts/test-deprecations.sh
+scripts/test.sh 8.1
 scripts/test.sh
 
 # The entry goes above the newest older one, or at the end of the file.
