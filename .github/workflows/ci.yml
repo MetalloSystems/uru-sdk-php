@@ -25,5 +25,7 @@ jobs:
           fi
       - name: Validate
         run: scripts/validate.sh
+      - name: Test deprecations and the changelog
+        run: scripts/test-deprecations.sh
       - name: Test the hand-written layer
         run: scripts/test.sh

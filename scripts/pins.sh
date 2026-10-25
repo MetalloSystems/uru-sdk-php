@@ -6,6 +6,8 @@
 # in scripts/templates/php is a copy of this generator version's: moving the
 # pin means re-copying it.
 generator=openapitools/openapi-generator-cli:v7.17.0@sha256:868b97eb4e5080d2cdfd5b3eeaa4d52e4bbb7c56f14e234b08b0b0bc4f38a78f
+# Writes the changelog of an SDK release from two specs.
+oasdiff_image=tufin/oasdiff:v1.33.0@sha256:6263a96dd2ef0726c54e21fea9b8e1607eac4841add0079324b424c1f52b819c
 composer_image=composer:2.10.3@sha256:b6dcd72ca98fa19d0e5b8476de179859704891fad06dd9e0b96833d4c430a5fc
 
 # An SDK version is a Uru release version: MAJOR.MINOR.PATCH, or a release
