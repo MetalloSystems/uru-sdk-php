@@ -1,0 +1,29 @@
+# Releases the SDK when Uru pushes a new spec: spec/VERSION names the version.
+# scripts/release.sh regenerates, stamps, validates, tests, commits and tags,
+# and pushes without forcing. A version that already has its tag is a no-op.
+name: release
+
+on:
+  push:
+    branches: [main, "release/**"]
+    paths: ["spec/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/release.sh
