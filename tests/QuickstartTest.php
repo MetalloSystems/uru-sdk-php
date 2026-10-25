@@ -15,7 +15,10 @@ final class QuickstartTest extends TestCase
 
     protected function setUp(): void
     {
-        $port = $this->port = random_int(20000, 60000);
+        // The system picks a free port; it is closed again for the built-in server to take.
+        $probe = stream_socket_server('tcp://127.0.0.1:0');
+        $port = $this->port = (int) substr(strrchr(stream_socket_get_name($probe, false), ':'), 1);
+        fclose($probe);
         $this->server = proc_open(
             [PHP_BINARY, '-S', "127.0.0.1:$port", __DIR__ . '/fake-uru-router.php'],
             [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
