@@ -25,5 +25,15 @@ jobs:
           fi
       - name: Validate
         run: scripts/validate.sh
-      - name: Test the hand-written layer
-        run: scripts/test.sh
+      - name: Test deprecations and the changelog
+        run: scripts/test-deprecations.sh
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["latest", "8.1"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the hand-written layer on PHP ${{ matrix.php }}
+        run: scripts/test.sh ${{ matrix.php }}

@@ -23,7 +23,6 @@ version=$(cat spec/VERSION)
 check_version "$version"
 tag=v$version
 base=${version%%-*}
-line=${base%.*}
 
 if [ "$version" = 0.0.0 ]; then
 	echo "spec/VERSION is the placeholder 0.0.0: nothing to release"
@@ -40,15 +39,26 @@ sed -i.bak "s/^    \"version\": \".*\",/    \"version\": \"$version\",/" compose
 rm composer.json.bak
 
 scripts/validate.sh
+scripts/test-deprecations.sh
+scripts/test.sh 8.1
 scripts/test.sh
 
-# The heading goes above the newest older one, or at the end of the file.
+# The entry goes above the newest older one, or at the end of the file.
 if ! grep -q "^## $version\$" CHANGELOG.md; then
-	awk -v v="$version" -v l="$line" '
-		BEGIN { entry = "## " v "\n\nBuilt from the Uru " l " release line.\n" }
-		/^## / && !done { print entry; done = 1 }
+	mkdir -p build
+	work=$(mktemp -d build/release.XXXXXX)
+	trap 'rm -rf "$work"' EXIT
+	previous=$(scripts/previous-version.sh "$version")
+	if [ -n "$previous" ]; then
+		git show "v$previous:spec/openapi.json" >"$work/previous-spec.json"
+		scripts/changelog.sh "$version" spec/openapi.json "$previous" "$work/previous-spec.json" >"$work/entry.md"
+	else
+		scripts/changelog.sh "$version" spec/openapi.json >"$work/entry.md"
+	fi
+	awk -v entry="$work/entry.md" '
+		/^## / && !done { while ((getline l < entry) > 0) print l; print ""; done = 1 }
 		{ print }
-		END { if (!done) printf "\n%s", entry }' CHANGELOG.md >CHANGELOG.md.new
+		END { if (!done) { print ""; while ((getline l < entry) > 0) print l } }' CHANGELOG.md >CHANGELOG.md.new
 	mv CHANGELOG.md.new CHANGELOG.md
 fi
 

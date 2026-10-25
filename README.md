@@ -64,6 +64,12 @@ The layer in `Uru\Sdk`:
 
 Every exception extends `Uru\Sdk\Exception\UruException`, with `getStatus()`, `getMessage()` and `getBody()`. `UnauthorizedException` (401), `UnlicensedException` (402), `ForbiddenException` (403), `NotFoundException` (404), `ConflictException` (409), `InvalidException` (422) and `LockedException` (423) say what went wrong. Other failures, 400 and 5xx, are a plain `UruException`. `TaskFailedException` has the failed task in `getTask()`. A task still running after its timeout throws a plain `UruException` without a status.
 
+## Supported Uru versions
+
+Each release states in its CHANGELOG entry the Uru versions it supports. Until Uru 2 that is the release line the SDK was built from (for example Uru 0.6.x). From Uru 2 on it is the two newest Uru majors, N and N-1. An SDK release follows every Uru release, patches of a supported line included.
+
+An endpoint or field that Uru deprecates is flagged in this SDK: its method carries a `@deprecated` tag, which IDEs and static analysers report, and the CHANGELOG entry lists it under Deprecations. It stays for at least one more release before it is removed. The CHANGELOG entry of each release lists what changed in the API since the previous one, so reading the entries between two versions shows what changed between them.
+
 ## Generated, not edited
 
 `lib/` is generated from `spec/openapi.json` by `scripts/generate.sh` and is never edited by hand. Everything else here is hand-written. Uru pushes a new spec on each of its releases, and this repository then regenerates, tests, commits and tags its own code. See CONTRIBUTING.md.
