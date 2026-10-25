@@ -21,9 +21,10 @@ if [ $# -eq 2 ]; then
 	out=$(cd "$2" && pwd)
 fi
 
-gen=$root/build/generated
-rm -rf "$gen"
-mkdir -p "$gen"
+# A directory of its own, so two runs in one checkout never share files.
+mkdir -p "$root/build"
+gen=$(mktemp -d "$root/build/generated.XXXXXX")
+trap 'rm -rf "$gen"' EXIT
 run -v "$spec:/spec/openapi.json:ro" \
 	-v "$root/scripts/templates/php:/templates:ro" \
 	-v "$gen:/out" \
@@ -34,4 +35,3 @@ run -v "$spec:/spec/openapi.json:ro" \
 rm -rf "$out/lib"
 mv "$gen/lib" "$out/lib"
 cp "$gen/composer.json" "$root/build/generator-composer.json"
-rm -rf "$gen"

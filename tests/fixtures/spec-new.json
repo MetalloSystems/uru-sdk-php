@@ -118,6 +118,30 @@
           }
         }
       }
+    },
+    "/gadgets": {
+      "get": {
+        "operationId": "ListGadgets",
+        "summary": "List gadgets",
+        "description": "Returns every gadget.",
+        "tags": [
+          "gadgets"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThingEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": true,
+        "x-sunset": "2027-01-01"
+      }
     }
   },
   "components": {

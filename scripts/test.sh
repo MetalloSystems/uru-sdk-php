@@ -24,7 +24,7 @@ latest)
 	work=$root/build/php81
 	rm -rf "$work"
 	mkdir -p "$work"
-	tar -C "$root" --exclude=./build --exclude=./vendor -cf - . | tar -C "$work" -xf -
+	tar -C "$root" --exclude=./build --exclude=./vendor --exclude=./composer.lock -cf - . | tar -C "$work" -xf -
 	run -v "$work:/work" "$composer_image" sh -c '
 		cd /work &&
 		composer config platform.php 8.1.0 &&

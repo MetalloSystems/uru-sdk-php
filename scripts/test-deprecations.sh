@@ -14,24 +14,27 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# The previous release of a version: release candidates sort below their final
-# release, and by number.
+# The release a version is compared with: a final release with the previous final
+# release, a release candidate with the newest release of any kind below it.
+# Release candidates sort below their final release, and by number.
 (
 	cd "$tmp"
 	git init -q
 	git -c commit.gpgsign=false -c user.name=test -c user.email=test@example.com commit -q --allow-empty -m test
-	for v in 0.5.0 0.6.0-rc.2 0.6.0-rc.10 0.6.0-rc.1; do git -c tag.gpgsign=false tag "v$v"; done
+	for v in 0.5.0 0.5.1 0.6.0-rc.2 0.6.0-rc.10 0.6.0-rc.1; do git -c tag.gpgsign=false tag "v$v"; done
 )
 previous() {
 	got=$(cd "$tmp" && "$root/scripts/previous-version.sh" "$1")
 	[ "$got" = "$2" ] || fail "the release before $1 is '$got', want '$2'"
 }
-previous 0.6.0 0.6.0-rc.10
+previous 0.6.0 0.5.1
 previous 0.6.0-rc.10 0.6.0-rc.2
 previous 0.6.0-rc.2 0.6.0-rc.1
-previous 0.6.0-rc.1 0.5.0
+previous 0.6.0-rc.1 0.5.1
+previous 0.5.1 0.5.0
 previous 0.5.0 ""
-previous 0.7.0 0.6.0-rc.10
+previous 0.7.0 0.5.1
+previous 0.7.0-rc.1 0.6.0-rc.10
 
 # The CHANGELOG entry.
 fixtures=$root/tests/fixtures
@@ -43,6 +46,7 @@ has "Supports: Uru 0.6.x."
 has "### Deprecations"
 has '- `GET /things`: endpoint deprecated'
 has '- `GET /things`: response property `data/legacy` deprecated'
+has '- `GET /gadgets`: endpoint deprecated with sunset date `2027-01-01`'
 has "### API changes since 0.5.0"
 has "#### GET /widgets"
 has "- endpoint added"
@@ -50,6 +54,9 @@ printf '%s\n' "$entry" | grep -Fq "Info" && fail "the entry has oasdiff's Info f
 same=$("$root/scripts/changelog.sh" 0.6.1 "$fixtures/spec-new.json" 0.6.0 "$fixtures/spec-new.json")
 printf '%s\n' "$same" | grep -Fqx "No API changes." || fail "the same spec twice should say: No API changes."
 printf '%s\n' "$same" | grep -Fq "### Deprecations" && fail "the same spec twice has Deprecations"
+sed 's/Fixture API/Fixture API renamed/' "$fixtures/spec-new.json" >"$tmp/spec-renamed.json"
+renamed=$("$root/scripts/changelog.sh" 0.6.1 "$tmp/spec-renamed.json" 0.6.0 "$fixtures/spec-new.json")
+printf '%s\n' "$renamed" | grep -Fqx "No API changes." || fail "specs that differ without an API change should say: No API changes."
 first=$("$root/scripts/changelog.sh" 0.6.0 "$fixtures/spec-new.json")
 printf '%s\n' "$first" | grep -Fqx "First release of this SDK." || fail "the first release should say so"
 major=$("$root/scripts/changelog.sh" 2.1.0 "$fixtures/spec-new.json")

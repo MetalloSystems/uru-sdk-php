@@ -46,14 +46,16 @@ scripts/test.sh
 # The entry goes above the newest older one, or at the end of the file.
 if ! grep -q "^## $version\$" CHANGELOG.md; then
 	mkdir -p build
+	work=$(mktemp -d build/release.XXXXXX)
+	trap 'rm -rf "$work"' EXIT
 	previous=$(scripts/previous-version.sh "$version")
 	if [ -n "$previous" ]; then
-		git show "v$previous:spec/openapi.json" >build/previous-spec.json
-		scripts/changelog.sh "$version" spec/openapi.json "$previous" build/previous-spec.json >build/entry.md
+		git show "v$previous:spec/openapi.json" >"$work/previous-spec.json"
+		scripts/changelog.sh "$version" spec/openapi.json "$previous" "$work/previous-spec.json" >"$work/entry.md"
 	else
-		scripts/changelog.sh "$version" spec/openapi.json >build/entry.md
+		scripts/changelog.sh "$version" spec/openapi.json >"$work/entry.md"
 	fi
-	awk -v entry=build/entry.md '
+	awk -v entry="$work/entry.md" '
 		/^## / && !done { while ((getline l < entry) > 0) print l; print ""; done = 1 }
 		{ print }
 		END { if (!done) { print ""; while ((getline l < entry) > 0) print l } }' CHANGELOG.md >CHANGELOG.md.new

@@ -1,7 +1,10 @@
 #!/bin/sh
-# Prints the newest released version below <version> among the tags reachable from
-# HEAD, or nothing when there is none. A release candidate sorts below its final
-# release, and its number sorts as a number (rc.10 above rc.2).
+# Prints the release a version is compared with in its CHANGELOG entry, among the
+# tags reachable from HEAD, or nothing when there is none: for a final release the
+# newest final release below it, so its entry covers everything since, release
+# candidates included, and for a release candidate the newest release of any kind
+# below it. A release candidate sorts below its final release, and its number sorts
+# as a number (rc.10 above rc.2).
 #
 #   scripts/previous-version.sh <version>
 set -eu
@@ -17,11 +20,16 @@ below() {
 }
 
 current=$(key "$1")
+finals_only=1
+case $1 in *-rc.*) finals_only= ;; esac
 best=
 bestkey=
 for tag in $(git tag --merged HEAD --list 'v*'); do
 	version=${tag#v}
 	printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$' || continue
+	if [ -n "$finals_only" ]; then
+		case $version in *-rc.*) continue ;; esac
+	fi
 	k=$(key "$version")
 	below "$k" "$current" || continue
 	if [ -z "$bestkey" ] || below "$bestkey" "$k"; then

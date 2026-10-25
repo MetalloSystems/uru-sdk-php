@@ -33,9 +33,10 @@ if [ $# -eq 2 ]; then
 	exit 0
 fi
 previous=$3
-work=$root/build/changelog
-rm -rf "$work"
-mkdir -p "$work"
+# A directory of its own, so two runs in one checkout never share files.
+mkdir -p "$root/build"
+work=$(mktemp -d "$root/build/changelog.XXXXXX")
+trap 'rm -rf "$work"' EXIT
 cp "$spec" "$work/new.json"
 cp "$4" "$work/old.json"
 run -v "$work:/s:ro" "$oasdiff_image" changelog /s/old.json /s/new.json -f markdown >"$work/oasdiff.md"
@@ -50,10 +51,11 @@ awk '
 	{ if (pending) print ""; pending = 0; started = 1; sub(/^- +/, "- "); print }
 ' "$work/oasdiff.md" >"$work/body.md"
 
-# What the diff marks deprecated, with its endpoint.
+# What the diff marks deprecated, with its endpoint: "endpoint deprecated", "endpoint
+# deprecated with sunset date ...", "response property ... deprecated".
 awk '
 	/^#### / { endpoint = substr($0, 6) }
-	/deprecated$/ { line = $0; sub(/^- +/, "", line); print "- `" endpoint "`: " line }
+	/^- / && /deprecated/ { line = $0; sub(/^- +/, "", line); print "- `" endpoint "`: " line }
 ' "$work/body.md" >"$work/deprecations.md"
 if [ -s "$work/deprecations.md" ]; then
 	printf '\n### Deprecations\n\n'
@@ -61,7 +63,7 @@ if [ -s "$work/deprecations.md" ]; then
 fi
 
 printf '\n### API changes since %s\n\n' "$previous"
-if grep -q "^No changes detected" "$work/body.md"; then
+if grep -Eq "^No changes (detected|to report)" "$work/body.md"; then
 	echo "No API changes."
 else
 	cat "$work/body.md"
