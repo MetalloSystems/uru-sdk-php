@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is generated from the Uru API specification and pushed here on every Uru release. A change made here is overwritten by the next release, so pull requests are not accepted.
+Pull requests are not accepted. This SDK is offered as is: its client is generated from the Uru API specification, so a change made to the generated code is overwritten by the next release, and the rest is maintained by Metallo Systems.
 
-- Found a bug, or want a change to the SDK? Open an issue in the Uru repository: https://github.com/MetalloSystems/uru/issues
-- Say which SDK (PHP) and which version you use.
+- Found a bug, or want a change? Open an issue in this repository's GitHub Issues: https://github.com/MetalloSystems/uru-sdk-php/issues
+- Say which SDK version you use (PHP) and which Uru version it talks to.
