@@ -15,26 +15,46 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # The release a version is compared with: a final release with the previous final
-# release, a release candidate with the newest release of any kind below it.
-# Release candidates sort below their final release, and by number.
-(
-	cd "$tmp"
-	git init -q
-	git -c commit.gpgsign=false -c user.name=test -c user.email=test@example.com commit -q --allow-empty -m test
-	for v in 0.5.0 0.5.1 0.6.0-rc.2 0.6.0-rc.10 0.6.0-rc.1; do git -c tag.gpgsign=false tag "v$v"; done
-)
-previous() {
-	got=$(cd "$tmp" && "$root/scripts/previous-version.sh" "$1")
-	[ "$got" = "$2" ] || fail "the release before $1 is '$got', want '$2'"
+# release, or with the earliest release when it is the first final, a release
+# candidate with the newest release of any kind below it. Release candidates sort
+# below their final release, and by number.
+history() {
+	name=$1
+	shift
+	mkdir "$tmp/$name"
+	(
+		cd "$tmp/$name"
+		git init -q
+		git -c commit.gpgsign=false -c user.name=test -c user.email=test@example.com commit -q --allow-empty -m test
+		for v in "$@"; do git -c tag.gpgsign=false tag "v$v"; done
+	)
 }
-previous 0.6.0 0.5.1
-previous 0.6.0-rc.10 0.6.0-rc.2
-previous 0.6.0-rc.2 0.6.0-rc.1
-previous 0.6.0-rc.1 0.5.1
-previous 0.5.1 0.5.0
-previous 0.5.0 ""
-previous 0.7.0 0.5.1
-previous 0.7.0-rc.1 0.6.0-rc.10
+previous() {
+	got=$(cd "$tmp/$1" && "$root/scripts/previous-version.sh" "$2")
+	[ "$got" = "$3" ] || fail "in $1 the release before $2 is '$got', want '$3'"
+}
+history mixed 0.5.0 0.5.1 0.6.0-rc.2 0.6.0-rc.10 0.6.0-rc.1
+previous mixed 0.6.0 0.5.1
+previous mixed 0.6.0-rc.10 0.6.0-rc.2
+previous mixed 0.6.0-rc.2 0.6.0-rc.1
+previous mixed 0.6.0-rc.1 0.5.1
+previous mixed 0.5.1 0.5.0
+previous mixed 0.5.0 ""
+previous mixed 0.7.0 0.5.1
+previous mixed 0.7.0-rc.1 0.6.0-rc.10
+history rcs 0.6.0-rc.1 0.6.0-rc.2
+previous rcs 0.6.0 0.6.0-rc.1
+previous rcs 0.6.0-rc.2 0.6.0-rc.1
+previous rcs 0.6.0-rc.1 ""
+history rcs-then-final 0.6.0-rc.1 0.6.0-rc.2 0.6.0
+previous rcs-then-final 0.7.0 0.6.0
+previous rcs-then-final 0.7.0-rc.1 0.6.0
+previous rcs-then-final 0.6.0 0.6.0-rc.1
+history final-rc-final 0.5.0 0.6.0-rc.1 0.6.0
+previous final-rc-final 0.6.0 0.5.0
+previous final-rc-final 0.7.0 0.6.0
+history none
+previous none 0.6.0 ""
 
 # The CHANGELOG entry.
 fixtures=$root/tests/fixtures
@@ -57,6 +77,17 @@ printf '%s\n' "$same" | grep -Fq "### Deprecations" && fail "the same spec twice
 sed 's/Fixture API/Fixture API renamed/' "$fixtures/spec-new.json" >"$tmp/spec-renamed.json"
 renamed=$("$root/scripts/changelog.sh" 0.6.1 "$tmp/spec-renamed.json" 0.6.0 "$fixtures/spec-new.json")
 printf '%s\n' "$renamed" | grep -Fqx "No API changes." || fail "specs that differ without an API change should say: No API changes."
+# A first final after release candidates: everything since the first of them, and
+# what that one already deprecated.
+first_final=$("$root/scripts/changelog.sh" 0.6.0 "$fixtures/spec-new.json" 0.6.0-rc.1 "$fixtures/spec-old.json")
+printf '%s\n' "$first_final" | grep -Fqx "### API changes since 0.6.0-rc.1" || fail "a first final should compare with the first rc"
+printf '%s\n' "$first_final" | grep -Fqx '#### GET /widgets' || fail "a first final should list what changed since the first rc"
+already=$("$root/scripts/changelog.sh" 0.6.0 "$fixtures/spec-new.json" 0.6.0-rc.1 "$fixtures/spec-new.json")
+printf '%s\n' "$already" | grep -Fqx -- '- `GET /things`: endpoint deprecated, already in 0.6.0-rc.1' || fail "a first final should list what the first rc already deprecated"
+printf '%s\n' "$already" | grep -Fqx -- '- `GET /gadgets`: endpoint deprecated with sunset date `2027-01-01`, already in 0.6.0-rc.1' || fail "a first final should list a sunset deprecation of the first rc"
+printf '%s\n' "$already" | grep -Fqx "No API changes." || fail "the same spec as the first rc should say: No API changes."
+rc=$("$root/scripts/changelog.sh" 0.6.0-rc.2 "$fixtures/spec-new.json" 0.6.0-rc.1 "$fixtures/spec-new.json")
+printf '%s\n' "$rc" | grep -Fq "already in" && fail "a release candidate lists what the previous one already deprecated"
 first=$("$root/scripts/changelog.sh" 0.6.0 "$fixtures/spec-new.json")
 printf '%s\n' "$first" | grep -Fqx "First release of this SDK." || fail "the first release should say so"
 major=$("$root/scripts/changelog.sh" 2.1.0 "$fixtures/spec-new.json")

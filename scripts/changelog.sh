@@ -39,24 +39,48 @@ work=$(mktemp -d "$root/build/changelog.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 cp "$spec" "$work/new.json"
 cp "$4" "$work/old.json"
-run -v "$work:/s:ro" "$oasdiff_image" changelog /s/old.json /s/new.json -f markdown >"$work/oasdiff.md"
 
-# oasdiff's own title and its Info footer are noise here. Its endpoint headings
-# move down a level to sit under ours, and blank lines at its ends and doubled go.
-awk '
-	/^## Info/ { skip = 1 }
-	skip || /^# / || /^## API Changes/ { next }
-	/^### / { sub(/^### /, "#### ") }
-	NF == 0 { if (started) pending = 1; next }
-	{ if (pending) print ""; pending = 0; started = 1; sub(/^- +/, "- "); print }
-' "$work/oasdiff.md" >"$work/body.md"
+# What changed from one spec to another, as markdown. oasdiff's own title and its
+# Info footer are noise here. Its endpoint headings move down a level to sit under
+# ours, and blank lines at its ends and doubled go.
+changes() {
+	run -v "$work:/s:ro" "$oasdiff_image" changelog "/s/$1" "/s/$2" -f markdown | awk '
+		/^## Info/ { skip = 1 }
+		skip || /^# / || /^## API Changes/ { next }
+		/^### / { sub(/^### /, "#### ") }
+		NF == 0 { if (started) pending = 1; next }
+		{ if (pending) print ""; pending = 0; started = 1; sub(/^- +/, "- "); print }
+	'
+}
 
-# What the diff marks deprecated, with its endpoint: "endpoint deprecated", "endpoint
-# deprecated with sunset date ...", "response property ... deprecated".
-awk '
-	/^#### / { endpoint = substr($0, 6) }
-	/^- / && /deprecated/ { line = $0; sub(/^- +/, "", line); print "- `" endpoint "`: " line }
-' "$work/body.md" >"$work/deprecations.md"
+# What a list of changes marks deprecated, with its endpoint: "endpoint deprecated",
+# "endpoint deprecated with sunset date ...", "response property ... deprecated".
+deprecations() {
+	awk -v suffix="$2" '
+		/^#### / { endpoint = substr($0, 6) }
+		/^- / && /deprecated/ { line = $0; sub(/^- +/, "", line); print "- `" endpoint "`: " line suffix }
+	' "$1"
+}
+
+changes old.json new.json >"$work/body.md"
+deprecations "$work/body.md" "" >"$work/deprecations.md"
+
+# A first final release is compared with a release candidate. What that one already
+# deprecated is no change since it, so it would never be listed: oasdiff lists it
+# when the same spec is compared with a copy that has no deprecations.
+case $version in
+*-rc.*) ;;
+*)
+	case $previous in
+	*-rc.*)
+		sed 's/"deprecated": true/"deprecated": false/g' "$work/old.json" >"$work/old-plain.json"
+		changes old-plain.json old.json >"$work/already.md"
+		deprecations "$work/already.md" ", already in $previous" >>"$work/deprecations.md"
+		;;
+	esac
+	;;
+esac
+
 if [ -s "$work/deprecations.md" ]; then
 	printf '\n### Deprecations\n\n'
 	cat "$work/deprecations.md"
