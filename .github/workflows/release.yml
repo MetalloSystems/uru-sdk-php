@@ -7,6 +7,8 @@ on:
   push:
     branches: [main, "release/**"]
     paths: ["spec/**"]
+  # A rerun by hand, for example after a failed build.
+  workflow_dispatch:
 
 permissions:
   contents: write
