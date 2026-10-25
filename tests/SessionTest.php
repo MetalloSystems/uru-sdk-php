@@ -360,7 +360,11 @@ final class SessionTest extends TestCase
     public function testPaginateGivesUpOnAServerThatIgnoresOffset(): void
     {
         $server = new FakeServer();
-        $server->routes['GET /api/v1/vms'] = FakeServer::envelope([['uuid' => 'a', 'name' => 'x'], ['uuid' => 'b', 'name' => 'y']]);
+        $asked = 0;
+        $server->routes['GET /api/v1/vms'] = function () use (&$asked) {
+            $this->assertLessThan(50, ++$asked, 'paginate kept asking a server that ignores offset');
+            return FakeServer::envelope([['uuid' => 'a', 'name' => 'x'], ['uuid' => 'b', 'name' => 'y']]);
+        };
         $pages = $this->listVms($this->connect($server), 2);
         try {
             iterator_to_array($pages, false);
