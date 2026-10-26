@@ -93,6 +93,62 @@ printf '%s\n' "$first" | grep -Fqx "First release of this SDK." || fail "the fir
 major=$("$root/scripts/changelog.sh" 2.1.0 "$fixtures/spec-new.json")
 printf '%s\n' "$major" | grep -Fqx "Supports: Uru 2.x and 1.x." || fail "from Uru 2 an SDK supports N and N-1"
 
+# The notes of a GitHub Release: one version's CHANGELOG entry, from its heading to the
+# next, and the gh command of each kind of release, in a repository of its own.
+mkdir "$tmp/notes"
+cat >"$tmp/notes/CHANGELOG.md" <<'MD'
+# Changelog
+
+Intro.
+
+## 0.6.0
+
+Built from the Uru 0.6 release line.
+
+### Deprecations
+
+- one
+
+## 0.6.0-rc.1
+
+First.
+
+## 0.5.1
+
+Patch.
+MD
+entry_of() { "$root/scripts/changelog-entry.sh" "$1" "$tmp/notes/CHANGELOG.md"; }
+[ "$(entry_of 0.6.0)" = "Built from the Uru 0.6 release line.
+
+### Deprecations
+
+- one" ] || fail "the entry of 0.6.0 is wrong: $(entry_of 0.6.0)"
+[ "$(entry_of 0.6.0-rc.1)" = "First." ] || fail "the entry of 0.6.0-rc.1 is wrong"
+[ "$(entry_of 0.5.1)" = "Patch." ] || fail "the last entry is wrong"
+if "$root/scripts/changelog-entry.sh" 0.9.9 "$tmp/notes/CHANGELOG.md" 2>/dev/null; then fail "a version without an entry should fail"; fi
+
+repo=$tmp/release-repo
+mkdir "$repo"
+cp -R "$root/scripts" "$repo/scripts"
+cp "$tmp/notes/CHANGELOG.md" "$repo/CHANGELOG.md"
+(
+	cd "$repo"
+	git init -q -b main
+	git add -A
+	git -c commit.gpgsign=false -c user.name=test -c user.email=test@example.com commit -q -m main
+	git -c tag.gpgsign=false tag v0.6.0
+	git -c tag.gpgsign=false tag v0.6.0-rc.1
+	git update-ref refs/remotes/origin/main HEAD
+	git checkout -q -b release/0.5
+	git -c commit.gpgsign=false -c user.name=test -c user.email=test@example.com commit -q --allow-empty -m patch
+	git -c tag.gpgsign=false tag v0.5.1
+)
+gh_command() { (cd "$repo" && URU_SDK_DRY_RUN=1 scripts/github-release.sh "$1" | grep '^dry run: gh'); }
+[ "$(gh_command 0.6.0)" = "dry run: gh release create v0.6.0 --title v0.6.0 --notes-file <the CHANGELOG entry of 0.6.0> --verify-tag" ] || fail "the release of a version on main is wrong: $(gh_command 0.6.0)"
+[ "$(gh_command 0.6.0-rc.1)" = "dry run: gh release create v0.6.0-rc.1 --title v0.6.0-rc.1 --notes-file <the CHANGELOG entry of 0.6.0-rc.1> --verify-tag --prerelease" ] || fail "the release of a candidate is wrong: $(gh_command 0.6.0-rc.1)"
+[ "$(gh_command 0.5.1)" = "dry run: gh release create v0.5.1 --title v0.5.1 --notes-file <the CHANGELOG entry of 0.5.1> --verify-tag --latest=false" ] || fail "the release of a patch of an older line is wrong: $(gh_command 0.5.1)"
+(cd "$repo" && URU_SDK_DRY_RUN=1 scripts/github-release.sh 0.6.0) | grep -Fqx -- "- one" || fail "the notes lack the entry"
+
 # The generated client: a deprecated operation and property carry @deprecated, the
 # others do not.
 "$root/scripts/generate.sh" "$fixtures/spec-new.json" "$tmp/out"

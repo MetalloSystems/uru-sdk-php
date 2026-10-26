@@ -2,15 +2,16 @@
 # Releases the SDK for the version in spec/VERSION: regenerates lib/ from
 # spec/openapi.json, stamps the version into composer.json, validates, runs the
 # unit tests, adds a CHANGELOG heading, commits all of it as "SDK <version>",
-# tags v<version> on that commit and pushes both. Never forces a push.
+# tags v<version> on that commit and pushes both, then creates its GitHub Release
+# (scripts/github-release.sh). Never forces a push.
 #
 #   scripts/release.sh
 #
-# A version that already has its tag is a no-op, and so is the placeholder
-# version 0.0.0 the repository starts from. If validation or a test fails,
-# nothing is committed or tagged.
+# A version that already has its tag only gets its GitHub Release, if it has none,
+# so a rerun backfills it. The placeholder version 0.0.0 the repository starts from
+# releases nothing. If validation or a test fails, nothing is committed or tagged.
 #
-#   URU_SDK_DRY_RUN=1  commit and tag locally, push nothing
+#   URU_SDK_DRY_RUN=1  commit and tag locally, push nothing, print the gh command
 #
 # Needs docker and a checkout with its tags.
 set -eu
@@ -30,6 +31,7 @@ if [ "$version" = 0.0.0 ]; then
 fi
 if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
 	echo "$tag is already released: nothing to do"
+	scripts/github-release.sh "$version"
 	exit 0
 fi
 
@@ -72,6 +74,8 @@ echo "tag $tag -> $(git rev-parse --short "$tag^{commit}")"
 
 if [ "${URU_SDK_DRY_RUN:-}" = 1 ]; then
 	echo "dry run: nothing pushed"
+	scripts/github-release.sh "$version"
 	exit 0
 fi
 git push --atomic origin "HEAD:refs/heads/$(git rev-parse --abbrev-ref HEAD)" "refs/tags/$tag"
+scripts/github-release.sh "$version"
