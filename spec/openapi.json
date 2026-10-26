@@ -14930,7 +14930,7 @@
                     },
                     "401": {
                         "content": {
-                            "text/event-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -16552,17 +16552,18 @@
                 "responses": {
                     "200": {
                         "content": {
-                            "application/x-iso9660-image": {
+                            "application/octet-stream": {
                                 "schema": {
-                                    "type": "string"
+                                    "type": "string",
+                                    "format": "binary"
                                 }
                             }
                         },
-                        "description": "The seed ISO, as application/x-iso9660-image"
+                        "description": "The seed ISO, as application/octet-stream"
                     },
                     "400": {
                         "content": {
-                            "application/x-iso9660-image": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -16572,7 +16573,7 @@
                     },
                     "401": {
                         "content": {
-                            "application/x-iso9660-image": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -16582,7 +16583,7 @@
                     },
                     "402": {
                         "content": {
-                            "application/x-iso9660-image": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -16592,7 +16593,7 @@
                     },
                     "403": {
                         "content": {
-                            "application/x-iso9660-image": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -16602,7 +16603,7 @@
                     },
                     "422": {
                         "content": {
-                            "application/x-iso9660-image": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -16612,7 +16613,7 @@
                     },
                     "500": {
                         "content": {
-                            "application/x-iso9660-image": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -32280,7 +32281,8 @@
                         "content": {
                             "application/octet-stream": {
                                 "schema": {
-                                    "type": "string"
+                                    "type": "string",
+                                    "format": "binary"
                                 }
                             }
                         },
@@ -32288,7 +32290,7 @@
                     },
                     "400": {
                         "content": {
-                            "application/octet-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -32298,7 +32300,7 @@
                     },
                     "401": {
                         "content": {
-                            "application/octet-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -32308,7 +32310,7 @@
                     },
                     "403": {
                         "content": {
-                            "application/octet-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -32318,7 +32320,7 @@
                     },
                     "404": {
                         "content": {
-                            "application/octet-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -32328,7 +32330,7 @@
                     },
                     "409": {
                         "content": {
-                            "application/octet-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -32338,7 +32340,7 @@
                     },
                     "422": {
                         "content": {
-                            "application/octet-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -32348,7 +32350,7 @@
                     },
                     "500": {
                         "content": {
-                            "application/octet-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
@@ -32358,7 +32360,7 @@
                     },
                     "502": {
                         "content": {
-                            "application/octet-stream": {
+                            "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ErrorResponse"
                                 }
