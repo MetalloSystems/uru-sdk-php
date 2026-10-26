@@ -27,7 +27,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh --version | head -1
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           scripts/release.sh
