@@ -491,7 +491,7 @@ class InstallMediaApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \SplFileObject|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function createInstallSeedImage($create_install_seed_image_request, string $contentType = self::contentTypes['createInstallSeedImage'][0])
     {
@@ -509,7 +509,7 @@ class InstallMediaApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of string|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function createInstallSeedImageWithHttpInfo($create_install_seed_image_request, string $contentType = self::contentTypes['createInstallSeedImage'][0])
     {
@@ -541,7 +541,7 @@ class InstallMediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        'string',
+                        '\SplFileObject',
                         $request,
                         $response,
                     );
@@ -599,7 +599,7 @@ class InstallMediaApi
             }
 
             return $this->handleResponseWithDataType(
-                'string',
+                '\SplFileObject',
                 $request,
                 $response,
             );
@@ -608,7 +608,7 @@ class InstallMediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'string',
+                        '\SplFileObject',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -702,7 +702,7 @@ class InstallMediaApi
      */
     public function createInstallSeedImageAsyncWithHttpInfo($create_install_seed_image_request, string $contentType = self::contentTypes['createInstallSeedImage'][0])
     {
-        $returnType = 'string';
+        $returnType = '\SplFileObject';
         $request = $this->createInstallSeedImageRequest($create_install_seed_image_request, $contentType);
 
         return $this->client
@@ -773,7 +773,7 @@ class InstallMediaApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/x-iso9660-image', ],
+            ['application/octet-stream', 'application/json', ],
             $contentType,
             $multipart
         );

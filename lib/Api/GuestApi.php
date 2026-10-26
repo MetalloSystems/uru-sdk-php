@@ -1525,7 +1525,7 @@ class GuestApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \SplFileObject|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function guestDownloadFile($id, $uru_guest_credentials, $path, $include_system = null, string $contentType = self::contentTypes['guestDownloadFile'][0])
     {
@@ -1546,7 +1546,7 @@ class GuestApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of string|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function guestDownloadFileWithHttpInfo($id, $uru_guest_credentials, $path, $include_system = null, string $contentType = self::contentTypes['guestDownloadFile'][0])
     {
@@ -1578,7 +1578,7 @@ class GuestApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        'string',
+                        '\SplFileObject',
                         $request,
                         $response,
                     );
@@ -1648,7 +1648,7 @@ class GuestApi
             }
 
             return $this->handleResponseWithDataType(
-                'string',
+                '\SplFileObject',
                 $request,
                 $response,
             );
@@ -1657,7 +1657,7 @@ class GuestApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'string',
+                        '\SplFileObject',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1773,7 +1773,7 @@ class GuestApi
      */
     public function guestDownloadFileAsyncWithHttpInfo($id, $uru_guest_credentials, $path, $include_system = null, string $contentType = self::contentTypes['guestDownloadFile'][0])
     {
-        $returnType = 'string';
+        $returnType = '\SplFileObject';
         $request = $this->guestDownloadFileRequest($id, $uru_guest_credentials, $path, $include_system, $contentType);
 
         return $this->client
@@ -1892,7 +1892,7 @@ class GuestApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/octet-stream', ],
+            ['application/octet-stream', 'application/json', ],
             $contentType,
             $multipart
         );

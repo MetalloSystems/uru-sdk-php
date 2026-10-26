@@ -333,7 +333,7 @@ class EventsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['text/event-stream', ],
+            ['text/event-stream', 'application/json', ],
             $contentType,
             $multipart
         );
