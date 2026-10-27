@@ -2737,9 +2737,6 @@
                         ],
                         "type": "string"
                     },
-                    "support": {
-                        "$ref": "#/components/schemas/NodeSupportSummary"
-                    },
                     "system_model": {
                         "description": "The product name of the node's server, free text, e.g. \"ProLiant DL365 Gen10 Plus\". Empty as for cpu_model.",
                         "type": "string"
@@ -3034,12 +3031,16 @@
             },
             "NodeSupport": {
                 "properties": {
-                    "current": {
-                        "description": "False while the node is offline, so the state is its last word.",
-                        "type": "boolean"
+                    "company": {
+                        "description": "The customer Metallo listed the node for, by the Support Access code it was turned on with; empty until Metallo did.",
+                        "type": "string"
+                    },
+                    "error": {
+                        "description": "Why the node cannot reach Metallo, or why Metallo refused it; empty when nothing is wrong.",
+                        "type": "string"
                     },
                     "events": {
-                        "description": "The node's record, newest first, at most the last 200 events.",
+                        "description": "What happened since Support Access was turned on, newest first; empty while it is off, since the node's journal stays on the node.",
                         "items": {
                             "$ref": "#/components/schemas/SupportEvent"
                         },
@@ -3049,12 +3050,15 @@
                     "grant": {
                         "$ref": "#/components/schemas/SupportGrant"
                     },
-                    "reported_at": {
-                        "description": "When the node last reported a change; null if it never has.",
-                        "type": ["string", "null"]
+                    "metallo_connected": {
+                        "description": "Whether the node is connected to Metallo now.",
+                        "type": "boolean"
+                    },
+                    "pending": {
+                        "$ref": "#/components/schemas/SupportRequest"
                     },
                     "state": {
-                        "description": "off, or what Support Access is doing, as for NodeSupportSummary.",
+                        "description": "What Support Access is doing on the node: off, starting (it is being turned on), connecting (to Metallo), waiting (for a request), pending (a request waits for the customer's answer) or granted (a Metallo engineer may connect).",
                         "enum": [
                             "off",
                             "starting",
@@ -3067,34 +3071,6 @@
                     },
                     "window_end": {
                         "description": "When Support Access turns itself off; null while it is off.",
-                        "type": ["string", "null"]
-                    }
-                },
-                "type": "object"
-            },
-            "NodeSupportSummary": {
-                "description": "What Metallo Support Access is doing on the node. Omitted while it is off, and where nothing derived it.",
-                "properties": {
-                    "current": {
-                        "description": "False while the node is offline, so the state is its last word and a session may be going on unseen.",
-                        "type": "boolean"
-                    },
-                    "grant": {
-                        "$ref": "#/components/schemas/SupportGrant"
-                    },
-                    "state": {
-                        "description": "What Support Access is doing on the node: starting (the console is opening it), connecting (to Metallo), waiting (for a request), pending (a request waits for the customer at the console) or granted (a Metallo engineer may connect).",
-                        "enum": [
-                            "starting",
-                            "connecting",
-                            "waiting",
-                            "pending",
-                            "granted"
-                        ],
-                        "type": "string"
-                    },
-                    "window_end": {
-                        "description": "When Support Access turns itself off.",
                         "type": ["string", "null"]
                     }
                 },
@@ -4324,6 +4300,20 @@
                 },
                 "type": "object"
             },
+            "SupportAcceptRequest": {
+                "properties": {
+                    "duration_seconds": {
+                        "description": "How long the grant lasts, in seconds, at most what the engineer asked for. 0 keeps that.",
+                        "maximum": 86400,
+                        "minimum": 0,
+                        "type": "integer"
+                    },
+                    "sealed_root_password": {
+                        "$ref": "#/components/schemas/SupportSealedPassword"
+                    }
+                },
+                "type": "object"
+            },
             "SupportEvent": {
                 "properties": {
                     "actor": {
@@ -4354,12 +4344,8 @@
                         "description": "Why a window, grant or connection ended.",
                         "type": "string"
                     },
-                    "received_at": {
-                        "description": "When control received it.",
-                        "type": "string"
-                    },
                     "request": {
-                        "$ref": "#/components/schemas/SupportGrant"
+                        "$ref": "#/components/schemas/SupportRequest"
                     },
                     "seq": {
                         "description": "The event's place in the node's journal.",
@@ -4387,7 +4373,7 @@
                 "type": "object"
             },
             "SupportGrant": {
-                "description": "The request it concerns, when it concerns one.",
+                "description": "The accepted request while state is granted; null otherwise.",
                 "properties": {
                     "accepted_at": {
                         "description": "When the customer accepted, as an RFC 3339 timestamp.",
@@ -4431,6 +4417,99 @@
                     }
                 },
                 "type": ["object", "null"]
+            },
+            "SupportPasswordKey": {
+                "properties": {
+                    "expires_at": {
+                        "description": "When the node forgets the key unused: two minutes after it made it.",
+                        "type": "string"
+                    },
+                    "key_id": {
+                        "description": "Which of the node's keys this is, for the sealed password to name.",
+                        "type": "string"
+                    },
+                    "public_key": {
+                        "description": "The X25519 public key, 32 bytes, base64.",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "SupportRequest": {
+                "description": "The request it concerns, when it concerns one.",
+                "properties": {
+                    "accept_by": {
+                        "description": "When the request lapses unanswered, as an RFC 3339 timestamp.",
+                        "type": ["string", "null"]
+                    },
+                    "code": {
+                        "description": "The short code the console and the Customer Portal show for the request.",
+                        "type": "string"
+                    },
+                    "duration_seconds": {
+                        "description": "How long the engineer asked for, in seconds.",
+                        "type": "integer"
+                    },
+                    "engineer_email": {
+                        "description": "The engineer's Metallo email address.",
+                        "type": "string"
+                    },
+                    "engineer_name": {
+                        "description": "The Metallo support engineer the request is for.",
+                        "type": "string"
+                    },
+                    "reason": {
+                        "description": "Why the engineer asked, in their words.",
+                        "type": "string"
+                    },
+                    "request_id": {
+                        "description": "The request's id, as the Customer Portal names it.",
+                        "type": "string"
+                    },
+                    "ticket_key": {
+                        "description": "The support ticket the request is for, e.g. \"SUP-1234\".",
+                        "type": "string"
+                    },
+                    "ticket_requester": {
+                        "description": "Who opened the ticket.",
+                        "type": "string"
+                    }
+                },
+                "type": ["object", "null"]
+            },
+            "SupportSealedPassword": {
+                "description": "Root's password on the node, sealed for accepting this request for duration_seconds. The node opens and checks it.",
+                "properties": {
+                    "key_id": {
+                        "description": "The key_id of the SupportPasswordKey it was sealed to.",
+                        "maxLength": 64,
+                        "type": "string"
+                    },
+                    "sealed": {
+                        "description": "The encapsulated key followed by the ciphertext, base64: a password of at most 1024 bytes.",
+                        "maxLength": 1432,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "key_id",
+                    "sealed"
+                ],
+                "type": "object"
+            },
+            "SupportTurnOnRequest": {
+                "properties": {
+                    "sealed_root_password": {
+                        "$ref": "#/components/schemas/SupportSealedPassword"
+                    },
+                    "window_seconds": {
+                        "description": "How long Support Access stays on, in seconds: from an hour to a day.",
+                        "maximum": 86400,
+                        "minimum": 3600,
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
             },
             "Task": {
                 "properties": {
@@ -6966,6 +7045,14 @@
                 },
                 "type": "object"
             },
+            "SupportPasswordKeyEnvelope": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/SupportPasswordKey"
+                    }
+                },
+                "type": "object"
+            },
             "TaskEnvelope": {
                 "properties": {
                     "data": {
@@ -7503,6 +7590,28 @@
                 },
                 "required": [
                     "datastore_id",
+                    "name"
+                ],
+                "type": "object"
+            },
+            "createClusterBody": {
+                "properties": {
+                    "color": {
+                        "description": "A palette name such as red or teal-soft. Optional; empty uses the default.",
+                        "type": "string"
+                    },
+                    "description": {
+                        "description": "Free text about the cluster. Optional.",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "The cluster's display name, 1 to 64 characters and unique.",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                    }
+                },
+                "required": [
                     "name"
                 ],
                 "type": "object"
@@ -8761,6 +8870,10 @@
                         "description": "A palette name such as red or teal-soft. An empty string clears it. Omitted leaves it as it is.",
                         "type": "string"
                     },
+                    "description": {
+                        "description": "Free text about the cluster. An empty string clears it. Omitted leaves it as it is.",
+                        "type": "string"
+                    },
                     "name": {
                         "description": "The cluster's new display name, 1 to 64 characters and unique. Omitted leaves it as it is.",
                         "type": "string"
@@ -9762,9 +9875,204 @@
                 "tags": [
                     "clusters"
                 ]
+            },
+            "post": {
+                "description": "Fleet scope only, regardless of any cluster-scoped cluster.manage binding: adding a cluster to the deployment is a fleet-wide decision. Names are 1 to 64 characters, surrounding whitespace trimmed, and unique.",
+                "operationId": "CreateCluster",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/createClusterBody",
+                                "summary": "body",
+                                "description": "The cluster to create"
+                            }
+                        }
+                    },
+                    "description": "The cluster to create",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClusterEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Create cluster",
+                "tags": [
+                    "clusters"
+                ]
             }
         },
         "/clusters/{id}": {
+            "delete": {
+                "description": "Fleet scope only, regardless of any cluster-scoped cluster.manage binding. Refused with 409 while the cluster still holds nodes, networks, routers, uplinks, datastores, folders or reserved IPs, naming one kind that is still there (removing it and retrying may surface another); while it is the deployment's only cluster; and for the cluster this control process started with.",
+                "operationId": "DeleteCluster",
+                "parameters": [
+                    {
+                        "description": "Cluster UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Envelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Delete cluster",
+                "tags": [
+                    "clusters"
+                ]
+            },
             "get": {
                 "operationId": "GetCluster",
                 "parameters": [
@@ -9852,7 +10160,7 @@
                 ]
             },
             "patch": {
-                "description": "Changes the name, the color or both, and at least one is required. The bootstrap cluster starts out named after config's cluster_name, which only seeds it, and a rename survives restarts. Names are 1 to 64 characters, surrounding whitespace trimmed, and unique. A color is a palette name such as red or teal-soft, and an empty one clears it so the cluster falls back to its default.",
+                "description": "Changes the name, the color, the description or any combination of them, and at least one is required. The bootstrap cluster starts out named after config's cluster_name, which only seeds it, and a rename survives restarts. Names are 1 to 64 characters, surrounding whitespace trimmed, and unique. A color is a palette name such as red or teal-soft, and an empty one clears it so the cluster falls back to its default. An empty description clears it.",
                 "operationId": "UpdateCluster",
                 "parameters": [
                     {
@@ -19516,6 +19824,16 @@
                         },
                         "description": "Not Found"
                     },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
                     "500": {
                         "content": {
                             "application/json": {
@@ -19533,6 +19851,774 @@
                     }
                 ],
                 "summary": "Get a node's Support Access",
+                "tags": [
+                    "nodes"
+                ]
+            }
+        },
+        "/nodes/{id}/support/close": {
+            "post": {
+                "operationId": "TurnOffNodeSupport",
+                "parameters": [
+                    {
+                        "description": "Node UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NodeSupportEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Turn a node's Support Access off",
+                "tags": [
+                    "nodes"
+                ]
+            }
+        },
+        "/nodes/{id}/support/open": {
+            "post": {
+                "operationId": "TurnOnNodeSupport",
+                "parameters": [
+                    {
+                        "description": "Node UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object"
+                                    },
+                                    {
+                                        "$ref": "#/components/schemas/SupportTurnOnRequest",
+                                        "summary": "body",
+                                        "description": "How long, and root's password sealed for it"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "description": "How long, and root's password sealed for it",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NodeSupportEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "402": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Payment Required"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Turn a node's Support Access on",
+                "tags": [
+                    "nodes"
+                ]
+            }
+        },
+        "/nodes/{id}/support/password-key": {
+            "post": {
+                "operationId": "NewNodeSupportPasswordKey",
+                "parameters": [
+                    {
+                        "description": "Node UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SupportPasswordKeyEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Get a one-time key for a node's root password",
+                "tags": [
+                    "nodes"
+                ]
+            }
+        },
+        "/nodes/{id}/support/requests/{rid}/accept": {
+            "post": {
+                "operationId": "AcceptNodeSupportRequest",
+                "parameters": [
+                    {
+                        "description": "Node UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Request UUID",
+                        "in": "path",
+                        "name": "rid",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object"
+                                    },
+                                    {
+                                        "$ref": "#/components/schemas/SupportAcceptRequest",
+                                        "summary": "body",
+                                        "description": "How long, and root's password sealed for it"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "description": "How long, and root's password sealed for it",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NodeSupportEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Accept a Metallo engineer's request",
+                "tags": [
+                    "nodes"
+                ]
+            }
+        },
+        "/nodes/{id}/support/requests/{rid}/decline": {
+            "post": {
+                "operationId": "DeclineNodeSupportRequest",
+                "parameters": [
+                    {
+                        "description": "Node UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Request UUID",
+                        "in": "path",
+                        "name": "rid",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NodeSupportEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Decline a Metallo engineer's request",
+                "tags": [
+                    "nodes"
+                ]
+            }
+        },
+        "/nodes/{id}/support/requests/{rid}/end": {
+            "post": {
+                "operationId": "EndNodeSupportGrant",
+                "parameters": [
+                    {
+                        "description": "Node UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Request UUID",
+                        "in": "path",
+                        "name": "rid",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NodeSupportEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "End a Metallo engineer's grant",
                 "tags": [
                     "nodes"
                 ]
