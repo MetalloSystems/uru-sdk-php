@@ -55,10 +55,12 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'current' => 'bool',
+        'company' => 'string',
+        'error' => 'string',
         'events' => '\Uru\Sdk\V1\Model\SupportEvent[]',
         'grant' => '\Uru\Sdk\V1\Model\SupportGrant',
-        'reported_at' => 'string',
+        'metallo_connected' => 'bool',
+        'pending' => '\Uru\Sdk\V1\Model\SupportRequest',
         'state' => 'string',
         'window_end' => 'string'
     ];
@@ -71,10 +73,12 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'current' => null,
+        'company' => null,
+        'error' => null,
         'events' => null,
         'grant' => null,
-        'reported_at' => null,
+        'metallo_connected' => null,
+        'pending' => null,
         'state' => null,
         'window_end' => null
     ];
@@ -85,10 +89,12 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'current' => false,
+        'company' => false,
+        'error' => false,
         'events' => false,
         'grant' => false,
-        'reported_at' => true,
+        'metallo_connected' => false,
+        'pending' => false,
         'state' => false,
         'window_end' => true
     ];
@@ -179,10 +185,12 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'current' => 'current',
+        'company' => 'company',
+        'error' => 'error',
         'events' => 'events',
         'grant' => 'grant',
-        'reported_at' => 'reported_at',
+        'metallo_connected' => 'metallo_connected',
+        'pending' => 'pending',
         'state' => 'state',
         'window_end' => 'window_end'
     ];
@@ -193,10 +201,12 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'current' => 'setCurrent',
+        'company' => 'setCompany',
+        'error' => 'setError',
         'events' => 'setEvents',
         'grant' => 'setGrant',
-        'reported_at' => 'setReportedAt',
+        'metallo_connected' => 'setMetalloConnected',
+        'pending' => 'setPending',
         'state' => 'setState',
         'window_end' => 'setWindowEnd'
     ];
@@ -207,10 +217,12 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'current' => 'getCurrent',
+        'company' => 'getCompany',
+        'error' => 'getError',
         'events' => 'getEvents',
         'grant' => 'getGrant',
-        'reported_at' => 'getReportedAt',
+        'metallo_connected' => 'getMetalloConnected',
+        'pending' => 'getPending',
         'state' => 'getState',
         'window_end' => 'getWindowEnd'
     ];
@@ -295,10 +307,12 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('current', $data ?? [], null);
+        $this->setIfExists('company', $data ?? [], null);
+        $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('events', $data ?? [], null);
         $this->setIfExists('grant', $data ?? [], null);
-        $this->setIfExists('reported_at', $data ?? [], null);
+        $this->setIfExists('metallo_connected', $data ?? [], null);
+        $this->setIfExists('pending', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('window_end', $data ?? [], null);
     }
@@ -355,28 +369,55 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets current
+     * Gets company
      *
-     * @return bool|null
+     * @return string|null
      */
-    public function getCurrent()
+    public function getCompany()
     {
-        return $this->container['current'];
+        return $this->container['company'];
     }
 
     /**
-     * Sets current
+     * Sets company
      *
-     * @param bool|null $current False while the node is offline, so the state is its last word.
+     * @param string|null $company The customer Metallo listed the node for, by the Support Access code it was turned on with; empty until Metallo did.
      *
      * @return self
      */
-    public function setCurrent($current)
+    public function setCompany($company)
     {
-        if (is_null($current)) {
-            throw new \InvalidArgumentException('non-nullable current cannot be null');
+        if (is_null($company)) {
+            throw new \InvalidArgumentException('non-nullable company cannot be null');
         }
-        $this->container['current'] = $current;
+        $this->container['company'] = $company;
+
+        return $this;
+    }
+
+    /**
+     * Gets error
+     *
+     * @return string|null
+     */
+    public function getError()
+    {
+        return $this->container['error'];
+    }
+
+    /**
+     * Sets error
+     *
+     * @param string|null $error Why the node cannot reach Metallo, or why Metallo refused it; empty when nothing is wrong.
+     *
+     * @return self
+     */
+    public function setError($error)
+    {
+        if (is_null($error)) {
+            throw new \InvalidArgumentException('non-nullable error cannot be null');
+        }
+        $this->container['error'] = $error;
 
         return $this;
     }
@@ -394,7 +435,7 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets events
      *
-     * @param \Uru\Sdk\V1\Model\SupportEvent[]|null $events The node's record, newest first, at most the last 200 events.
+     * @param \Uru\Sdk\V1\Model\SupportEvent[]|null $events What happened since Support Access was turned on, newest first; empty while it is off, since the node's journal stays on the node.
      *
      * @return self
      */
@@ -438,35 +479,55 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets reported_at
+     * Gets metallo_connected
      *
-     * @return string|null
+     * @return bool|null
      */
-    public function getReportedAt()
+    public function getMetalloConnected()
     {
-        return $this->container['reported_at'];
+        return $this->container['metallo_connected'];
     }
 
     /**
-     * Sets reported_at
+     * Sets metallo_connected
      *
-     * @param string|null $reported_at When the node last reported a change; null if it never has.
+     * @param bool|null $metallo_connected Whether the node is connected to Metallo now.
      *
      * @return self
      */
-    public function setReportedAt($reported_at)
+    public function setMetalloConnected($metallo_connected)
     {
-        if (is_null($reported_at)) {
-            array_push($this->openAPINullablesSetToNull, 'reported_at');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('reported_at', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($metallo_connected)) {
+            throw new \InvalidArgumentException('non-nullable metallo_connected cannot be null');
         }
-        $this->container['reported_at'] = $reported_at;
+        $this->container['metallo_connected'] = $metallo_connected;
+
+        return $this;
+    }
+
+    /**
+     * Gets pending
+     *
+     * @return \Uru\Sdk\V1\Model\SupportRequest|null
+     */
+    public function getPending()
+    {
+        return $this->container['pending'];
+    }
+
+    /**
+     * Sets pending
+     *
+     * @param \Uru\Sdk\V1\Model\SupportRequest|null $pending pending
+     *
+     * @return self
+     */
+    public function setPending($pending)
+    {
+        if (is_null($pending)) {
+            throw new \InvalidArgumentException('non-nullable pending cannot be null');
+        }
+        $this->container['pending'] = $pending;
 
         return $this;
     }
@@ -484,7 +545,7 @@ class NodeSupport implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets state
      *
-     * @param string|null $state off, or what Support Access is doing, as for NodeSupportSummary.
+     * @param string|null $state What Support Access is doing on the node: off, starting (it is being turned on), connecting (to Metallo), waiting (for a request), pending (a request waits for the customer's answer) or granted (a Metallo engineer may connect).
      *
      * @return self
      */

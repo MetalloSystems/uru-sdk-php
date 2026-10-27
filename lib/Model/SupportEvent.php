@@ -62,8 +62,7 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'connection' => 'int',
         'count' => 'int',
         'reason' => 'string',
-        'received_at' => 'string',
-        'request' => '\Uru\Sdk\V1\Model\SupportGrant',
+        'request' => '\Uru\Sdk\V1\Model\SupportRequest',
         'seq' => 'int',
         'type' => 'string'
     ];
@@ -83,7 +82,6 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'connection' => null,
         'count' => null,
         'reason' => null,
-        'received_at' => null,
         'request' => null,
         'seq' => null,
         'type' => null
@@ -102,7 +100,6 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'connection' => false,
         'count' => false,
         'reason' => false,
-        'received_at' => false,
         'request' => false,
         'seq' => false,
         'type' => false
@@ -201,7 +198,6 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'connection' => 'connection',
         'count' => 'count',
         'reason' => 'reason',
-        'received_at' => 'received_at',
         'request' => 'request',
         'seq' => 'seq',
         'type' => 'type'
@@ -220,7 +216,6 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'connection' => 'setConnection',
         'count' => 'setCount',
         'reason' => 'setReason',
-        'received_at' => 'setReceivedAt',
         'request' => 'setRequest',
         'seq' => 'setSeq',
         'type' => 'setType'
@@ -239,7 +234,6 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'connection' => 'getConnection',
         'count' => 'getCount',
         'reason' => 'getReason',
-        'received_at' => 'getReceivedAt',
         'request' => 'getRequest',
         'seq' => 'getSeq',
         'type' => 'getType'
@@ -344,7 +338,6 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('connection', $data ?? [], null);
         $this->setIfExists('count', $data ?? [], null);
         $this->setIfExists('reason', $data ?? [], null);
-        $this->setIfExists('received_at', $data ?? [], null);
         $this->setIfExists('request', $data ?? [], null);
         $this->setIfExists('seq', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
@@ -598,36 +591,9 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets received_at
-     *
-     * @return string|null
-     */
-    public function getReceivedAt()
-    {
-        return $this->container['received_at'];
-    }
-
-    /**
-     * Sets received_at
-     *
-     * @param string|null $received_at When control received it.
-     *
-     * @return self
-     */
-    public function setReceivedAt($received_at)
-    {
-        if (is_null($received_at)) {
-            throw new \InvalidArgumentException('non-nullable received_at cannot be null');
-        }
-        $this->container['received_at'] = $received_at;
-
-        return $this;
-    }
-
-    /**
      * Gets request
      *
-     * @return \Uru\Sdk\V1\Model\SupportGrant|null
+     * @return \Uru\Sdk\V1\Model\SupportRequest|null
      */
     public function getRequest()
     {
@@ -637,7 +603,7 @@ class SupportEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets request
      *
-     * @param \Uru\Sdk\V1\Model\SupportGrant|null $request request
+     * @param \Uru\Sdk\V1\Model\SupportRequest|null $request request
      *
      * @return self
      */

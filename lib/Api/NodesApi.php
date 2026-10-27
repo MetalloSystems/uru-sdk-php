@@ -72,16 +72,25 @@ class NodesApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'acceptNodeSupportRequest' => [
+            'application/json',
+        ],
         'checkNodeEvacuation' => [
             'application/json',
         ],
         'declareNodeFailed' => [
             'application/json',
         ],
+        'declineNodeSupportRequest' => [
+            'application/json',
+        ],
         'deleteNode' => [
             'application/json',
         ],
         'dismissNodeUpdateRevert' => [
+            'application/json',
+        ],
+        'endNodeSupportGrant' => [
             'application/json',
         ],
         'enterNodeMaintenance' => [
@@ -108,6 +117,9 @@ class NodesApi
         'listNodes' => [
             'application/json',
         ],
+        'newNodeSupportPasswordKey' => [
+            'application/json',
+        ],
         'nodeNetworkStatus' => [
             'application/json',
         ],
@@ -115,6 +127,12 @@ class NodesApi
             'application/json',
         ],
         'renewNodeCertificate' => [
+            'application/json',
+        ],
+        'turnOffNodeSupport' => [
+            'application/json',
+        ],
+        'turnOnNodeSupport' => [
             'application/json',
         ],
         'wipeNodeDisks' => [
@@ -166,6 +184,443 @@ class NodesApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation acceptNodeSupportRequest
+     *
+     * Accept a Metallo engineer&#39;s request
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  \Uru\Sdk\V1\Model\AcceptNodeSupportRequestRequest $accept_node_support_request_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['acceptNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function acceptNodeSupportRequest($id, $rid, $accept_node_support_request_request, string $contentType = self::contentTypes['acceptNodeSupportRequest'][0])
+    {
+        list($response) = $this->acceptNodeSupportRequestWithHttpInfo($id, $rid, $accept_node_support_request_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation acceptNodeSupportRequestWithHttpInfo
+     *
+     * Accept a Metallo engineer&#39;s request
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  \Uru\Sdk\V1\Model\AcceptNodeSupportRequestRequest $accept_node_support_request_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['acceptNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function acceptNodeSupportRequestWithHttpInfo($id, $rid, $accept_node_support_request_request, string $contentType = self::contentTypes['acceptNodeSupportRequest'][0])
+    {
+        $request = $this->acceptNodeSupportRequestRequest($id, $rid, $accept_node_support_request_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation acceptNodeSupportRequestAsync
+     *
+     * Accept a Metallo engineer&#39;s request
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  \Uru\Sdk\V1\Model\AcceptNodeSupportRequestRequest $accept_node_support_request_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['acceptNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function acceptNodeSupportRequestAsync($id, $rid, $accept_node_support_request_request, string $contentType = self::contentTypes['acceptNodeSupportRequest'][0])
+    {
+        return $this->acceptNodeSupportRequestAsyncWithHttpInfo($id, $rid, $accept_node_support_request_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation acceptNodeSupportRequestAsyncWithHttpInfo
+     *
+     * Accept a Metallo engineer&#39;s request
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  \Uru\Sdk\V1\Model\AcceptNodeSupportRequestRequest $accept_node_support_request_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['acceptNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function acceptNodeSupportRequestAsyncWithHttpInfo($id, $rid, $accept_node_support_request_request, string $contentType = self::contentTypes['acceptNodeSupportRequest'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\NodeSupportEnvelope';
+        $request = $this->acceptNodeSupportRequestRequest($id, $rid, $accept_node_support_request_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'acceptNodeSupportRequest'
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  \Uru\Sdk\V1\Model\AcceptNodeSupportRequestRequest $accept_node_support_request_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['acceptNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function acceptNodeSupportRequestRequest($id, $rid, $accept_node_support_request_request, string $contentType = self::contentTypes['acceptNodeSupportRequest'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling acceptNodeSupportRequest'
+            );
+        }
+
+        // verify the required parameter 'rid' is set
+        if ($rid === null || (is_array($rid) && count($rid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $rid when calling acceptNodeSupportRequest'
+            );
+        }
+
+        // verify the required parameter 'accept_node_support_request_request' is set
+        if ($accept_node_support_request_request === null || (is_array($accept_node_support_request_request) && count($accept_node_support_request_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $accept_node_support_request_request when calling acceptNodeSupportRequest'
+            );
+        }
+
+
+        $resourcePath = '/nodes/{id}/support/requests/{rid}/accept';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($rid !== null) {
+            $resourcePath = str_replace(
+                '{' . 'rid' . '}',
+                ObjectSerializer::toPathValue($rid),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($accept_node_support_request_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($accept_node_support_request_request));
+            } else {
+                $httpBody = $accept_node_support_request_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**
@@ -818,6 +1273,396 @@ class NodesApi
             $resourcePath = str_replace(
                 '{' . 'id' . '}',
                 ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation declineNodeSupportRequest
+     *
+     * Decline a Metallo engineer&#39;s request
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['declineNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function declineNodeSupportRequest($id, $rid, string $contentType = self::contentTypes['declineNodeSupportRequest'][0])
+    {
+        list($response) = $this->declineNodeSupportRequestWithHttpInfo($id, $rid, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation declineNodeSupportRequestWithHttpInfo
+     *
+     * Decline a Metallo engineer&#39;s request
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['declineNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function declineNodeSupportRequestWithHttpInfo($id, $rid, string $contentType = self::contentTypes['declineNodeSupportRequest'][0])
+    {
+        $request = $this->declineNodeSupportRequestRequest($id, $rid, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation declineNodeSupportRequestAsync
+     *
+     * Decline a Metallo engineer&#39;s request
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['declineNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function declineNodeSupportRequestAsync($id, $rid, string $contentType = self::contentTypes['declineNodeSupportRequest'][0])
+    {
+        return $this->declineNodeSupportRequestAsyncWithHttpInfo($id, $rid, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation declineNodeSupportRequestAsyncWithHttpInfo
+     *
+     * Decline a Metallo engineer&#39;s request
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['declineNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function declineNodeSupportRequestAsyncWithHttpInfo($id, $rid, string $contentType = self::contentTypes['declineNodeSupportRequest'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\NodeSupportEnvelope';
+        $request = $this->declineNodeSupportRequestRequest($id, $rid, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'declineNodeSupportRequest'
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['declineNodeSupportRequest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function declineNodeSupportRequestRequest($id, $rid, string $contentType = self::contentTypes['declineNodeSupportRequest'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling declineNodeSupportRequest'
+            );
+        }
+
+        // verify the required parameter 'rid' is set
+        if ($rid === null || (is_array($rid) && count($rid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $rid when calling declineNodeSupportRequest'
+            );
+        }
+
+
+        $resourcePath = '/nodes/{id}/support/requests/{rid}/decline';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($rid !== null) {
+            $resourcePath = str_replace(
+                '{' . 'rid' . '}',
+                ObjectSerializer::toPathValue($rid),
                 $resourcePath
             );
         }
@@ -1559,6 +2404,396 @@ class NodesApi
             $resourcePath = str_replace(
                 '{' . 'id' . '}',
                 ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation endNodeSupportGrant
+     *
+     * End a Metallo engineer&#39;s grant
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['endNodeSupportGrant'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function endNodeSupportGrant($id, $rid, string $contentType = self::contentTypes['endNodeSupportGrant'][0])
+    {
+        list($response) = $this->endNodeSupportGrantWithHttpInfo($id, $rid, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation endNodeSupportGrantWithHttpInfo
+     *
+     * End a Metallo engineer&#39;s grant
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['endNodeSupportGrant'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function endNodeSupportGrantWithHttpInfo($id, $rid, string $contentType = self::contentTypes['endNodeSupportGrant'][0])
+    {
+        $request = $this->endNodeSupportGrantRequest($id, $rid, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation endNodeSupportGrantAsync
+     *
+     * End a Metallo engineer&#39;s grant
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['endNodeSupportGrant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function endNodeSupportGrantAsync($id, $rid, string $contentType = self::contentTypes['endNodeSupportGrant'][0])
+    {
+        return $this->endNodeSupportGrantAsyncWithHttpInfo($id, $rid, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation endNodeSupportGrantAsyncWithHttpInfo
+     *
+     * End a Metallo engineer&#39;s grant
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['endNodeSupportGrant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function endNodeSupportGrantAsyncWithHttpInfo($id, $rid, string $contentType = self::contentTypes['endNodeSupportGrant'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\NodeSupportEnvelope';
+        $request = $this->endNodeSupportGrantRequest($id, $rid, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'endNodeSupportGrant'
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $rid Request UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['endNodeSupportGrant'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function endNodeSupportGrantRequest($id, $rid, string $contentType = self::contentTypes['endNodeSupportGrant'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling endNodeSupportGrant'
+            );
+        }
+
+        // verify the required parameter 'rid' is set
+        if ($rid === null || (is_array($rid) && count($rid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $rid when calling endNodeSupportGrant'
+            );
+        }
+
+
+        $resourcePath = '/nodes/{id}/support/requests/{rid}/end';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($rid !== null) {
+            $resourcePath = str_replace(
+                '{' . 'rid' . '}',
+                ObjectSerializer::toPathValue($rid),
                 $resourcePath
             );
         }
@@ -3055,7 +4290,7 @@ class NodesApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function getNodeSupport($id, string $contentType = self::contentTypes['getNodeSupport'][0])
     {
@@ -3073,7 +4308,7 @@ class NodesApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getNodeSupportWithHttpInfo($id, string $contentType = self::contentTypes['getNodeSupport'][0])
     {
@@ -3128,6 +4363,12 @@ class NodesApi
                         $response,
                     );
                 case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -3196,6 +4437,14 @@ class NodesApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -4499,6 +5748,376 @@ class NodesApi
     }
 
     /**
+     * Operation newNodeSupportPasswordKey
+     *
+     * Get a one-time key for a node&#39;s root password
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['newNodeSupportPasswordKey'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\SupportPasswordKeyEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function newNodeSupportPasswordKey($id, string $contentType = self::contentTypes['newNodeSupportPasswordKey'][0])
+    {
+        list($response) = $this->newNodeSupportPasswordKeyWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation newNodeSupportPasswordKeyWithHttpInfo
+     *
+     * Get a one-time key for a node&#39;s root password
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['newNodeSupportPasswordKey'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\SupportPasswordKeyEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function newNodeSupportPasswordKeyWithHttpInfo($id, string $contentType = self::contentTypes['newNodeSupportPasswordKey'][0])
+    {
+        $request = $this->newNodeSupportPasswordKeyRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\SupportPasswordKeyEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\SupportPasswordKeyEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\SupportPasswordKeyEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation newNodeSupportPasswordKeyAsync
+     *
+     * Get a one-time key for a node&#39;s root password
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['newNodeSupportPasswordKey'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function newNodeSupportPasswordKeyAsync($id, string $contentType = self::contentTypes['newNodeSupportPasswordKey'][0])
+    {
+        return $this->newNodeSupportPasswordKeyAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation newNodeSupportPasswordKeyAsyncWithHttpInfo
+     *
+     * Get a one-time key for a node&#39;s root password
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['newNodeSupportPasswordKey'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function newNodeSupportPasswordKeyAsyncWithHttpInfo($id, string $contentType = self::contentTypes['newNodeSupportPasswordKey'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\SupportPasswordKeyEnvelope';
+        $request = $this->newNodeSupportPasswordKeyRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'newNodeSupportPasswordKey'
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['newNodeSupportPasswordKey'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function newNodeSupportPasswordKeyRequest($id, string $contentType = self::contentTypes['newNodeSupportPasswordKey'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling newNodeSupportPasswordKey'
+            );
+        }
+
+
+        $resourcePath = '/nodes/{id}/support/password-key';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation nodeNetworkStatus
      *
      * A node&#39;s management network status
@@ -5503,6 +7122,807 @@ class NodesApi
 
         // for model (json/xml)
         if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation turnOffNodeSupport
+     *
+     * Turn a node&#39;s Support Access off
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOffNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function turnOffNodeSupport($id, string $contentType = self::contentTypes['turnOffNodeSupport'][0])
+    {
+        list($response) = $this->turnOffNodeSupportWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation turnOffNodeSupportWithHttpInfo
+     *
+     * Turn a node&#39;s Support Access off
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOffNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function turnOffNodeSupportWithHttpInfo($id, string $contentType = self::contentTypes['turnOffNodeSupport'][0])
+    {
+        $request = $this->turnOffNodeSupportRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation turnOffNodeSupportAsync
+     *
+     * Turn a node&#39;s Support Access off
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOffNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function turnOffNodeSupportAsync($id, string $contentType = self::contentTypes['turnOffNodeSupport'][0])
+    {
+        return $this->turnOffNodeSupportAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation turnOffNodeSupportAsyncWithHttpInfo
+     *
+     * Turn a node&#39;s Support Access off
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOffNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function turnOffNodeSupportAsyncWithHttpInfo($id, string $contentType = self::contentTypes['turnOffNodeSupport'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\NodeSupportEnvelope';
+        $request = $this->turnOffNodeSupportRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'turnOffNodeSupport'
+     *
+     * @param  string $id Node UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOffNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function turnOffNodeSupportRequest($id, string $contentType = self::contentTypes['turnOffNodeSupport'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling turnOffNodeSupport'
+            );
+        }
+
+
+        $resourcePath = '/nodes/{id}/support/close';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation turnOnNodeSupport
+     *
+     * Turn a node&#39;s Support Access on
+     *
+     * @param  string $id Node UUID (required)
+     * @param  \Uru\Sdk\V1\Model\TurnOnNodeSupportRequest $turn_on_node_support_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOnNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function turnOnNodeSupport($id, $turn_on_node_support_request, string $contentType = self::contentTypes['turnOnNodeSupport'][0])
+    {
+        list($response) = $this->turnOnNodeSupportWithHttpInfo($id, $turn_on_node_support_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation turnOnNodeSupportWithHttpInfo
+     *
+     * Turn a node&#39;s Support Access on
+     *
+     * @param  string $id Node UUID (required)
+     * @param  \Uru\Sdk\V1\Model\TurnOnNodeSupportRequest $turn_on_node_support_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOnNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\NodeSupportEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function turnOnNodeSupportWithHttpInfo($id, $turn_on_node_support_request, string $contentType = self::contentTypes['turnOnNodeSupport'][0])
+    {
+        $request = $this->turnOnNodeSupportRequest($id, $turn_on_node_support_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\NodeSupportEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation turnOnNodeSupportAsync
+     *
+     * Turn a node&#39;s Support Access on
+     *
+     * @param  string $id Node UUID (required)
+     * @param  \Uru\Sdk\V1\Model\TurnOnNodeSupportRequest $turn_on_node_support_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOnNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function turnOnNodeSupportAsync($id, $turn_on_node_support_request, string $contentType = self::contentTypes['turnOnNodeSupport'][0])
+    {
+        return $this->turnOnNodeSupportAsyncWithHttpInfo($id, $turn_on_node_support_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation turnOnNodeSupportAsyncWithHttpInfo
+     *
+     * Turn a node&#39;s Support Access on
+     *
+     * @param  string $id Node UUID (required)
+     * @param  \Uru\Sdk\V1\Model\TurnOnNodeSupportRequest $turn_on_node_support_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOnNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function turnOnNodeSupportAsyncWithHttpInfo($id, $turn_on_node_support_request, string $contentType = self::contentTypes['turnOnNodeSupport'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\NodeSupportEnvelope';
+        $request = $this->turnOnNodeSupportRequest($id, $turn_on_node_support_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'turnOnNodeSupport'
+     *
+     * @param  string $id Node UUID (required)
+     * @param  \Uru\Sdk\V1\Model\TurnOnNodeSupportRequest $turn_on_node_support_request How long, and root&#39;s password sealed for it (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['turnOnNodeSupport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function turnOnNodeSupportRequest($id, $turn_on_node_support_request, string $contentType = self::contentTypes['turnOnNodeSupport'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling turnOnNodeSupport'
+            );
+        }
+
+        // verify the required parameter 'turn_on_node_support_request' is set
+        if ($turn_on_node_support_request === null || (is_array($turn_on_node_support_request) && count($turn_on_node_support_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $turn_on_node_support_request when calling turnOnNodeSupport'
+            );
+        }
+
+
+        $resourcePath = '/nodes/{id}/support/open';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($turn_on_node_support_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($turn_on_node_support_request));
+            } else {
+                $httpBody = $turn_on_node_support_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

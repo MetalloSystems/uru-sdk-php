@@ -1,6 +1,6 @@
 <?php
 /**
- * NodeSupportSummary
+ * SupportAcceptRequest
  *
  * PHP version 8.1
  *
@@ -30,16 +30,15 @@ use \ArrayAccess;
 use \Uru\Sdk\V1\ObjectSerializer;
 
 /**
- * NodeSupportSummary Class Doc Comment
+ * SupportAcceptRequest Class Doc Comment
  *
  * @category Class
- * @description What Metallo Support Access is doing on the node. Omitted while it is off, and where nothing derived it.
  * @package  Uru\Sdk\V1
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializable
+class SupportAcceptRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -48,7 +47,7 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
       *
       * @var string
       */
-    protected static $openAPIModelName = 'NodeSupportSummary';
+    protected static $openAPIModelName = 'SupportAcceptRequest';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -56,10 +55,8 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var string[]
       */
     protected static $openAPITypes = [
-        'current' => 'bool',
-        'grant' => '\Uru\Sdk\V1\Model\SupportGrant',
-        'state' => 'string',
-        'window_end' => 'string'
+        'duration_seconds' => 'int',
+        'sealed_root_password' => '\Uru\Sdk\V1\Model\SupportSealedPassword'
     ];
 
     /**
@@ -70,10 +67,8 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'current' => null,
-        'grant' => null,
-        'state' => null,
-        'window_end' => null
+        'duration_seconds' => null,
+        'sealed_root_password' => null
     ];
 
     /**
@@ -82,10 +77,8 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'current' => false,
-        'grant' => false,
-        'state' => false,
-        'window_end' => true
+        'duration_seconds' => false,
+        'sealed_root_password' => false
     ];
 
     /**
@@ -174,10 +167,8 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $attributeMap = [
-        'current' => 'current',
-        'grant' => 'grant',
-        'state' => 'state',
-        'window_end' => 'window_end'
+        'duration_seconds' => 'duration_seconds',
+        'sealed_root_password' => 'sealed_root_password'
     ];
 
     /**
@@ -186,10 +177,8 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $setters = [
-        'current' => 'setCurrent',
-        'grant' => 'setGrant',
-        'state' => 'setState',
-        'window_end' => 'setWindowEnd'
+        'duration_seconds' => 'setDurationSeconds',
+        'sealed_root_password' => 'setSealedRootPassword'
     ];
 
     /**
@@ -198,10 +187,8 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $getters = [
-        'current' => 'getCurrent',
-        'grant' => 'getGrant',
-        'state' => 'getState',
-        'window_end' => 'getWindowEnd'
+        'duration_seconds' => 'getDurationSeconds',
+        'sealed_root_password' => 'getSealedRootPassword'
     ];
 
     /**
@@ -245,27 +232,6 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
         return self::$openAPIModelName;
     }
 
-    public const STATE_STARTING = 'starting';
-    public const STATE_CONNECTING = 'connecting';
-    public const STATE_WAITING = 'waiting';
-    public const STATE_PENDING = 'pending';
-    public const STATE_GRANTED = 'granted';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getStateAllowableValues()
-    {
-        return [
-            self::STATE_STARTING,
-            self::STATE_CONNECTING,
-            self::STATE_WAITING,
-            self::STATE_PENDING,
-            self::STATE_GRANTED,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -282,10 +248,8 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('current', $data ?? [], null);
-        $this->setIfExists('grant', $data ?? [], null);
-        $this->setIfExists('state', $data ?? [], null);
-        $this->setIfExists('window_end', $data ?? [], null);
+        $this->setIfExists('duration_seconds', $data ?? [], null);
+        $this->setIfExists('sealed_root_password', $data ?? [], null);
     }
 
     /**
@@ -315,13 +279,12 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $invalidProperties = [];
 
-        $allowedValues = $this->getStateAllowableValues();
-        if (!is_null($this->container['state']) && !in_array($this->container['state'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'state', must be one of '%s'",
-                $this->container['state'],
-                implode("', '", $allowedValues)
-            );
+        if (!is_null($this->container['duration_seconds']) && ($this->container['duration_seconds'] > 86400)) {
+            $invalidProperties[] = "invalid value for 'duration_seconds', must be smaller than or equal to 86400.";
+        }
+
+        if (!is_null($this->container['duration_seconds']) && ($this->container['duration_seconds'] < 0)) {
+            $invalidProperties[] = "invalid value for 'duration_seconds', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -340,126 +303,63 @@ class NodeSupportSummary implements ModelInterface, ArrayAccess, \JsonSerializab
 
 
     /**
-     * Gets current
+     * Gets duration_seconds
      *
-     * @return bool|null
+     * @return int|null
      */
-    public function getCurrent()
+    public function getDurationSeconds()
     {
-        return $this->container['current'];
+        return $this->container['duration_seconds'];
     }
 
     /**
-     * Sets current
+     * Sets duration_seconds
      *
-     * @param bool|null $current False while the node is offline, so the state is its last word and a session may be going on unseen.
+     * @param int|null $duration_seconds How long the grant lasts, in seconds, at most what the engineer asked for. 0 keeps that.
      *
      * @return self
      */
-    public function setCurrent($current)
+    public function setDurationSeconds($duration_seconds)
     {
-        if (is_null($current)) {
-            throw new \InvalidArgumentException('non-nullable current cannot be null');
+        if (is_null($duration_seconds)) {
+            throw new \InvalidArgumentException('non-nullable duration_seconds cannot be null');
         }
-        $this->container['current'] = $current;
+
+        if (($duration_seconds > 86400)) {
+            throw new \InvalidArgumentException('invalid value for $duration_seconds when calling SupportAcceptRequest., must be smaller than or equal to 86400.');
+        }
+        if (($duration_seconds < 0)) {
+            throw new \InvalidArgumentException('invalid value for $duration_seconds when calling SupportAcceptRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['duration_seconds'] = $duration_seconds;
 
         return $this;
     }
 
     /**
-     * Gets grant
+     * Gets sealed_root_password
      *
-     * @return \Uru\Sdk\V1\Model\SupportGrant|null
+     * @return \Uru\Sdk\V1\Model\SupportSealedPassword|null
      */
-    public function getGrant()
+    public function getSealedRootPassword()
     {
-        return $this->container['grant'];
+        return $this->container['sealed_root_password'];
     }
 
     /**
-     * Sets grant
+     * Sets sealed_root_password
      *
-     * @param \Uru\Sdk\V1\Model\SupportGrant|null $grant grant
+     * @param \Uru\Sdk\V1\Model\SupportSealedPassword|null $sealed_root_password sealed_root_password
      *
      * @return self
      */
-    public function setGrant($grant)
+    public function setSealedRootPassword($sealed_root_password)
     {
-        if (is_null($grant)) {
-            throw new \InvalidArgumentException('non-nullable grant cannot be null');
+        if (is_null($sealed_root_password)) {
+            throw new \InvalidArgumentException('non-nullable sealed_root_password cannot be null');
         }
-        $this->container['grant'] = $grant;
-
-        return $this;
-    }
-
-    /**
-     * Gets state
-     *
-     * @return string|null
-     */
-    public function getState()
-    {
-        return $this->container['state'];
-    }
-
-    /**
-     * Sets state
-     *
-     * @param string|null $state What Support Access is doing on the node: starting (the console is opening it), connecting (to Metallo), waiting (for a request), pending (a request waits for the customer at the console) or granted (a Metallo engineer may connect).
-     *
-     * @return self
-     */
-    public function setState($state)
-    {
-        if (is_null($state)) {
-            throw new \InvalidArgumentException('non-nullable state cannot be null');
-        }
-        $allowedValues = $this->getStateAllowableValues();
-        if (!in_array($state, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'state', must be one of '%s'",
-                    $state,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['state'] = $state;
-
-        return $this;
-    }
-
-    /**
-     * Gets window_end
-     *
-     * @return string|null
-     */
-    public function getWindowEnd()
-    {
-        return $this->container['window_end'];
-    }
-
-    /**
-     * Sets window_end
-     *
-     * @param string|null $window_end When Support Access turns itself off.
-     *
-     * @return self
-     */
-    public function setWindowEnd($window_end)
-    {
-        if (is_null($window_end)) {
-            array_push($this->openAPINullablesSetToNull, 'window_end');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('window_end', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['window_end'] = $window_end;
+        $this->container['sealed_root_password'] = $sealed_root_password;
 
         return $this;
     }

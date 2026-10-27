@@ -56,6 +56,7 @@ class UpdateClusterBody implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPITypes = [
         'color' => 'string',
+        'description' => 'string',
         'name' => 'string'
     ];
 
@@ -68,6 +69,7 @@ class UpdateClusterBody implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPIFormats = [
         'color' => null,
+        'description' => null,
         'name' => null
     ];
 
@@ -78,6 +80,7 @@ class UpdateClusterBody implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static array $openAPINullables = [
         'color' => false,
+        'description' => false,
         'name' => false
     ];
 
@@ -168,6 +171,7 @@ class UpdateClusterBody implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'color' => 'color',
+        'description' => 'description',
         'name' => 'name'
     ];
 
@@ -178,6 +182,7 @@ class UpdateClusterBody implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'color' => 'setColor',
+        'description' => 'setDescription',
         'name' => 'setName'
     ];
 
@@ -188,6 +193,7 @@ class UpdateClusterBody implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'color' => 'getColor',
+        'description' => 'getDescription',
         'name' => 'getName'
     ];
 
@@ -249,6 +255,7 @@ class UpdateClusterBody implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('color', $data ?? [], null);
+        $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
     }
 
@@ -317,6 +324,33 @@ class UpdateClusterBody implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable color cannot be null');
         }
         $this->container['color'] = $color;
+
+        return $this;
+    }
+
+    /**
+     * Gets description
+     *
+     * @return string|null
+     */
+    public function getDescription()
+    {
+        return $this->container['description'];
+    }
+
+    /**
+     * Sets description
+     *
+     * @param string|null $description Free text about the cluster. An empty string clears it. Omitted leaves it as it is.
+     *
+     * @return self
+     */
+    public function setDescription($description)
+    {
+        if (is_null($description)) {
+            throw new \InvalidArgumentException('non-nullable description cannot be null');
+        }
+        $this->container['description'] = $description;
 
         return $this;
     }

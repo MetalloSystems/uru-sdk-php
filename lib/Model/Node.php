@@ -94,7 +94,6 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'ram_used' => 'int',
         'ssh_host_key' => 'string',
         'status' => 'string',
-        'support' => '\Uru\Sdk\V1\Model\NodeSupportSummary',
         'system_model' => 'string',
         'system_vendor' => 'string',
         'tools_build' => 'int',
@@ -156,7 +155,6 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'ram_used' => null,
         'ssh_host_key' => null,
         'status' => null,
-        'support' => null,
         'system_model' => null,
         'system_vendor' => null,
         'tools_build' => null,
@@ -216,7 +214,6 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'ram_used' => false,
         'ssh_host_key' => false,
         'status' => false,
-        'support' => false,
         'system_model' => false,
         'system_vendor' => false,
         'tools_build' => false,
@@ -356,7 +353,6 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'ram_used' => 'ram_used',
         'ssh_host_key' => 'ssh_host_key',
         'status' => 'status',
-        'support' => 'support',
         'system_model' => 'system_model',
         'system_vendor' => 'system_vendor',
         'tools_build' => 'tools_build',
@@ -416,7 +412,6 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'ram_used' => 'setRamUsed',
         'ssh_host_key' => 'setSshHostKey',
         'status' => 'setStatus',
-        'support' => 'setSupport',
         'system_model' => 'setSystemModel',
         'system_vendor' => 'setSystemVendor',
         'tools_build' => 'setToolsBuild',
@@ -476,7 +471,6 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'ram_used' => 'getRamUsed',
         'ssh_host_key' => 'getSshHostKey',
         'status' => 'getStatus',
-        'support' => 'getSupport',
         'system_model' => 'getSystemModel',
         'system_vendor' => 'getSystemVendor',
         'tools_build' => 'getToolsBuild',
@@ -654,7 +648,6 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('ram_used', $data ?? [], null);
         $this->setIfExists('ssh_host_key', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
-        $this->setIfExists('support', $data ?? [], null);
         $this->setIfExists('system_model', $data ?? [], null);
         $this->setIfExists('system_vendor', $data ?? [], null);
         $this->setIfExists('tools_build', $data ?? [], null);
@@ -1861,33 +1854,6 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
         $this->container['status'] = $status;
-
-        return $this;
-    }
-
-    /**
-     * Gets support
-     *
-     * @return \Uru\Sdk\V1\Model\NodeSupportSummary|null
-     */
-    public function getSupport()
-    {
-        return $this->container['support'];
-    }
-
-    /**
-     * Sets support
-     *
-     * @param \Uru\Sdk\V1\Model\NodeSupportSummary|null $support support
-     *
-     * @return self
-     */
-    public function setSupport($support)
-    {
-        if (is_null($support)) {
-            throw new \InvalidArgumentException('non-nullable support cannot be null');
-        }
-        $this->container['support'] = $support;
 
         return $this;
     }

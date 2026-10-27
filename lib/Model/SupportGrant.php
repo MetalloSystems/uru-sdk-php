@@ -33,7 +33,7 @@ use \Uru\Sdk\V1\ObjectSerializer;
  * SupportGrant Class Doc Comment
  *
  * @category Class
- * @description The request it concerns, when it concerns one.
+ * @description The accepted request while state is granted; null otherwise.
  * @package  Uru\Sdk\V1
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
