@@ -603,6 +603,10 @@
             "CreateSetupTokenRequest": {
                 "description": "Mints the file's setup key, for answers.enrollment, which then leaves its setup_key out.",
                 "properties": {
+                    "cluster_id": {
+                        "description": "The cluster (UUID) the nodes the key enrolls join. Required once the deployment has more than one cluster. Empty means its only cluster.",
+                        "type": "string"
+                    },
                     "label": {
                         "description": "A free-text name that helps tell the key from others in the list.",
                         "type": "string"
@@ -625,6 +629,10 @@
             "CreatedSetupToken": {
                 "description": "The setup key that was minted and put in the file. Absent when none was requested. Its secret is shown only here.",
                 "properties": {
+                    "cluster_id": {
+                        "description": "The cluster (UUID) the nodes the key enrolls join.",
+                        "type": "string"
+                    },
                     "expires_at": {
                         "description": "When the key stops working.",
                         "type": "string"
@@ -4056,6 +4064,10 @@
             },
             "SetupToken": {
                 "properties": {
+                    "cluster_id": {
+                        "description": "The cluster (UUID) the nodes the key enrolls join.",
+                        "type": "string"
+                    },
                     "created_at": {
                         "description": "When the key was created.",
                         "type": "string"
@@ -4188,6 +4200,262 @@
                     "vpn_remote_access": {
                         "description": "Set on the route to a VPN gateway's remote-access client pool; only the gateway's remote access changes it.",
                         "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "StorageEndpoint": {
+                "properties": {
+                    "access_key_id": {
+                        "description": "The access key id, empty in web_identity mode.",
+                        "type": "string"
+                    },
+                    "bucket": {
+                        "description": "The bucket on the store.",
+                        "type": "string"
+                    },
+                    "ca_bundle": {
+                        "description": "PEM certificates trusted on top of the system roots, for a store whose certificate a private CA signed. Empty when none.",
+                        "type": "string"
+                    },
+                    "created_at": {
+                        "description": "When the endpoint was created.",
+                        "type": "string"
+                    },
+                    "credential_mode": {
+                        "description": "How Uru gets credentials: static (an access key), assume_role (an access key exchanged with STS for a role's temporary credentials) or web_identity (a token Uru signs, exchanged with STS for a role's temporary credentials, with no key stored).",
+                        "enum": [
+                            "static",
+                            "assume_role",
+                            "web_identity"
+                        ],
+                        "type": "string"
+                    },
+                    "has_secret": {
+                        "description": "True when a secret access key is stored.",
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "description": "The endpoint's id (UUID).",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "The endpoint's display name.",
+                        "type": "string"
+                    },
+                    "path_style": {
+                        "description": "True to address the bucket in the path (https://host/bucket) rather than as a subdomain (https://bucket.host). Most self-hosted stores need it.",
+                        "type": "boolean"
+                    },
+                    "region": {
+                        "description": "The region requests are signed for. Empty signs as us-east-1, which most self-hosted stores accept.",
+                        "type": "string"
+                    },
+                    "role_arn": {
+                        "description": "The role STS issues credentials for, in the assume_role and web_identity modes.",
+                        "type": "string"
+                    },
+                    "sts_url": {
+                        "description": "Where STS is asked. Empty means the endpoint's URL, which MinIO and Ceph serve STS on. AWS needs https://sts.\u003cregion\u003e.amazonaws.com.",
+                        "type": "string"
+                    },
+                    "updated_at": {
+                        "description": "When the endpoint was last changed.",
+                        "type": "string"
+                    },
+                    "url": {
+                        "description": "The store's S3 URL, e.g. \"https://s3.eu-west-3.amazonaws.com\" or \"https://minio.example.com:9000\".",
+                        "type": "string"
+                    },
+                    "web_identity": {
+                        "$ref": "#/components/schemas/StorageEndpointWebIdentity"
+                    }
+                },
+                "type": "object"
+            },
+            "StorageEndpointCapabilities": {
+                "description": "What the bucket offers, once the bucket check passed.",
+                "properties": {
+                    "object_lock": {
+                        "description": "The bucket's Object Lock. unknown when the store refuses to say or does not implement it.",
+                        "enum": [
+                            "enabled",
+                            "disabled",
+                            "unknown"
+                        ],
+                        "type": "string"
+                    },
+                    "object_lock_default": {
+                        "$ref": "#/components/schemas/StorageEndpointLockDefault"
+                    },
+                    "versioning": {
+                        "description": "The bucket's versioning. unknown when the store refuses to say or does not implement it.",
+                        "enum": [
+                            "enabled",
+                            "suspended",
+                            "disabled",
+                            "unknown"
+                        ],
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "StorageEndpointCheck": {
+                "properties": {
+                    "message": {
+                        "description": "What the check found, and on a failure what to check.",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "credentials, bucket, write, read or delete.",
+                        "enum": [
+                            "credentials",
+                            "bucket",
+                            "write",
+                            "read",
+                            "delete"
+                        ],
+                        "type": "string"
+                    },
+                    "status": {
+                        "description": "How the check ended. skipped is a check that did not run: the credentials of a static key, or any check after a failed one.",
+                        "enum": [
+                            "ok",
+                            "failed",
+                            "warning",
+                            "skipped"
+                        ],
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "StorageEndpointLockDefault": {
+                "description": "The retention every new object gets, when Object Lock sets a default.",
+                "properties": {
+                    "days": {
+                        "description": "The retention in days, 0 when it is set in years.",
+                        "type": "integer"
+                    },
+                    "mode": {
+                        "description": "GOVERNANCE or COMPLIANCE.",
+                        "enum": [
+                            "GOVERNANCE",
+                            "COMPLIANCE"
+                        ],
+                        "type": "string"
+                    },
+                    "years": {
+                        "description": "The retention in years, 0 when it is set in days.",
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "StorageEndpointRequest": {
+                "properties": {
+                    "access_key_id": {
+                        "description": "The access key id, up to 255 characters. Required in the static and assume_role modes, ignored in web_identity.",
+                        "maxLength": 255,
+                        "type": "string"
+                    },
+                    "bucket": {
+                        "description": "The bucket on the store, up to 255 characters.",
+                        "maxLength": 255,
+                        "type": "string"
+                    },
+                    "ca_bundle": {
+                        "description": "PEM certificates trusted on top of the system roots, up to 64 KiB.",
+                        "maxLength": 65536,
+                        "type": "string"
+                    },
+                    "credential_mode": {
+                        "description": "static, assume_role or web_identity.",
+                        "enum": [
+                            "static",
+                            "assume_role",
+                            "web_identity"
+                        ],
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "The endpoint's display name, up to 64 characters.",
+                        "maxLength": 64,
+                        "type": "string"
+                    },
+                    "path_style": {
+                        "description": "True to address the bucket in the path rather than as a subdomain.",
+                        "type": "boolean"
+                    },
+                    "region": {
+                        "description": "The region requests are signed for, up to 64 characters. Empty signs as us-east-1.",
+                        "maxLength": 64,
+                        "type": "string"
+                    },
+                    "role_arn": {
+                        "description": "The role STS issues credentials for, up to 2048 characters. Required in the assume_role and web_identity modes, ignored in static.",
+                        "maxLength": 2048,
+                        "type": "string"
+                    },
+                    "secret_access_key": {
+                        "description": "The secret access key, up to 1024 characters. Stored sealed and never returned, and needs control's encryption_key. Ignored in web_identity mode.",
+                        "maxLength": 1024,
+                        "type": "string"
+                    },
+                    "sts_url": {
+                        "description": "Where STS is asked, with the URL's rules. Empty means the endpoint's URL. Ignored in static mode.",
+                        "maxLength": 2048,
+                        "type": "string"
+                    },
+                    "url": {
+                        "description": "The store's S3 URL: http or https, a host, and no query or fragment.",
+                        "maxLength": 2048,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "bucket",
+                    "credential_mode",
+                    "name",
+                    "url"
+                ],
+                "type": "object"
+            },
+            "StorageEndpointTestResult": {
+                "properties": {
+                    "capabilities": {
+                        "$ref": "#/components/schemas/StorageEndpointCapabilities"
+                    },
+                    "checks": {
+                        "description": "The checks in the order they ran: credentials, bucket, write, read, delete. A failed check skips every later one.",
+                        "items": {
+                            "$ref": "#/components/schemas/StorageEndpointCheck"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "ok": {
+                        "description": "True when no check failed. A warning still passes.",
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "StorageEndpointWebIdentity": {
+                "description": "What the store's trust policy for the role must accept, in web_identity mode only.",
+                "properties": {
+                    "audience": {
+                        "description": "The token's audience, the client id the store's identity provider is configured with.",
+                        "type": "string"
+                    },
+                    "issuer": {
+                        "description": "The token's issuer. The store fetches its signing keys from \u003cissuer\u003e/.well-known/openid-configuration, so it must reach this URL.",
+                        "type": "string"
+                    },
+                    "subject": {
+                        "description": "The token's subject: uru:\u003cdeployment id\u003e:storage-endpoint/\u003cendpoint id\u003e. A trust policy can match one endpoint, or with a wildcard every endpoint of the deployment.",
+                        "type": "string"
                     }
                 },
                 "type": "object"
@@ -7029,6 +7297,34 @@
                 },
                 "type": "object"
             },
+            "StorageEndpointEnvelope": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/StorageEndpoint"
+                    }
+                },
+                "type": "object"
+            },
+            "StorageEndpointListEnvelope": {
+                "properties": {
+                    "data": {
+                        "items": {
+                            "$ref": "#/components/schemas/StorageEndpoint"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    }
+                },
+                "type": "object"
+            },
+            "StorageEndpointTestResultEnvelope": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/StorageEndpointTestResult"
+                    }
+                },
+                "type": "object"
+            },
             "StorageNetworkEnvelope": {
                 "properties": {
                     "data": {
@@ -7619,7 +7915,7 @@
             "createDatastoreRequest": {
                 "properties": {
                     "cluster_id": {
-                        "description": "The cluster this datastore is attached to, not part of its identity. Empty means the deployment's only cluster.",
+                        "description": "The cluster this datastore is attached to, not part of its identity. Empty means the deployment's only cluster, and is refused (422) once the deployment has two or more.",
                         "type": "string"
                     },
                     "config": {
@@ -7773,11 +8069,11 @@
             "createNetworkRequest": {
                 "properties": {
                     "cidr": {
-                        "description": "Required for an overlay network (the default) and optional for a VLAN network, whose ports carry a MAC only without one (an external one needs it).",
+                        "description": "Required for an overlay network (the default) and optional for a VLAN network, whose ports carry a MAC only without one (an external one needs it). An IPv4 subnet of /30 or wider.",
                         "type": "string"
                     },
                     "cluster_id": {
-                        "description": "The cluster this network is attached to, not part of its identity. Empty means the deployment's only cluster.",
+                        "description": "The cluster this network is attached to, not part of its identity. Empty means the deployment's only cluster, and is refused (422) once the deployment has two or more.",
                         "type": "string"
                     },
                     "dhcp_guard": {
@@ -7853,7 +8149,7 @@
             "createRouterRequest": {
                 "properties": {
                     "cluster_id": {
-                        "description": "The cluster this router is attached to, not part of its identity. Empty means the deployment's only cluster.",
+                        "description": "The cluster this router is attached to, not part of its identity. Empty means the deployment's only cluster, and is refused (422) once the deployment has two or more.",
                         "type": "string"
                     },
                     "name": {
@@ -7966,7 +8262,7 @@
             "createUplinkRequest": {
                 "properties": {
                     "cluster_id": {
-                        "description": "The cluster this uplink is attached to, not part of its identity. Empty means the deployment's only cluster.",
+                        "description": "The cluster this uplink is attached to, not part of its identity. Empty means the deployment's only cluster, and is refused (422) once the deployment has two or more.",
                         "type": "string"
                     },
                     "lacp_rate": {
@@ -8024,7 +8320,7 @@
             "createVMRequest": {
                 "properties": {
                     "cluster_id": {
-                        "description": "Places the VM in that cluster; empty is the deployment's first cluster.",
+                        "description": "Places the VM in that cluster. Empty is the cluster of its NICs' networks, else the deployment's only cluster: with two or more clusters, a VM on no network but Management (which is in every cluster), or on none at all, must name one (422).",
                         "type": "string"
                     },
                     "disks": {
@@ -9235,7 +9531,7 @@
                         }
                     },
                     {
-                        "description": "Page size, default 50, clamped to 200",
+                        "description": "Page size, default 50 (zero or negative also means 50), clamped to 200",
                         "in": "query",
                         "name": "limit",
                         "schema": {
@@ -16728,7 +17024,7 @@
         },
         "/install-media/answer-file": {
             "post": {
-                "description": "Builds the answer file (uru-install.json) an unattended install reads. answers is the file without its secrets: root_password is hashed by control, and setup_key mints the setup key answers.enrollment carries, so it leaves that out. The file is checked as the installer checks it, and a file that fails is a 422.",
+                "description": "Builds the answer file (uru-install.json) an unattended install reads. answers is the file without its secrets: root_password is hashed by control, and setup_key mints the setup key answers.enrollment carries, so it leaves that out. The servers join setup_key.cluster_id, as with a setup key made on its own, and minting it needs setup_token.manage on that cluster. The file is checked as the installer checks it, and a file that fails is a 422.",
                 "operationId": "CreateInstallAnswerFile",
                 "requestBody": {
                     "content": {
@@ -26839,7 +27135,7 @@
         },
         "/setup-tokens": {
             "get": {
-                "description": "Never includes the keys themselves. A key that stopped working stays listed for a week, with its status saying why.",
+                "description": "Never includes the keys themselves. Lists the keys of every cluster the caller holds setup_token.manage on. A key that stopped working stays listed for a week, with its status saying why.",
                 "operationId": "ListSetupKeys",
                 "responses": {
                     "200": {
@@ -26894,7 +27190,7 @@
                 ]
             },
             "post": {
-                "description": "The key is in the response's token and is shown only once: control keeps only its hash. Without lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node.",
+                "description": "The key is in the response's token and is shown only once: control keeps only its hash. Without lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node. The nodes it enrolls join cluster_id, which a deployment of more than one cluster requires (422 without it), and which needs setup_token.manage on that cluster.",
                 "operationId": "CreateSetupKey",
                 "requestBody": {
                     "content": {
@@ -27261,7 +27557,7 @@
         },
         "/setup-tokens/{id}": {
             "delete": {
-                "description": "Nodes already enrolled with the key are unaffected.",
+                "description": "Nodes already enrolled with the key are unaffected. Needs setup_token.manage on the key's cluster.",
                 "operationId": "RevokeSetupKey",
                 "parameters": [
                     {
@@ -28262,6 +28558,547 @@
                 ]
             }
         },
+        "/storage-endpoints": {
+            "get": {
+                "operationId": "ListStorageEndpoints",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StorageEndpointListEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "List storage endpoints",
+                "tags": [
+                    "storage-endpoints"
+                ]
+            },
+            "post": {
+                "operationId": "CreateStorageEndpoint",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object"
+                                    },
+                                    {
+                                        "$ref": "#/components/schemas/StorageEndpointRequest",
+                                        "summary": "body",
+                                        "description": "The endpoint"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "description": "The endpoint",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StorageEndpointEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Create a storage endpoint",
+                "tags": [
+                    "storage-endpoints"
+                ]
+            }
+        },
+        "/storage-endpoints/{id}": {
+            "delete": {
+                "operationId": "DeleteStorageEndpoint",
+                "parameters": [
+                    {
+                        "description": "Storage endpoint UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Delete a storage endpoint",
+                "tags": [
+                    "storage-endpoints"
+                ]
+            },
+            "get": {
+                "operationId": "GetStorageEndpoint",
+                "parameters": [
+                    {
+                        "description": "Storage endpoint UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StorageEndpointEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Get a storage endpoint",
+                "tags": [
+                    "storage-endpoints"
+                ]
+            },
+            "put": {
+                "operationId": "UpdateStorageEndpoint",
+                "parameters": [
+                    {
+                        "description": "Storage endpoint UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object"
+                                    },
+                                    {
+                                        "$ref": "#/components/schemas/StorageEndpointRequest",
+                                        "summary": "body",
+                                        "description": "The endpoint"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "description": "The endpoint",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StorageEndpointEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Update a storage endpoint",
+                "tags": [
+                    "storage-endpoints"
+                ]
+            }
+        },
+        "/storage-endpoints/{id}/test": {
+            "post": {
+                "operationId": "TestStorageEndpoint",
+                "parameters": [
+                    {
+                        "description": "Storage endpoint UUID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StorageEndpointTestResultEnvelope"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2": []
+                    }
+                ],
+                "summary": "Test a storage endpoint",
+                "tags": [
+                    "storage-endpoints"
+                ]
+            }
+        },
         "/tasks": {
             "get": {
                 "operationId": "ListTasks",
@@ -28559,6 +29396,17 @@
         "/uplinks": {
             "get": {
                 "operationId": "ListUplinks",
+                "parameters": [
+                    {
+                        "description": "Only this cluster's uplinks, with the Management uplink as it is in this cluster",
+                        "in": "query",
+                        "name": "cluster_id",
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "content": {
@@ -28569,6 +29417,16 @@
                             }
                         },
                         "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
                     },
                     "401": {
                         "content": {
