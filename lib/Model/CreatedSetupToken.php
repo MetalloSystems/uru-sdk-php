@@ -56,6 +56,7 @@ class CreatedSetupToken implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var string[]
       */
     protected static $openAPITypes = [
+        'cluster_id' => 'string',
         'expires_at' => 'string',
         'id' => 'string',
         'label' => 'string',
@@ -71,6 +72,7 @@ class CreatedSetupToken implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'cluster_id' => null,
         'expires_at' => null,
         'id' => null,
         'label' => null,
@@ -84,6 +86,7 @@ class CreatedSetupToken implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'cluster_id' => false,
         'expires_at' => false,
         'id' => false,
         'label' => false,
@@ -177,6 +180,7 @@ class CreatedSetupToken implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_id' => 'cluster_id',
         'expires_at' => 'expires_at',
         'id' => 'id',
         'label' => 'label',
@@ -190,6 +194,7 @@ class CreatedSetupToken implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $setters = [
+        'cluster_id' => 'setClusterId',
         'expires_at' => 'setExpiresAt',
         'id' => 'setId',
         'label' => 'setLabel',
@@ -203,6 +208,7 @@ class CreatedSetupToken implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $getters = [
+        'cluster_id' => 'getClusterId',
         'expires_at' => 'getExpiresAt',
         'id' => 'getId',
         'label' => 'getLabel',
@@ -267,6 +273,7 @@ class CreatedSetupToken implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
@@ -315,6 +322,33 @@ class CreatedSetupToken implements ModelInterface, ArrayAccess, \JsonSerializabl
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cluster_id
+     *
+     * @return string|null
+     */
+    public function getClusterId()
+    {
+        return $this->container['cluster_id'];
+    }
+
+    /**
+     * Sets cluster_id
+     *
+     * @param string|null $cluster_id The cluster (UUID) the nodes the key enrolls join.
+     *
+     * @return self
+     */
+    public function setClusterId($cluster_id)
+    {
+        if (is_null($cluster_id)) {
+            throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
+        }
+        $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
 
     /**
      * Gets expires_at

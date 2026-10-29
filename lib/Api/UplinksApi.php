@@ -2318,15 +2318,16 @@ class UplinksApi
      *
      * List uplinks
      *
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\UplinkListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\UplinkListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
-    public function listUplinks(string $contentType = self::contentTypes['listUplinks'][0])
+    public function listUplinks($cluster_id = null, string $contentType = self::contentTypes['listUplinks'][0])
     {
-        list($response) = $this->listUplinksWithHttpInfo($contentType);
+        list($response) = $this->listUplinksWithHttpInfo($cluster_id, $contentType);
         return $response;
     }
 
@@ -2335,15 +2336,16 @@ class UplinksApi
      *
      * List uplinks
      *
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\UplinkListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\UplinkListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listUplinksWithHttpInfo(string $contentType = self::contentTypes['listUplinks'][0])
+    public function listUplinksWithHttpInfo($cluster_id = null, string $contentType = self::contentTypes['listUplinks'][0])
     {
-        $request = $this->listUplinksRequest($contentType);
+        $request = $this->listUplinksRequest($cluster_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2372,6 +2374,12 @@ class UplinksApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\UplinkListEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
@@ -2425,6 +2433,14 @@ class UplinksApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -2461,14 +2477,15 @@ class UplinksApi
      *
      * List uplinks
      *
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listUplinksAsync(string $contentType = self::contentTypes['listUplinks'][0])
+    public function listUplinksAsync($cluster_id = null, string $contentType = self::contentTypes['listUplinks'][0])
     {
-        return $this->listUplinksAsyncWithHttpInfo($contentType)
+        return $this->listUplinksAsyncWithHttpInfo($cluster_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2481,15 +2498,16 @@ class UplinksApi
      *
      * List uplinks
      *
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listUplinksAsyncWithHttpInfo(string $contentType = self::contentTypes['listUplinks'][0])
+    public function listUplinksAsyncWithHttpInfo($cluster_id = null, string $contentType = self::contentTypes['listUplinks'][0])
     {
         $returnType = '\Uru\Sdk\V1\Model\UplinkListEnvelope';
-        $request = $this->listUplinksRequest($contentType);
+        $request = $this->listUplinksRequest($cluster_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2530,13 +2548,15 @@ class UplinksApi
     /**
      * Create request for operation 'listUplinks'
      *
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listUplinksRequest(string $contentType = self::contentTypes['listUplinks'][0])
+    public function listUplinksRequest($cluster_id = null, string $contentType = self::contentTypes['listUplinks'][0])
     {
+
 
 
         $resourcePath = '/uplinks';
@@ -2546,6 +2566,15 @@ class UplinksApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cluster_id,
+            'cluster_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
 

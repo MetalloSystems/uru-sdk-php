@@ -441,7 +441,7 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets cidr
      *
-     * @param string|null $cidr Required for an overlay network (the default) and optional for a VLAN network, whose ports carry a MAC only without one (an external one needs it).
+     * @param string|null $cidr Required for an overlay network (the default) and optional for a VLAN network, whose ports carry a MAC only without one (an external one needs it). An IPv4 subnet of /30 or wider.
      *
      * @return self
      */
@@ -468,7 +468,7 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id The cluster this network is attached to, not part of its identity. Empty means the deployment's only cluster.
+     * @param string|null $cluster_id The cluster this network is attached to, not part of its identity. Empty means the deployment's only cluster, and is refused (422) once the deployment has two or more.
      *
      * @return self
      */

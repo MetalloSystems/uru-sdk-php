@@ -374,7 +374,7 @@ class CreateUplinkRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id The cluster this uplink is attached to, not part of its identity. Empty means the deployment's only cluster.
+     * @param string|null $cluster_id The cluster this uplink is attached to, not part of its identity. Empty means the deployment's only cluster, and is refused (422) once the deployment has two or more.
      *
      * @return self
      */

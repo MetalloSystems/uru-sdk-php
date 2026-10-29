@@ -457,7 +457,7 @@ class CreateVMRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id Places the VM in that cluster; empty is the deployment's first cluster.
+     * @param string|null $cluster_id Places the VM in that cluster. Empty is the cluster of its NICs' networks, else the deployment's only cluster: with two or more clusters, a VM on no network but Management (which is in every cluster), or on none at all, must name one (422).
      *
      * @return self
      */

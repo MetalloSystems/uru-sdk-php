@@ -2,6 +2,47 @@
 
 Each release of this SDK is built from one Uru release and carries a client for each API major version that release serves.
 
+## 0.6.0-rc.3
+
+Built from the Uru 0.6 release line.
+
+Supports: Uru 0.6.x.
+
+### API changes since 0.6.0-rc.2
+
+#### POST /install-media/answer-file
+- added the new optional request property `oneOf[#/components/schemas/AnswerFileRequest]/setup_key/cluster_id`
+- added the optional property `data/setup_key/cluster_id` to the response with the `200` status
+
+#### GET /setup-tokens
+- added the optional property `data/items/cluster_id` to the response with the `200` status
+
+#### POST /setup-tokens
+- added the new optional request property `oneOf[#/components/schemas/CreateSetupTokenRequest]/cluster_id`
+- added the optional property `data/cluster_id` to the response with the `200` status
+
+#### GET /storage-endpoints
+- endpoint added
+
+#### POST /storage-endpoints
+- endpoint added
+
+#### DELETE /storage-endpoints/{id}
+- endpoint added
+
+#### GET /storage-endpoints/{id}
+- endpoint added
+
+#### PUT /storage-endpoints/{id}
+- endpoint added
+
+#### POST /storage-endpoints/{id}/test
+- endpoint added
+
+#### GET /uplinks
+- added the new optional `query` request parameter `cluster_id`
+- added the non-success response with the status `400`
+
 ## 0.6.0-rc.2
 
 Built from the Uru 0.6 release line.

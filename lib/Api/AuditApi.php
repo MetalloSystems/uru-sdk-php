@@ -133,7 +133,7 @@ class AuditApi
      * @param  string|null $actor Matches an exact actor id, or a case-insensitive substring of the actor email (optional)
      * @param  string|null $resource_type Exact resource type match (optional)
      * @param  string|null $action Exact action match (optional)
-     * @param  int|null $limit Page size, default 50, clamped to 200 (optional)
+     * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
@@ -157,7 +157,7 @@ class AuditApi
      * @param  string|null $actor Matches an exact actor id, or a case-insensitive substring of the actor email (optional)
      * @param  string|null $resource_type Exact resource type match (optional)
      * @param  string|null $action Exact action match (optional)
-     * @param  int|null $limit Page size, default 50, clamped to 200 (optional)
+     * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
@@ -304,7 +304,7 @@ class AuditApi
      * @param  string|null $actor Matches an exact actor id, or a case-insensitive substring of the actor email (optional)
      * @param  string|null $resource_type Exact resource type match (optional)
      * @param  string|null $action Exact action match (optional)
-     * @param  int|null $limit Page size, default 50, clamped to 200 (optional)
+     * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
@@ -331,7 +331,7 @@ class AuditApi
      * @param  string|null $actor Matches an exact actor id, or a case-insensitive substring of the actor email (optional)
      * @param  string|null $resource_type Exact resource type match (optional)
      * @param  string|null $action Exact action match (optional)
-     * @param  int|null $limit Page size, default 50, clamped to 200 (optional)
+     * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
@@ -387,7 +387,7 @@ class AuditApi
      * @param  string|null $actor Matches an exact actor id, or a case-insensitive substring of the actor email (optional)
      * @param  string|null $resource_type Exact resource type match (optional)
      * @param  string|null $action Exact action match (optional)
-     * @param  int|null $limit Page size, default 50, clamped to 200 (optional)
+     * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *

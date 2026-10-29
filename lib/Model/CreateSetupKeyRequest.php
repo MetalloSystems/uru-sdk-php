@@ -55,6 +55,7 @@ class CreateSetupKeyRequest implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var string[]
       */
     protected static $openAPITypes = [
+        'cluster_id' => 'string',
         'label' => 'string',
         'lifetime_seconds' => 'int',
         'max_uses' => 'int'
@@ -68,6 +69,7 @@ class CreateSetupKeyRequest implements ModelInterface, ArrayAccess, \JsonSeriali
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'cluster_id' => null,
         'label' => null,
         'lifetime_seconds' => null,
         'max_uses' => null
@@ -79,6 +81,7 @@ class CreateSetupKeyRequest implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'cluster_id' => false,
         'label' => false,
         'lifetime_seconds' => false,
         'max_uses' => false
@@ -170,6 +173,7 @@ class CreateSetupKeyRequest implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_id' => 'cluster_id',
         'label' => 'label',
         'lifetime_seconds' => 'lifetime_seconds',
         'max_uses' => 'max_uses'
@@ -181,6 +185,7 @@ class CreateSetupKeyRequest implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $setters = [
+        'cluster_id' => 'setClusterId',
         'label' => 'setLabel',
         'lifetime_seconds' => 'setLifetimeSeconds',
         'max_uses' => 'setMaxUses'
@@ -192,6 +197,7 @@ class CreateSetupKeyRequest implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $getters = [
+        'cluster_id' => 'getClusterId',
         'label' => 'getLabel',
         'lifetime_seconds' => 'getLifetimeSeconds',
         'max_uses' => 'getMaxUses'
@@ -254,6 +260,7 @@ class CreateSetupKeyRequest implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
         $this->setIfExists('lifetime_seconds', $data ?? [], null);
         $this->setIfExists('max_uses', $data ?? [], null);
@@ -316,6 +323,33 @@ class CreateSetupKeyRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cluster_id
+     *
+     * @return string|null
+     */
+    public function getClusterId()
+    {
+        return $this->container['cluster_id'];
+    }
+
+    /**
+     * Sets cluster_id
+     *
+     * @param string|null $cluster_id The cluster (UUID) the nodes the key enrolls join. Required once the deployment has more than one cluster. Empty means its only cluster.
+     *
+     * @return self
+     */
+    public function setClusterId($cluster_id)
+    {
+        if (is_null($cluster_id)) {
+            throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
+        }
+        $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
 
     /**
      * Gets label
