@@ -2,6 +2,16 @@
 
 Each release of this SDK is built from one Uru release and carries a client for each API major version that release serves.
 
+## 0.6.0-rc.4
+
+Built from the Uru 0.6 release line.
+
+Supports: Uru 0.6.x.
+
+### API changes since 0.6.0-rc.3
+
+No API changes.
+
 ## 0.6.0-rc.3
 
 Built from the Uru 0.6 release line.
