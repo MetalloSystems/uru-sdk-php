@@ -56,6 +56,7 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
       */
     protected static $openAPITypes = [
         'cluster_id' => 'string',
+        'cluster_ids' => 'string[]',
         'config' => '\Uru\Sdk\V1\Model\DatastoreConfigRequest',
         'import_id' => 'string',
         'name' => 'string',
@@ -74,6 +75,7 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
       */
     protected static $openAPIFormats = [
         'cluster_id' => null,
+        'cluster_ids' => null,
         'config' => null,
         'import_id' => null,
         'name' => null,
@@ -90,6 +92,7 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
       */
     protected static array $openAPINullables = [
         'cluster_id' => false,
+        'cluster_ids' => false,
         'config' => false,
         'import_id' => false,
         'name' => false,
@@ -186,6 +189,7 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
      */
     protected static $attributeMap = [
         'cluster_id' => 'cluster_id',
+        'cluster_ids' => 'cluster_ids',
         'config' => 'config',
         'import_id' => 'import_id',
         'name' => 'name',
@@ -202,6 +206,7 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
      */
     protected static $setters = [
         'cluster_id' => 'setClusterId',
+        'cluster_ids' => 'setClusterIds',
         'config' => 'setConfig',
         'import_id' => 'setImportId',
         'name' => 'setName',
@@ -218,6 +223,7 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
      */
     protected static $getters = [
         'cluster_id' => 'getClusterId',
+        'cluster_ids' => 'getClusterIds',
         'config' => 'getConfig',
         'import_id' => 'getImportId',
         'name' => 'getName',
@@ -306,6 +312,7 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
     public function __construct(?array $data = null)
     {
         $this->setIfExists('cluster_id', $data ?? [], null);
+        $this->setIfExists('cluster_ids', $data ?? [], null);
         $this->setIfExists('config', $data ?? [], null);
         $this->setIfExists('import_id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
@@ -393,7 +400,7 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id The cluster this datastore is attached to, not part of its identity. Empty means the deployment's only cluster, and is refused (422) once the deployment has two or more.
+     * @param string|null $cluster_id Deprecated, name the clusters in cluster_ids instead. With cluster_ids, the datastore's primary cluster, one of them (422 otherwise). Alone, the datastore's one cluster. Neither means the deployment's only cluster, and is refused (422) once the deployment has two or more.
      *
      * @return self
      */
@@ -403,6 +410,35 @@ class CreateDatastoreRequest implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
         }
         $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_ids
+     *
+     * @return string[]|null
+     */
+    public function getClusterIds()
+    {
+        return $this->container['cluster_ids'];
+    }
+
+    /**
+     * Sets cluster_ids
+     *
+     * @param string[]|null $cluster_ids The clusters the datastore is available in, one or more: vms in any of them can have disks on it. A dir, nfs or rbd datastore can be in several, an lvmthin or san one is in one only (422). The caller must manage datastores in every one.
+     *
+     * @return self
+     */
+    public function setClusterIds($cluster_ids)
+    {
+        if (is_null($cluster_ids)) {
+            throw new \InvalidArgumentException('non-nullable cluster_ids cannot be null');
+        }
+
+
+        $this->container['cluster_ids'] = $cluster_ids;
 
         return $this;
     }

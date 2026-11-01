@@ -57,6 +57,8 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPITypes = [
         'cidr' => 'string',
         'cluster_id' => 'string',
+        'cluster_ids' => 'string[]',
+        'cluster_uplinks' => '\Uru\Sdk\V1\Model\ClusterUplinkRequest[]',
         'dhcp_guard' => 'bool',
         'dns_servers' => 'string[]',
         'enable_dhcp' => 'bool',
@@ -82,6 +84,8 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPIFormats = [
         'cidr' => null,
         'cluster_id' => null,
+        'cluster_ids' => null,
+        'cluster_uplinks' => null,
         'dhcp_guard' => null,
         'dns_servers' => null,
         'enable_dhcp' => null,
@@ -105,6 +109,8 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static array $openAPINullables = [
         'cidr' => false,
         'cluster_id' => false,
+        'cluster_ids' => false,
+        'cluster_uplinks' => false,
         'dhcp_guard' => false,
         'dns_servers' => false,
         'enable_dhcp' => false,
@@ -208,6 +214,8 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $attributeMap = [
         'cidr' => 'cidr',
         'cluster_id' => 'cluster_id',
+        'cluster_ids' => 'cluster_ids',
+        'cluster_uplinks' => 'cluster_uplinks',
         'dhcp_guard' => 'dhcp_guard',
         'dns_servers' => 'dns_servers',
         'enable_dhcp' => 'enable_dhcp',
@@ -231,6 +239,8 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $setters = [
         'cidr' => 'setCidr',
         'cluster_id' => 'setClusterId',
+        'cluster_ids' => 'setClusterIds',
+        'cluster_uplinks' => 'setClusterUplinks',
         'dhcp_guard' => 'setDhcpGuard',
         'dns_servers' => 'setDnsServers',
         'enable_dhcp' => 'setEnableDhcp',
@@ -254,6 +264,8 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $getters = [
         'cidr' => 'getCidr',
         'cluster_id' => 'getClusterId',
+        'cluster_ids' => 'getClusterIds',
+        'cluster_uplinks' => 'getClusterUplinks',
         'dhcp_guard' => 'getDhcpGuard',
         'dns_servers' => 'getDnsServers',
         'enable_dhcp' => 'getEnableDhcp',
@@ -343,6 +355,8 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         $this->setIfExists('cidr', $data ?? [], null);
         $this->setIfExists('cluster_id', $data ?? [], null);
+        $this->setIfExists('cluster_ids', $data ?? [], null);
+        $this->setIfExists('cluster_uplinks', $data ?? [], null);
         $this->setIfExists('dhcp_guard', $data ?? [], null);
         $this->setIfExists('dns_servers', $data ?? [], null);
         $this->setIfExists('enable_dhcp', $data ?? [], null);
@@ -468,7 +482,7 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id The cluster this network is attached to, not part of its identity. Empty means the deployment's only cluster, and is refused (422) once the deployment has two or more.
+     * @param string|null $cluster_id Deprecated, name the clusters in cluster_ids instead. With cluster_ids, the network's primary cluster, one of them (422 otherwise). Alone, the network's one cluster. Neither means the deployment's only cluster, and is refused (422) once the deployment has two or more.
      *
      * @return self
      */
@@ -478,6 +492,64 @@ class CreateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
         }
         $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_ids
+     *
+     * @return string[]|null
+     */
+    public function getClusterIds()
+    {
+        return $this->container['cluster_ids'];
+    }
+
+    /**
+     * Sets cluster_ids
+     *
+     * @param string[]|null $cluster_ids The clusters the network is available in, one or more: vms in any of them can be on it. The caller must manage networks in every one.
+     *
+     * @return self
+     */
+    public function setClusterIds($cluster_ids)
+    {
+        if (is_null($cluster_ids)) {
+            throw new \InvalidArgumentException('non-nullable cluster_ids cannot be null');
+        }
+
+
+        $this->container['cluster_ids'] = $cluster_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_uplinks
+     *
+     * @return \Uru\Sdk\V1\Model\ClusterUplinkRequest[]|null
+     */
+    public function getClusterUplinks()
+    {
+        return $this->container['cluster_uplinks'];
+    }
+
+    /**
+     * Sets cluster_uplinks
+     *
+     * @param \Uru\Sdk\V1\Model\ClusterUplinkRequest[]|null $cluster_uplinks For a VLAN network, the uplink it rides in each cluster of cluster_ids that uplink_id does not cover: each one of that cluster's uplinks, or the built-in Management uplink, which a network rides in every one of its clusters or in none. uplink_id is the uplink of the network's primary cluster, and of every cluster when it is Management.
+     *
+     * @return self
+     */
+    public function setClusterUplinks($cluster_uplinks)
+    {
+        if (is_null($cluster_uplinks)) {
+            throw new \InvalidArgumentException('non-nullable cluster_uplinks cannot be null');
+        }
+
+
+        $this->container['cluster_uplinks'] = $cluster_uplinks;
 
         return $this;
     }

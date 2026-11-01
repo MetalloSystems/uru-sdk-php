@@ -55,6 +55,7 @@ class AllocateReservedIPRequest implements ModelInterface, ArrayAccess, \JsonSer
       * @var string[]
       */
     protected static $openAPITypes = [
+        'cluster_id' => 'string',
         'ip_address' => 'string',
         'network_id' => 'string'
     ];
@@ -67,6 +68,7 @@ class AllocateReservedIPRequest implements ModelInterface, ArrayAccess, \JsonSer
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'cluster_id' => null,
         'ip_address' => null,
         'network_id' => null
     ];
@@ -77,6 +79,7 @@ class AllocateReservedIPRequest implements ModelInterface, ArrayAccess, \JsonSer
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'cluster_id' => false,
         'ip_address' => false,
         'network_id' => false
     ];
@@ -167,6 +170,7 @@ class AllocateReservedIPRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_id' => 'cluster_id',
         'ip_address' => 'ip_address',
         'network_id' => 'network_id'
     ];
@@ -177,6 +181,7 @@ class AllocateReservedIPRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
+        'cluster_id' => 'setClusterId',
         'ip_address' => 'setIpAddress',
         'network_id' => 'setNetworkId'
     ];
@@ -187,6 +192,7 @@ class AllocateReservedIPRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
+        'cluster_id' => 'getClusterId',
         'ip_address' => 'getIpAddress',
         'network_id' => 'getNetworkId'
     ];
@@ -248,6 +254,7 @@ class AllocateReservedIPRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('ip_address', $data ?? [], null);
         $this->setIfExists('network_id', $data ?? [], null);
     }
@@ -296,6 +303,33 @@ class AllocateReservedIPRequest implements ModelInterface, ArrayAccess, \JsonSer
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cluster_id
+     *
+     * @return string|null
+     */
+    public function getClusterId()
+    {
+        return $this->container['cluster_id'];
+    }
+
+    /**
+     * Sets cluster_id
+     *
+     * @param string|null $cluster_id The cluster the reserved IP is for, one of the network's clusters (422 otherwise). Omitted means the network's only cluster, and is refused (422) when the network is in several.
+     *
+     * @return self
+     */
+    public function setClusterId($cluster_id)
+    {
+        if (is_null($cluster_id)) {
+            throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
+        }
+        $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
 
     /**
      * Gets ip_address

@@ -55,6 +55,8 @@ class UpdateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var string[]
       */
     protected static $openAPITypes = [
+        'cluster_ids' => 'string[]',
+        'cluster_uplinks' => '\Uru\Sdk\V1\Model\ClusterUplinkRequest[]',
         'dhcp_guard' => 'bool',
         'dns_servers' => 'string[]',
         'enable_dhcp' => 'bool',
@@ -75,6 +77,8 @@ class UpdateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'cluster_ids' => null,
+        'cluster_uplinks' => null,
         'dhcp_guard' => null,
         'dns_servers' => null,
         'enable_dhcp' => null,
@@ -93,6 +97,8 @@ class UpdateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'cluster_ids' => false,
+        'cluster_uplinks' => false,
         'dhcp_guard' => false,
         'dns_servers' => false,
         'enable_dhcp' => false,
@@ -191,6 +197,8 @@ class UpdateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_ids' => 'cluster_ids',
+        'cluster_uplinks' => 'cluster_uplinks',
         'dhcp_guard' => 'dhcp_guard',
         'dns_servers' => 'dns_servers',
         'enable_dhcp' => 'enable_dhcp',
@@ -209,6 +217,8 @@ class UpdateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
+        'cluster_ids' => 'setClusterIds',
+        'cluster_uplinks' => 'setClusterUplinks',
         'dhcp_guard' => 'setDhcpGuard',
         'dns_servers' => 'setDnsServers',
         'enable_dhcp' => 'setEnableDhcp',
@@ -227,6 +237,8 @@ class UpdateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
+        'cluster_ids' => 'getClusterIds',
+        'cluster_uplinks' => 'getClusterUplinks',
         'dhcp_guard' => 'getDhcpGuard',
         'dns_servers' => 'getDnsServers',
         'enable_dhcp' => 'getEnableDhcp',
@@ -296,6 +308,8 @@ class UpdateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cluster_ids', $data ?? [], null);
+        $this->setIfExists('cluster_uplinks', $data ?? [], null);
         $this->setIfExists('dhcp_guard', $data ?? [], null);
         $this->setIfExists('dns_servers', $data ?? [], null);
         $this->setIfExists('enable_dhcp', $data ?? [], null);
@@ -361,6 +375,64 @@ class UpdateNetworkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cluster_ids
+     *
+     * @return string[]|null
+     */
+    public function getClusterIds()
+    {
+        return $this->container['cluster_ids'];
+    }
+
+    /**
+     * Sets cluster_ids
+     *
+     * @param string[]|null $cluster_ids Replaces the clusters the network is available in, one or more. A cluster taken out must have no vm with a NIC on the network, router attached to it or reserved IP on it (409, naming them). The caller must manage networks in every cluster it is in now and every one it adds.
+     *
+     * @return self
+     */
+    public function setClusterIds($cluster_ids)
+    {
+        if (is_null($cluster_ids)) {
+            throw new \InvalidArgumentException('non-nullable cluster_ids cannot be null');
+        }
+
+
+        $this->container['cluster_ids'] = $cluster_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_uplinks
+     *
+     * @return \Uru\Sdk\V1\Model\ClusterUplinkRequest[]|null
+     */
+    public function getClusterUplinks()
+    {
+        return $this->container['cluster_uplinks'];
+    }
+
+    /**
+     * Sets cluster_uplinks
+     *
+     * @param \Uru\Sdk\V1\Model\ClusterUplinkRequest[]|null $cluster_uplinks For a VLAN network, the uplink it rides in each cluster cluster_ids adds, as on create. A cluster it is in already keeps its uplink: changing it is a 422. A network on the Management uplink rides it in a cluster added without one.
+     *
+     * @return self
+     */
+    public function setClusterUplinks($cluster_uplinks)
+    {
+        if (is_null($cluster_uplinks)) {
+            throw new \InvalidArgumentException('non-nullable cluster_uplinks cannot be null');
+        }
+
+
+        $this->container['cluster_uplinks'] = $cluster_uplinks;
+
+        return $this;
+    }
 
     /**
      * Gets dhcp_guard

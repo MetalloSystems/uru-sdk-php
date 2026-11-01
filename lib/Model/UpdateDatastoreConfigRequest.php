@@ -55,6 +55,7 @@ class UpdateDatastoreConfigRequest implements ModelInterface, ArrayAccess, \Json
       * @var string[]
       */
     protected static $openAPITypes = [
+        'cluster_ids' => 'string[]',
         'config' => '\Uru\Sdk\V1\Model\DatastoreConfigRequest'
     ];
 
@@ -66,6 +67,7 @@ class UpdateDatastoreConfigRequest implements ModelInterface, ArrayAccess, \Json
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'cluster_ids' => null,
         'config' => null
     ];
 
@@ -75,6 +77,7 @@ class UpdateDatastoreConfigRequest implements ModelInterface, ArrayAccess, \Json
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'cluster_ids' => false,
         'config' => false
     ];
 
@@ -164,6 +167,7 @@ class UpdateDatastoreConfigRequest implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_ids' => 'cluster_ids',
         'config' => 'config'
     ];
 
@@ -173,6 +177,7 @@ class UpdateDatastoreConfigRequest implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $setters = [
+        'cluster_ids' => 'setClusterIds',
         'config' => 'setConfig'
     ];
 
@@ -182,6 +187,7 @@ class UpdateDatastoreConfigRequest implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $getters = [
+        'cluster_ids' => 'getClusterIds',
         'config' => 'getConfig'
     ];
 
@@ -242,6 +248,7 @@ class UpdateDatastoreConfigRequest implements ModelInterface, ArrayAccess, \Json
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cluster_ids', $data ?? [], null);
         $this->setIfExists('config', $data ?? [], null);
     }
 
@@ -286,6 +293,35 @@ class UpdateDatastoreConfigRequest implements ModelInterface, ArrayAccess, \Json
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cluster_ids
+     *
+     * @return string[]|null
+     */
+    public function getClusterIds()
+    {
+        return $this->container['cluster_ids'];
+    }
+
+    /**
+     * Sets cluster_ids
+     *
+     * @param string[]|null $cluster_ids Replaces the clusters the datastore is available in, one or more. An lvmthin or san datastore stays in its one cluster, and one in a folder in one (422). A cluster taken out must have no vm with a disk or an ISO on the datastore (409, naming them). The caller must manage datastores in every cluster it is in now and every one it adds. Omitted leaves them as they are.
+     *
+     * @return self
+     */
+    public function setClusterIds($cluster_ids)
+    {
+        if (is_null($cluster_ids)) {
+            throw new \InvalidArgumentException('non-nullable cluster_ids cannot be null');
+        }
+
+
+        $this->container['cluster_ids'] = $cluster_ids;
+
+        return $this;
+    }
 
     /**
      * Gets config

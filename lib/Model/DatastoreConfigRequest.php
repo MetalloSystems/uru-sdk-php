@@ -33,7 +33,7 @@ use \Uru\Sdk\V1\ObjectSerializer;
  * DatastoreConfigRequest Class Doc Comment
  *
  * @category Class
- * @description Holds the settings that depend on the datastore type, as when it was created. Only the config changes, never the type.
+ * @description Holds the settings that depend on the datastore type, as when it was created. Only the config changes, never the type. Omitted leaves the config as it is.
  * @package  Uru\Sdk\V1
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

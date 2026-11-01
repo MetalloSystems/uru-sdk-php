@@ -56,12 +56,14 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPITypes = [
         'cluster_id' => 'string',
+        'cluster_ids' => 'string[]',
         'config' => '\Uru\Sdk\V1\Model\DatastoreConfigResponse',
         'folder_id' => 'string',
         'id' => 'string',
         'name' => 'string',
         'node_id' => 'string',
         'nodes' => '\Uru\Sdk\V1\Model\DatastoreNode[]',
+        'other_cluster_count' => 'int',
         'task' => '\Uru\Sdk\V1\Model\DatastoreTask',
         'type' => 'string'
     ];
@@ -75,12 +77,14 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPIFormats = [
         'cluster_id' => null,
+        'cluster_ids' => null,
         'config' => null,
         'folder_id' => null,
         'id' => null,
         'name' => null,
         'node_id' => null,
         'nodes' => null,
+        'other_cluster_count' => null,
         'task' => null,
         'type' => null
     ];
@@ -92,12 +96,14 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static array $openAPINullables = [
         'cluster_id' => false,
+        'cluster_ids' => false,
         'config' => false,
         'folder_id' => false,
         'id' => false,
         'name' => false,
         'node_id' => false,
         'nodes' => false,
+        'other_cluster_count' => false,
         'task' => false,
         'type' => false
     ];
@@ -189,12 +195,14 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'cluster_id' => 'cluster_id',
+        'cluster_ids' => 'cluster_ids',
         'config' => 'config',
         'folder_id' => 'folder_id',
         'id' => 'id',
         'name' => 'name',
         'node_id' => 'node_id',
         'nodes' => 'nodes',
+        'other_cluster_count' => 'other_cluster_count',
         'task' => 'task',
         'type' => 'type'
     ];
@@ -206,12 +214,14 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'cluster_id' => 'setClusterId',
+        'cluster_ids' => 'setClusterIds',
         'config' => 'setConfig',
         'folder_id' => 'setFolderId',
         'id' => 'setId',
         'name' => 'setName',
         'node_id' => 'setNodeId',
         'nodes' => 'setNodes',
+        'other_cluster_count' => 'setOtherClusterCount',
         'task' => 'setTask',
         'type' => 'setType'
     ];
@@ -223,12 +233,14 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'cluster_id' => 'getClusterId',
+        'cluster_ids' => 'getClusterIds',
         'config' => 'getConfig',
         'folder_id' => 'getFolderId',
         'id' => 'getId',
         'name' => 'getName',
         'node_id' => 'getNodeId',
         'nodes' => 'getNodes',
+        'other_cluster_count' => 'getOtherClusterCount',
         'task' => 'getTask',
         'type' => 'getType'
     ];
@@ -312,12 +324,14 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('cluster_id', $data ?? [], null);
+        $this->setIfExists('cluster_ids', $data ?? [], null);
         $this->setIfExists('config', $data ?? [], null);
         $this->setIfExists('folder_id', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('node_id', $data ?? [], null);
         $this->setIfExists('nodes', $data ?? [], null);
+        $this->setIfExists('other_cluster_count', $data ?? [], null);
         $this->setIfExists('task', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
     }
@@ -386,7 +400,7 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id The UUID of the cluster the datastore belongs to.
+     * @param string|null $cluster_id Deprecated, read cluster_ids instead. One cluster of cluster_ids: the datastore's primary cluster when the caller can read it, else the first of cluster_ids.
      *
      * @return self
      */
@@ -396,6 +410,35 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
         }
         $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_ids
+     *
+     * @return string[]|null
+     */
+    public function getClusterIds()
+    {
+        return $this->container['cluster_ids'];
+    }
+
+    /**
+     * Sets cluster_ids
+     *
+     * @param string[]|null $cluster_ids The clusters the datastore is available in that the caller can read. Its vms run in any of them.
+     *
+     * @return self
+     */
+    public function setClusterIds($cluster_ids)
+    {
+        if (is_null($cluster_ids)) {
+            throw new \InvalidArgumentException('non-nullable cluster_ids cannot be null');
+        }
+
+
+        $this->container['cluster_ids'] = $cluster_ids;
 
         return $this;
     }
@@ -548,7 +591,7 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets nodes
      *
-     * @param \Uru\Sdk\V1\Model\DatastoreNode[]|null $nodes The datastore's state on each node that serves it: every node of its cluster, or its own node alone for an lvmthin one. Only a list or a get of datastores carries it.
+     * @param \Uru\Sdk\V1\Model\DatastoreNode[]|null $nodes The datastore's state on each node that serves it, of the clusters the caller can read: every node of each cluster it is in, or its own node alone for an lvmthin one. Only a list or a get of datastores carries it.
      *
      * @return self
      */
@@ -560,6 +603,33 @@ class DatastoreResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
 
 
         $this->container['nodes'] = $nodes;
+
+        return $this;
+    }
+
+    /**
+     * Gets other_cluster_count
+     *
+     * @return int|null
+     */
+    public function getOtherClusterCount()
+    {
+        return $this->container['other_cluster_count'];
+    }
+
+    /**
+     * Sets other_cluster_count
+     *
+     * @param int|null $other_cluster_count How many more clusters the datastore is available in, which the caller cannot read and are not named.
+     *
+     * @return self
+     */
+    public function setOtherClusterCount($other_cluster_count)
+    {
+        if (is_null($other_cluster_count)) {
+            throw new \InvalidArgumentException('non-nullable other_cluster_count cannot be null');
+        }
+        $this->container['other_cluster_count'] = $other_cluster_count;
 
         return $this;
     }

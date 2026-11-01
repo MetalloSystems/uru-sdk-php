@@ -56,6 +56,7 @@ class StorageEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'access_key_id' => 'string',
+        'backups' => 'int',
         'bucket' => 'string',
         'ca_bundle' => 'string',
         'created_at' => 'string',
@@ -81,6 +82,7 @@ class StorageEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'access_key_id' => null,
+        'backups' => null,
         'bucket' => null,
         'ca_bundle' => null,
         'created_at' => null,
@@ -104,6 +106,7 @@ class StorageEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'access_key_id' => false,
+        'backups' => false,
         'bucket' => false,
         'ca_bundle' => false,
         'created_at' => false,
@@ -207,6 +210,7 @@ class StorageEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'access_key_id' => 'access_key_id',
+        'backups' => 'backups',
         'bucket' => 'bucket',
         'ca_bundle' => 'ca_bundle',
         'created_at' => 'created_at',
@@ -230,6 +234,7 @@ class StorageEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'access_key_id' => 'setAccessKeyId',
+        'backups' => 'setBackups',
         'bucket' => 'setBucket',
         'ca_bundle' => 'setCaBundle',
         'created_at' => 'setCreatedAt',
@@ -253,6 +258,7 @@ class StorageEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'access_key_id' => 'getAccessKeyId',
+        'backups' => 'getBackups',
         'bucket' => 'getBucket',
         'ca_bundle' => 'getCaBundle',
         'created_at' => 'getCreatedAt',
@@ -344,6 +350,7 @@ class StorageEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('access_key_id', $data ?? [], null);
+        $this->setIfExists('backups', $data ?? [], null);
         $this->setIfExists('bucket', $data ?? [], null);
         $this->setIfExists('ca_bundle', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
@@ -434,6 +441,33 @@ class StorageEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable access_key_id cannot be null');
         }
         $this->container['access_key_id'] = $access_key_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets backups
+     *
+     * @return int|null
+     */
+    public function getBackups()
+    {
+        return $this->container['backups'];
+    }
+
+    /**
+     * Sets backups
+     *
+     * @param int|null $backups How many backups are on the endpoint. While any are, the endpoint cannot be deleted, and changing its URL or bucket leaves them where restore and delete no longer look.
+     *
+     * @return self
+     */
+    public function setBackups($backups)
+    {
+        if (is_null($backups)) {
+            throw new \InvalidArgumentException('non-nullable backups cannot be null');
+        }
+        $this->container['backups'] = $backups;
 
         return $this;
     }

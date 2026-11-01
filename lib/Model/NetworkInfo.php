@@ -59,6 +59,8 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'built_in' => 'bool',
         'cidr' => 'string',
         'cluster_id' => 'string',
+        'cluster_ids' => 'string[]',
+        'cluster_uplinks' => '\Uru\Sdk\V1\Model\ClusterUplink[]',
         'dhcp_enabled' => 'bool',
         'dhcp_guard' => 'bool',
         'dns_servers' => 'string[]',
@@ -69,6 +71,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'string',
         'mtu' => 'int',
         'name' => 'string',
+        'other_cluster_count' => 'int',
         'outbound' => '\Uru\Sdk\V1\Model\NetworkOutbound',
         'router_id' => 'string',
         'uplink_id' => 'string',
@@ -90,6 +93,8 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'built_in' => null,
         'cidr' => null,
         'cluster_id' => null,
+        'cluster_ids' => null,
+        'cluster_uplinks' => null,
         'dhcp_enabled' => null,
         'dhcp_guard' => null,
         'dns_servers' => null,
@@ -100,6 +105,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => null,
         'mtu' => null,
         'name' => null,
+        'other_cluster_count' => null,
         'outbound' => null,
         'router_id' => null,
         'uplink_id' => null,
@@ -119,6 +125,8 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'built_in' => false,
         'cidr' => false,
         'cluster_id' => false,
+        'cluster_ids' => false,
+        'cluster_uplinks' => false,
         'dhcp_enabled' => false,
         'dhcp_guard' => false,
         'dns_servers' => false,
@@ -129,6 +137,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => false,
         'mtu' => false,
         'name' => false,
+        'other_cluster_count' => false,
         'outbound' => false,
         'router_id' => false,
         'uplink_id' => false,
@@ -228,6 +237,8 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'built_in' => 'built_in',
         'cidr' => 'cidr',
         'cluster_id' => 'cluster_id',
+        'cluster_ids' => 'cluster_ids',
+        'cluster_uplinks' => 'cluster_uplinks',
         'dhcp_enabled' => 'dhcp_enabled',
         'dhcp_guard' => 'dhcp_guard',
         'dns_servers' => 'dns_servers',
@@ -238,6 +249,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'kind',
         'mtu' => 'mtu',
         'name' => 'name',
+        'other_cluster_count' => 'other_cluster_count',
         'outbound' => 'outbound',
         'router_id' => 'router_id',
         'uplink_id' => 'uplink_id',
@@ -257,6 +269,8 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'built_in' => 'setBuiltIn',
         'cidr' => 'setCidr',
         'cluster_id' => 'setClusterId',
+        'cluster_ids' => 'setClusterIds',
+        'cluster_uplinks' => 'setClusterUplinks',
         'dhcp_enabled' => 'setDhcpEnabled',
         'dhcp_guard' => 'setDhcpGuard',
         'dns_servers' => 'setDnsServers',
@@ -267,6 +281,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'setKind',
         'mtu' => 'setMtu',
         'name' => 'setName',
+        'other_cluster_count' => 'setOtherClusterCount',
         'outbound' => 'setOutbound',
         'router_id' => 'setRouterId',
         'uplink_id' => 'setUplinkId',
@@ -286,6 +301,8 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'built_in' => 'getBuiltIn',
         'cidr' => 'getCidr',
         'cluster_id' => 'getClusterId',
+        'cluster_ids' => 'getClusterIds',
+        'cluster_uplinks' => 'getClusterUplinks',
         'dhcp_enabled' => 'getDhcpEnabled',
         'dhcp_guard' => 'getDhcpGuard',
         'dns_servers' => 'getDnsServers',
@@ -296,6 +313,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'getKind',
         'mtu' => 'getMtu',
         'name' => 'getName',
+        'other_cluster_count' => 'getOtherClusterCount',
         'outbound' => 'getOutbound',
         'router_id' => 'getRouterId',
         'uplink_id' => 'getUplinkId',
@@ -383,6 +401,8 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('built_in', $data ?? [], null);
         $this->setIfExists('cidr', $data ?? [], null);
         $this->setIfExists('cluster_id', $data ?? [], null);
+        $this->setIfExists('cluster_ids', $data ?? [], null);
+        $this->setIfExists('cluster_uplinks', $data ?? [], null);
         $this->setIfExists('dhcp_enabled', $data ?? [], null);
         $this->setIfExists('dhcp_guard', $data ?? [], null);
         $this->setIfExists('dns_servers', $data ?? [], null);
@@ -393,6 +413,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('mtu', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('other_cluster_count', $data ?? [], null);
         $this->setIfExists('outbound', $data ?? [], null);
         $this->setIfExists('router_id', $data ?? [], null);
         $this->setIfExists('uplink_id', $data ?? [], null);
@@ -547,7 +568,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id The cluster this network belongs to.
+     * @param string|null $cluster_id Deprecated, read cluster_ids instead. One cluster of cluster_ids: the network's primary cluster when the caller can read it, else the first of cluster_ids.
      *
      * @return self
      */
@@ -557,6 +578,64 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
         }
         $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_ids
+     *
+     * @return string[]|null
+     */
+    public function getClusterIds()
+    {
+        return $this->container['cluster_ids'];
+    }
+
+    /**
+     * Sets cluster_ids
+     *
+     * @param string[]|null $cluster_ids The clusters the network is available in that the caller can read. Its VMs run in any of them. Empty for the built-in Management network, which is in every cluster.
+     *
+     * @return self
+     */
+    public function setClusterIds($cluster_ids)
+    {
+        if (is_null($cluster_ids)) {
+            throw new \InvalidArgumentException('non-nullable cluster_ids cannot be null');
+        }
+
+
+        $this->container['cluster_ids'] = $cluster_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_uplinks
+     *
+     * @return \Uru\Sdk\V1\Model\ClusterUplink[]|null
+     */
+    public function getClusterUplinks()
+    {
+        return $this->container['cluster_uplinks'];
+    }
+
+    /**
+     * Sets cluster_uplinks
+     *
+     * @param \Uru\Sdk\V1\Model\ClusterUplink[]|null $cluster_uplinks For a \"vlan\" network, the uplink it rides in each cluster of cluster_ids.
+     *
+     * @return self
+     */
+    public function setClusterUplinks($cluster_uplinks)
+    {
+        if (is_null($cluster_uplinks)) {
+            throw new \InvalidArgumentException('non-nullable cluster_uplinks cannot be null');
+        }
+
+
+        $this->container['cluster_uplinks'] = $cluster_uplinks;
 
         return $this;
     }
@@ -844,6 +923,33 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets other_cluster_count
+     *
+     * @return int|null
+     */
+    public function getOtherClusterCount()
+    {
+        return $this->container['other_cluster_count'];
+    }
+
+    /**
+     * Sets other_cluster_count
+     *
+     * @param int|null $other_cluster_count How many more clusters the network is available in, which the caller cannot read and are not named.
+     *
+     * @return self
+     */
+    public function setOtherClusterCount($other_cluster_count)
+    {
+        if (is_null($other_cluster_count)) {
+            throw new \InvalidArgumentException('non-nullable other_cluster_count cannot be null');
+        }
+        $this->container['other_cluster_count'] = $other_cluster_count;
+
+        return $this;
+    }
+
+    /**
      * Gets outbound
      *
      * @return \Uru\Sdk\V1\Model\NetworkOutbound|null
@@ -910,7 +1016,7 @@ class NetworkInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets uplink_id
      *
-     * @param string|null $uplink_id Set only for a \"vlan\" network.
+     * @param string|null $uplink_id Set only for a \"vlan\" network: the uplink it rides in its cluster_id. cluster_uplinks has the uplink of every cluster.
      *
      * @return self
      */

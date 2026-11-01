@@ -144,6 +144,9 @@ class DatastoresApi
         'uploadDatastoreChunk' => [
             'application/octet-stream',
         ],
+        'wipeSANLUN' => [
+            'application/json',
+        ],
     ];
 
     /**
@@ -8625,7 +8628,7 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\DatastoreEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\DatastoreEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function updateDatastore($id, $update_datastore_config_request, string $contentType = self::contentTypes['updateDatastore'][0])
     {
@@ -8644,7 +8647,7 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\DatastoreEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\DatastoreEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateDatastoreWithHttpInfo($id, $update_datastore_config_request, string $contentType = self::contentTypes['updateDatastore'][0])
     {
@@ -8699,6 +8702,12 @@ class DatastoresApi
                         $response,
                     );
                 case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -8773,6 +8782,14 @@ class DatastoresApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -9436,6 +9453,415 @@ class DatastoresApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation wipeSANLUN
+     *
+     * Wipe a leftover SAN LUN
+     *
+     * @param  string $id Cluster UUID (required)
+     * @param  string $wwid The LUN&#39;s WWID, as the cluster&#39;s LUN list gives it (required)
+     * @param  \Uru\Sdk\V1\Model\WipeLeftoverLUNRequest $wipe_leftover_lun_request The deleted datastore the LUN holds (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['wipeSANLUN'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function wipeSANLUN($id, $wwid, $wipe_leftover_lun_request, string $contentType = self::contentTypes['wipeSANLUN'][0])
+    {
+        list($response) = $this->wipeSANLUNWithHttpInfo($id, $wwid, $wipe_leftover_lun_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation wipeSANLUNWithHttpInfo
+     *
+     * Wipe a leftover SAN LUN
+     *
+     * @param  string $id Cluster UUID (required)
+     * @param  string $wwid The LUN&#39;s WWID, as the cluster&#39;s LUN list gives it (required)
+     * @param  \Uru\Sdk\V1\Model\WipeLeftoverLUNRequest $wipe_leftover_lun_request The deleted datastore the LUN holds (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['wipeSANLUN'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function wipeSANLUNWithHttpInfo($id, $wwid, $wipe_leftover_lun_request, string $contentType = self::contentTypes['wipeSANLUN'][0])
+    {
+        $request = $this->wipeSANLUNRequest($id, $wwid, $wipe_leftover_lun_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation wipeSANLUNAsync
+     *
+     * Wipe a leftover SAN LUN
+     *
+     * @param  string $id Cluster UUID (required)
+     * @param  string $wwid The LUN&#39;s WWID, as the cluster&#39;s LUN list gives it (required)
+     * @param  \Uru\Sdk\V1\Model\WipeLeftoverLUNRequest $wipe_leftover_lun_request The deleted datastore the LUN holds (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['wipeSANLUN'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function wipeSANLUNAsync($id, $wwid, $wipe_leftover_lun_request, string $contentType = self::contentTypes['wipeSANLUN'][0])
+    {
+        return $this->wipeSANLUNAsyncWithHttpInfo($id, $wwid, $wipe_leftover_lun_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation wipeSANLUNAsyncWithHttpInfo
+     *
+     * Wipe a leftover SAN LUN
+     *
+     * @param  string $id Cluster UUID (required)
+     * @param  string $wwid The LUN&#39;s WWID, as the cluster&#39;s LUN list gives it (required)
+     * @param  \Uru\Sdk\V1\Model\WipeLeftoverLUNRequest $wipe_leftover_lun_request The deleted datastore the LUN holds (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['wipeSANLUN'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function wipeSANLUNAsyncWithHttpInfo($id, $wwid, $wipe_leftover_lun_request, string $contentType = self::contentTypes['wipeSANLUN'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope';
+        $request = $this->wipeSANLUNRequest($id, $wwid, $wipe_leftover_lun_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'wipeSANLUN'
+     *
+     * @param  string $id Cluster UUID (required)
+     * @param  string $wwid The LUN&#39;s WWID, as the cluster&#39;s LUN list gives it (required)
+     * @param  \Uru\Sdk\V1\Model\WipeLeftoverLUNRequest $wipe_leftover_lun_request The deleted datastore the LUN holds (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['wipeSANLUN'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function wipeSANLUNRequest($id, $wwid, $wipe_leftover_lun_request, string $contentType = self::contentTypes['wipeSANLUN'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling wipeSANLUN'
+            );
+        }
+
+        // verify the required parameter 'wwid' is set
+        if ($wwid === null || (is_array($wwid) && count($wwid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $wwid when calling wipeSANLUN'
+            );
+        }
+
+        // verify the required parameter 'wipe_leftover_lun_request' is set
+        if ($wipe_leftover_lun_request === null || (is_array($wipe_leftover_lun_request) && count($wipe_leftover_lun_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $wipe_leftover_lun_request when calling wipeSANLUN'
+            );
+        }
+
+
+        $resourcePath = '/clusters/{id}/san/luns/{wwid}/wipe';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($wwid !== null) {
+            $resourcePath = str_replace(
+                '{' . 'wwid' . '}',
+                ObjectSerializer::toPathValue($wwid),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($wipe_leftover_lun_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($wipe_leftover_lun_request));
+            } else {
+                $httpBody = $wipe_leftover_lun_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
