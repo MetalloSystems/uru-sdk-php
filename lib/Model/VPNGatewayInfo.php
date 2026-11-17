@@ -513,7 +513,7 @@ class VPNGatewayInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id The UUID of the cluster the router, and so the gateway, is in.
+     * @param string|null $cluster_id The UUID of the cluster the appliance runs in, one of the router's. Empty for a caller who cannot read that cluster.
      *
      * @return self
      */

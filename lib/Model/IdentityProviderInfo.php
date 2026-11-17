@@ -279,6 +279,8 @@ class IdentityProviderInfo implements ModelInterface, ArrayAccess, \JsonSerializ
     public const PROVIDER_TYPE_ENTRA_ID = 'entra_id';
     public const PROVIDER_TYPE_KEYCLOAK = 'keycloak';
     public const PROVIDER_TYPE_GENERIC_OIDC = 'generic_oidc';
+    public const PROVIDER_TYPE_LDAP = 'ldap';
+    public const PROVIDER_TYPE_ACTIVE_DIRECTORY = 'active_directory';
 
     /**
      * Gets allowable values of the enum
@@ -293,6 +295,8 @@ class IdentityProviderInfo implements ModelInterface, ArrayAccess, \JsonSerializ
             self::PROVIDER_TYPE_ENTRA_ID,
             self::PROVIDER_TYPE_KEYCLOAK,
             self::PROVIDER_TYPE_GENERIC_OIDC,
+            self::PROVIDER_TYPE_LDAP,
+            self::PROVIDER_TYPE_ACTIVE_DIRECTORY,
         ];
     }
 

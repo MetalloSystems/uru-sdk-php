@@ -56,6 +56,7 @@ class UsageThresholds implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
+        'at_cpu_limit_ratio' => 'float',
         'idle_cpu_ratio' => 'float',
         'idle_disk_io_bytes_per_second' => 'float',
         'idle_network_bytes_per_second' => 'float',
@@ -76,6 +77,7 @@ class UsageThresholds implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'at_cpu_limit_ratio' => null,
         'idle_cpu_ratio' => null,
         'idle_disk_io_bytes_per_second' => null,
         'idle_network_bytes_per_second' => null,
@@ -94,6 +96,7 @@ class UsageThresholds implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'at_cpu_limit_ratio' => false,
         'idle_cpu_ratio' => false,
         'idle_disk_io_bytes_per_second' => false,
         'idle_network_bytes_per_second' => false,
@@ -192,6 +195,7 @@ class UsageThresholds implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'at_cpu_limit_ratio' => 'at_cpu_limit_ratio',
         'idle_cpu_ratio' => 'idle_cpu_ratio',
         'idle_disk_io_bytes_per_second' => 'idle_disk_io_bytes_per_second',
         'idle_network_bytes_per_second' => 'idle_network_bytes_per_second',
@@ -210,6 +214,7 @@ class UsageThresholds implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'at_cpu_limit_ratio' => 'setAtCpuLimitRatio',
         'idle_cpu_ratio' => 'setIdleCpuRatio',
         'idle_disk_io_bytes_per_second' => 'setIdleDiskIoBytesPerSecond',
         'idle_network_bytes_per_second' => 'setIdleNetworkBytesPerSecond',
@@ -228,6 +233,7 @@ class UsageThresholds implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'at_cpu_limit_ratio' => 'getAtCpuLimitRatio',
         'idle_cpu_ratio' => 'getIdleCpuRatio',
         'idle_disk_io_bytes_per_second' => 'getIdleDiskIoBytesPerSecond',
         'idle_network_bytes_per_second' => 'getIdleNetworkBytesPerSecond',
@@ -297,6 +303,7 @@ class UsageThresholds implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('at_cpu_limit_ratio', $data ?? [], null);
         $this->setIfExists('idle_cpu_ratio', $data ?? [], null);
         $this->setIfExists('idle_disk_io_bytes_per_second', $data ?? [], null);
         $this->setIfExists('idle_network_bytes_per_second', $data ?? [], null);
@@ -350,6 +357,33 @@ class UsageThresholds implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets at_cpu_limit_ratio
+     *
+     * @return float|null
+     */
+    public function getAtCpuLimitRatio()
+    {
+        return $this->container['at_cpu_limit_ratio'];
+    }
+
+    /**
+     * Sets at_cpu_limit_ratio
+     *
+     * @param float|null $at_cpu_limit_ratio A VM is held at its CPU limit when its p95 CPU use, as a share of what its CPU limit lets it use (0 to 1), is at least this.
+     *
+     * @return self
+     */
+    public function setAtCpuLimitRatio($at_cpu_limit_ratio)
+    {
+        if (is_null($at_cpu_limit_ratio)) {
+            throw new \InvalidArgumentException('non-nullable at_cpu_limit_ratio cannot be null');
+        }
+        $this->container['at_cpu_limit_ratio'] = $at_cpu_limit_ratio;
+
+        return $this;
+    }
 
     /**
      * Gets idle_cpu_ratio

@@ -57,6 +57,7 @@ class ClusterSettings implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'balancer' => '\Uru\Sdk\V1\Model\BalancerSettings',
         'cluster_id' => 'string',
+        'cpu_baseline' => 'string',
         'ha' => '\Uru\Sdk\V1\Model\HASettings',
         'host_memory_reserve_mb' => 'int',
         'licensed' => '\Uru\Sdk\V1\Model\LicensedFeatures',
@@ -74,6 +75,7 @@ class ClusterSettings implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'balancer' => null,
         'cluster_id' => null,
+        'cpu_baseline' => null,
         'ha' => null,
         'host_memory_reserve_mb' => null,
         'licensed' => null,
@@ -89,6 +91,7 @@ class ClusterSettings implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'balancer' => false,
         'cluster_id' => false,
+        'cpu_baseline' => false,
         'ha' => false,
         'host_memory_reserve_mb' => false,
         'licensed' => false,
@@ -184,6 +187,7 @@ class ClusterSettings implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'balancer' => 'balancer',
         'cluster_id' => 'cluster_id',
+        'cpu_baseline' => 'cpu_baseline',
         'ha' => 'ha',
         'host_memory_reserve_mb' => 'host_memory_reserve_mb',
         'licensed' => 'licensed',
@@ -199,6 +203,7 @@ class ClusterSettings implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'balancer' => 'setBalancer',
         'cluster_id' => 'setClusterId',
+        'cpu_baseline' => 'setCpuBaseline',
         'ha' => 'setHa',
         'host_memory_reserve_mb' => 'setHostMemoryReserveMb',
         'licensed' => 'setLicensed',
@@ -214,6 +219,7 @@ class ClusterSettings implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'balancer' => 'getBalancer',
         'cluster_id' => 'getClusterId',
+        'cpu_baseline' => 'getCpuBaseline',
         'ha' => 'getHa',
         'host_memory_reserve_mb' => 'getHostMemoryReserveMb',
         'licensed' => 'getLicensed',
@@ -297,6 +303,7 @@ class ClusterSettings implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('balancer', $data ?? [], null);
         $this->setIfExists('cluster_id', $data ?? [], null);
+        $this->setIfExists('cpu_baseline', $data ?? [], null);
         $this->setIfExists('ha', $data ?? [], null);
         $this->setIfExists('host_memory_reserve_mb', $data ?? [], null);
         $this->setIfExists('licensed', $data ?? [], null);
@@ -405,6 +412,33 @@ class ClusterSettings implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
         }
         $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpu_baseline
+     *
+     * @return string|null
+     */
+    public function getCpuBaseline()
+    {
+        return $this->container['cpu_baseline'];
+    }
+
+    /**
+     * Sets cpu_baseline
+     *
+     * @param string|null $cpu_baseline The CPU the cluster's vms boot with: host (each vm gets its node's own CPU, the default) or the model of one of the cluster's CPU baselines (GET /clusters/{id}/cpu-baselines), which every node of the cluster runs, so vms live-migrate between nodes of different CPUs. A vm takes it when it next starts from off.
+     *
+     * @return self
+     */
+    public function setCpuBaseline($cpu_baseline)
+    {
+        if (is_null($cpu_baseline)) {
+            throw new \InvalidArgumentException('non-nullable cpu_baseline cannot be null');
+        }
+        $this->container['cpu_baseline'] = $cpu_baseline;
 
         return $this;
     }

@@ -135,15 +135,16 @@ class AuditApi
      * @param  string|null $action Exact action match (optional)
      * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
+     * @param  string|null $cluster_id Only the entries of this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\AuditPageEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\AuditPageEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
-    public function listAuditEntries($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['listAuditEntries'][0])
+    public function listAuditEntries($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, $cluster_id = null, string $contentType = self::contentTypes['listAuditEntries'][0])
     {
-        list($response) = $this->listAuditEntriesWithHttpInfo($from, $to, $actor, $resource_type, $action, $limit, $cursor, $contentType);
+        list($response) = $this->listAuditEntriesWithHttpInfo($from, $to, $actor, $resource_type, $action, $limit, $cursor, $cluster_id, $contentType);
         return $response;
     }
 
@@ -159,15 +160,16 @@ class AuditApi
      * @param  string|null $action Exact action match (optional)
      * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
+     * @param  string|null $cluster_id Only the entries of this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\AuditPageEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\AuditPageEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listAuditEntriesWithHttpInfo($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['listAuditEntries'][0])
+    public function listAuditEntriesWithHttpInfo($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, $cluster_id = null, string $contentType = self::contentTypes['listAuditEntries'][0])
     {
-        $request = $this->listAuditEntriesRequest($from, $to, $actor, $resource_type, $action, $limit, $cursor, $contentType);
+        $request = $this->listAuditEntriesRequest($from, $to, $actor, $resource_type, $action, $limit, $cursor, $cluster_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -196,6 +198,12 @@ class AuditApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\AuditPageEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
@@ -255,6 +263,14 @@ class AuditApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -306,14 +322,15 @@ class AuditApi
      * @param  string|null $action Exact action match (optional)
      * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
+     * @param  string|null $cluster_id Only the entries of this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listAuditEntriesAsync($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['listAuditEntries'][0])
+    public function listAuditEntriesAsync($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, $cluster_id = null, string $contentType = self::contentTypes['listAuditEntries'][0])
     {
-        return $this->listAuditEntriesAsyncWithHttpInfo($from, $to, $actor, $resource_type, $action, $limit, $cursor, $contentType)
+        return $this->listAuditEntriesAsyncWithHttpInfo($from, $to, $actor, $resource_type, $action, $limit, $cursor, $cluster_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -333,15 +350,16 @@ class AuditApi
      * @param  string|null $action Exact action match (optional)
      * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
+     * @param  string|null $cluster_id Only the entries of this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listAuditEntriesAsyncWithHttpInfo($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['listAuditEntries'][0])
+    public function listAuditEntriesAsyncWithHttpInfo($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, $cluster_id = null, string $contentType = self::contentTypes['listAuditEntries'][0])
     {
         $returnType = '\Uru\Sdk\V1\Model\AuditPageEnvelope';
-        $request = $this->listAuditEntriesRequest($from, $to, $actor, $resource_type, $action, $limit, $cursor, $contentType);
+        $request = $this->listAuditEntriesRequest($from, $to, $actor, $resource_type, $action, $limit, $cursor, $cluster_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -389,13 +407,15 @@ class AuditApi
      * @param  string|null $action Exact action match (optional)
      * @param  int|null $limit Page size, default 50 (zero or negative also means 50), clamped to 200 (optional)
      * @param  string|null $cursor Opaque next_cursor from a previous page (optional)
+     * @param  string|null $cluster_id Only the entries of this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuditEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listAuditEntriesRequest($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, string $contentType = self::contentTypes['listAuditEntries'][0])
+    public function listAuditEntriesRequest($from = null, $to = null, $actor = null, $resource_type = null, $action = null, $limit = null, $cursor = null, $cluster_id = null, string $contentType = self::contentTypes['listAuditEntries'][0])
     {
+
 
 
 
@@ -470,6 +490,15 @@ class AuditApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $cursor,
             'cursor', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cluster_id,
+            'cluster_id', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

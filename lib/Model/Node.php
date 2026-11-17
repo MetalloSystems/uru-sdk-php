@@ -62,10 +62,14 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'cert_not_after' => 'string',
         'cluster_id' => 'string',
         'cpu_cores' => 'int',
+        'cpu_features' => 'string[]',
+        'cpu_mhz' => 'int',
         'cpu_model' => 'string',
+        'cpu_models' => 'string[]',
         'cpu_pct' => 'float',
         'cpu_sockets' => 'int',
         'cpu_threads' => 'int',
+        'cpu_vendor' => 'string',
         'created_at' => 'string',
         'data_inodes_total' => 'int',
         'data_inodes_used' => 'int',
@@ -81,6 +85,7 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_build' => 'int',
         'image_version' => 'string',
         'interfaces' => '\Uru\Sdk\V1\Model\ReportedNIC[]',
+        'iscsi_error' => 'string',
         'last_seen' => 'string',
         'lock_host_id' => 'int',
         'maintenance_mode' => 'bool',
@@ -105,7 +110,9 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'update_revert_reason' => 'string',
         'updated_at' => 'string',
         'virtio_win_version' => 'string',
-        'vpn_appliance_build' => 'string'
+        'vpn_appliance_build' => 'string',
+        'wg_address' => 'string',
+        'wg_public_key' => 'string'
     ];
 
     /**
@@ -123,10 +130,14 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'cert_not_after' => null,
         'cluster_id' => null,
         'cpu_cores' => null,
+        'cpu_features' => null,
+        'cpu_mhz' => null,
         'cpu_model' => null,
+        'cpu_models' => null,
         'cpu_pct' => null,
         'cpu_sockets' => null,
         'cpu_threads' => null,
+        'cpu_vendor' => null,
         'created_at' => null,
         'data_inodes_total' => null,
         'data_inodes_used' => null,
@@ -142,6 +153,7 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_build' => null,
         'image_version' => null,
         'interfaces' => null,
+        'iscsi_error' => null,
         'last_seen' => null,
         'lock_host_id' => null,
         'maintenance_mode' => null,
@@ -166,7 +178,9 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'update_revert_reason' => null,
         'updated_at' => null,
         'virtio_win_version' => null,
-        'vpn_appliance_build' => null
+        'vpn_appliance_build' => null,
+        'wg_address' => null,
+        'wg_public_key' => null
     ];
 
     /**
@@ -182,10 +196,14 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'cert_not_after' => true,
         'cluster_id' => true,
         'cpu_cores' => false,
+        'cpu_features' => true,
+        'cpu_mhz' => false,
         'cpu_model' => false,
+        'cpu_models' => true,
         'cpu_pct' => false,
         'cpu_sockets' => false,
         'cpu_threads' => false,
+        'cpu_vendor' => false,
         'created_at' => false,
         'data_inodes_total' => false,
         'data_inodes_used' => false,
@@ -201,6 +219,7 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_build' => false,
         'image_version' => false,
         'interfaces' => true,
+        'iscsi_error' => false,
         'last_seen' => false,
         'lock_host_id' => true,
         'maintenance_mode' => false,
@@ -225,7 +244,9 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'update_revert_reason' => false,
         'updated_at' => false,
         'virtio_win_version' => false,
-        'vpn_appliance_build' => false
+        'vpn_appliance_build' => false,
+        'wg_address' => true,
+        'wg_public_key' => true
     ];
 
     /**
@@ -321,10 +342,14 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'cert_not_after' => 'cert_not_after',
         'cluster_id' => 'cluster_id',
         'cpu_cores' => 'cpu_cores',
+        'cpu_features' => 'cpu_features',
+        'cpu_mhz' => 'cpu_mhz',
         'cpu_model' => 'cpu_model',
+        'cpu_models' => 'cpu_models',
         'cpu_pct' => 'cpu_pct',
         'cpu_sockets' => 'cpu_sockets',
         'cpu_threads' => 'cpu_threads',
+        'cpu_vendor' => 'cpu_vendor',
         'created_at' => 'created_at',
         'data_inodes_total' => 'data_inodes_total',
         'data_inodes_used' => 'data_inodes_used',
@@ -340,6 +365,7 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_build' => 'image_build',
         'image_version' => 'image_version',
         'interfaces' => 'interfaces',
+        'iscsi_error' => 'iscsi_error',
         'last_seen' => 'last_seen',
         'lock_host_id' => 'lock_host_id',
         'maintenance_mode' => 'maintenance_mode',
@@ -364,7 +390,9 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'update_revert_reason' => 'update_revert_reason',
         'updated_at' => 'updated_at',
         'virtio_win_version' => 'virtio_win_version',
-        'vpn_appliance_build' => 'vpn_appliance_build'
+        'vpn_appliance_build' => 'vpn_appliance_build',
+        'wg_address' => 'wg_address',
+        'wg_public_key' => 'wg_public_key'
     ];
 
     /**
@@ -380,10 +408,14 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'cert_not_after' => 'setCertNotAfter',
         'cluster_id' => 'setClusterId',
         'cpu_cores' => 'setCpuCores',
+        'cpu_features' => 'setCpuFeatures',
+        'cpu_mhz' => 'setCpuMhz',
         'cpu_model' => 'setCpuModel',
+        'cpu_models' => 'setCpuModels',
         'cpu_pct' => 'setCpuPct',
         'cpu_sockets' => 'setCpuSockets',
         'cpu_threads' => 'setCpuThreads',
+        'cpu_vendor' => 'setCpuVendor',
         'created_at' => 'setCreatedAt',
         'data_inodes_total' => 'setDataInodesTotal',
         'data_inodes_used' => 'setDataInodesUsed',
@@ -399,6 +431,7 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_build' => 'setImageBuild',
         'image_version' => 'setImageVersion',
         'interfaces' => 'setInterfaces',
+        'iscsi_error' => 'setIscsiError',
         'last_seen' => 'setLastSeen',
         'lock_host_id' => 'setLockHostId',
         'maintenance_mode' => 'setMaintenanceMode',
@@ -423,7 +456,9 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'update_revert_reason' => 'setUpdateRevertReason',
         'updated_at' => 'setUpdatedAt',
         'virtio_win_version' => 'setVirtioWinVersion',
-        'vpn_appliance_build' => 'setVpnApplianceBuild'
+        'vpn_appliance_build' => 'setVpnApplianceBuild',
+        'wg_address' => 'setWgAddress',
+        'wg_public_key' => 'setWgPublicKey'
     ];
 
     /**
@@ -439,10 +474,14 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'cert_not_after' => 'getCertNotAfter',
         'cluster_id' => 'getClusterId',
         'cpu_cores' => 'getCpuCores',
+        'cpu_features' => 'getCpuFeatures',
+        'cpu_mhz' => 'getCpuMhz',
         'cpu_model' => 'getCpuModel',
+        'cpu_models' => 'getCpuModels',
         'cpu_pct' => 'getCpuPct',
         'cpu_sockets' => 'getCpuSockets',
         'cpu_threads' => 'getCpuThreads',
+        'cpu_vendor' => 'getCpuVendor',
         'created_at' => 'getCreatedAt',
         'data_inodes_total' => 'getDataInodesTotal',
         'data_inodes_used' => 'getDataInodesUsed',
@@ -458,6 +497,7 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'image_build' => 'getImageBuild',
         'image_version' => 'getImageVersion',
         'interfaces' => 'getInterfaces',
+        'iscsi_error' => 'getIscsiError',
         'last_seen' => 'getLastSeen',
         'lock_host_id' => 'getLockHostId',
         'maintenance_mode' => 'getMaintenanceMode',
@@ -482,7 +522,9 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         'update_revert_reason' => 'getUpdateRevertReason',
         'updated_at' => 'getUpdatedAt',
         'virtio_win_version' => 'getVirtioWinVersion',
-        'vpn_appliance_build' => 'getVpnApplianceBuild'
+        'vpn_appliance_build' => 'getVpnApplianceBuild',
+        'wg_address' => 'getWgAddress',
+        'wg_public_key' => 'getWgPublicKey'
     ];
 
     /**
@@ -616,10 +658,14 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('cert_not_after', $data ?? [], null);
         $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('cpu_cores', $data ?? [], null);
+        $this->setIfExists('cpu_features', $data ?? [], null);
+        $this->setIfExists('cpu_mhz', $data ?? [], null);
         $this->setIfExists('cpu_model', $data ?? [], null);
+        $this->setIfExists('cpu_models', $data ?? [], null);
         $this->setIfExists('cpu_pct', $data ?? [], null);
         $this->setIfExists('cpu_sockets', $data ?? [], null);
         $this->setIfExists('cpu_threads', $data ?? [], null);
+        $this->setIfExists('cpu_vendor', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('data_inodes_total', $data ?? [], null);
         $this->setIfExists('data_inodes_used', $data ?? [], null);
@@ -635,6 +681,7 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('image_build', $data ?? [], null);
         $this->setIfExists('image_version', $data ?? [], null);
         $this->setIfExists('interfaces', $data ?? [], null);
+        $this->setIfExists('iscsi_error', $data ?? [], null);
         $this->setIfExists('last_seen', $data ?? [], null);
         $this->setIfExists('lock_host_id', $data ?? [], null);
         $this->setIfExists('maintenance_mode', $data ?? [], null);
@@ -660,6 +707,8 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('virtio_win_version', $data ?? [], null);
         $this->setIfExists('vpn_appliance_build', $data ?? [], null);
+        $this->setIfExists('wg_address', $data ?? [], null);
+        $this->setIfExists('wg_public_key', $data ?? [], null);
     }
 
     /**
@@ -935,6 +984,69 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets cpu_features
+     *
+     * @return string[]|null
+     */
+    public function getCpuFeatures()
+    {
+        return $this->container['cpu_features'];
+    }
+
+    /**
+     * Sets cpu_features
+     *
+     * @param string[]|null $cpu_features The features of the node's CPU a migratable guest can see, as its hypervisor names them, e.g. \"avx2\". A running VM live-migrates only to a node whose CPU has every feature of the node it runs on. Empty as for cpu_vendor.
+     *
+     * @return self
+     */
+    public function setCpuFeatures($cpu_features)
+    {
+        if (is_null($cpu_features)) {
+            array_push($this->openAPINullablesSetToNull, 'cpu_features');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cpu_features', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+
+        $this->container['cpu_features'] = $cpu_features;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpu_mhz
+     *
+     * @return int|null
+     */
+    public function getCpuMhz()
+    {
+        return $this->container['cpu_mhz'];
+    }
+
+    /**
+     * Sets cpu_mhz
+     *
+     * @param int|null $cpu_mhz The clock of one of the node's CPU cores in MHz: its nominal frequency where the node can tell, else the highest or the current one. A VM's cpu_limit_mhz is measured against it on this node. 0 until the node's agent reports it on join, or where the node cannot tell.
+     *
+     * @return self
+     */
+    public function setCpuMhz($cpu_mhz)
+    {
+        if (is_null($cpu_mhz)) {
+            throw new \InvalidArgumentException('non-nullable cpu_mhz cannot be null');
+        }
+        $this->container['cpu_mhz'] = $cpu_mhz;
+
+        return $this;
+    }
+
+    /**
      * Gets cpu_model
      *
      * @return string|null
@@ -957,6 +1069,42 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable cpu_model cannot be null');
         }
         $this->container['cpu_model'] = $cpu_model;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpu_models
+     *
+     * @return string[]|null
+     */
+    public function getCpuModels()
+    {
+        return $this->container['cpu_models'];
+    }
+
+    /**
+     * Sets cpu_models
+     *
+     * @param string[]|null $cpu_models The named CPU models a guest can boot with on the node, e.g. \"EPYC-Rome\": the cluster CPU baselines it can run. Empty as for cpu_vendor.
+     *
+     * @return self
+     */
+    public function setCpuModels($cpu_models)
+    {
+        if (is_null($cpu_models)) {
+            array_push($this->openAPINullablesSetToNull, 'cpu_models');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cpu_models', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+
+        $this->container['cpu_models'] = $cpu_models;
 
         return $this;
     }
@@ -1038,6 +1186,33 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable cpu_threads cannot be null');
         }
         $this->container['cpu_threads'] = $cpu_threads;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpu_vendor
+     *
+     * @return string|null
+     */
+    public function getCpuVendor()
+    {
+        return $this->container['cpu_vendor'];
+    }
+
+    /**
+     * Sets cpu_vendor
+     *
+     * @param string|null $cpu_vendor The vendor of the node's CPU as its hypervisor reports it, e.g. \"AMD\" or \"Intel\". Empty until the node's agent reports it on join, or where the node could not read it.
+     *
+     * @return self
+     */
+    public function setCpuVendor($cpu_vendor)
+    {
+        if (is_null($cpu_vendor)) {
+            throw new \InvalidArgumentException('non-nullable cpu_vendor cannot be null');
+        }
+        $this->container['cpu_vendor'] = $cpu_vendor;
 
         return $this;
     }
@@ -1469,6 +1644,33 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
         $this->container['interfaces'] = $interfaces;
+
+        return $this;
+    }
+
+    /**
+     * Gets iscsi_error
+     *
+     * @return string|null
+     */
+    public function getIscsiError()
+    {
+        return $this->container['iscsi_error'];
+    }
+
+    /**
+     * Sets iscsi_error
+     *
+     * @param string|null $iscsi_error Why the node's iSCSI failed as a whole, as its last heartbeat said: it could not read its sessions, or its last sync failed. Empty when nothing is wrong. GET /nodes/{id}/iscsi shows it with the sessions.
+     *
+     * @return self
+     */
+    public function setIscsiError($iscsi_error)
+    {
+        if (is_null($iscsi_error)) {
+            throw new \InvalidArgumentException('non-nullable iscsi_error cannot be null');
+        }
+        $this->container['iscsi_error'] = $iscsi_error;
 
         return $this;
     }
@@ -2192,6 +2394,74 @@ class Node implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable vpn_appliance_build cannot be null');
         }
         $this->container['vpn_appliance_build'] = $vpn_appliance_build;
+
+        return $this;
+    }
+
+    /**
+     * Gets wg_address
+     *
+     * @return string|null
+     */
+    public function getWgAddress()
+    {
+        return $this->container['wg_address'];
+    }
+
+    /**
+     * Sets wg_address
+     *
+     * @param string|null $wg_address The node's address in its WireGuard tunnel to the control plane, null with wg_public_key.
+     *
+     * @return self
+     */
+    public function setWgAddress($wg_address)
+    {
+        if (is_null($wg_address)) {
+            array_push($this->openAPINullablesSetToNull, 'wg_address');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wg_address', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['wg_address'] = $wg_address;
+
+        return $this;
+    }
+
+    /**
+     * Gets wg_public_key
+     *
+     * @return string|null
+     */
+    public function getWgPublicKey()
+    {
+        return $this->container['wg_public_key'];
+    }
+
+    /**
+     * Sets wg_public_key
+     *
+     * @param string|null $wg_public_key The WireGuard public key the node enrolled with, where it reaches the control plane over WireGuard. Null for a node that dials the control plane directly.
+     *
+     * @return self
+     */
+    public function setWgPublicKey($wg_public_key)
+    {
+        if (is_null($wg_public_key)) {
+            array_push($this->openAPINullablesSetToNull, 'wg_public_key');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wg_public_key', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['wg_public_key'] = $wg_public_key;
 
         return $this;
     }

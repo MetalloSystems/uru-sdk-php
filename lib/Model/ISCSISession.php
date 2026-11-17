@@ -56,6 +56,7 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'disks' => '\Uru\Sdk\V1\Model\ISCSISessionDisk[]',
+        'error' => 'string',
         'path' => 'int',
         'portal' => 'string',
         'state' => 'string',
@@ -74,6 +75,7 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'disks' => null,
+        'error' => null,
         'path' => null,
         'portal' => null,
         'state' => null,
@@ -90,6 +92,7 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'disks' => false,
+        'error' => false,
         'path' => false,
         'portal' => false,
         'state' => false,
@@ -186,6 +189,7 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'disks' => 'disks',
+        'error' => 'error',
         'path' => 'path',
         'portal' => 'portal',
         'state' => 'state',
@@ -202,6 +206,7 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'disks' => 'setDisks',
+        'error' => 'setError',
         'path' => 'setPath',
         'portal' => 'setPortal',
         'state' => 'setState',
@@ -218,6 +223,7 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'disks' => 'getDisks',
+        'error' => 'getError',
         'path' => 'getPath',
         'portal' => 'getPortal',
         'state' => 'getState',
@@ -285,6 +291,7 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('disks', $data ?? [], null);
+        $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('path', $data ?? [], null);
         $this->setIfExists('portal', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
@@ -366,6 +373,33 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets error
+     *
+     * @return string|null
+     */
+    public function getError()
+    {
+        return $this->container['error'];
+    }
+
+    /**
+     * Sets error
+     *
+     * @param string|null $error Why the node's last login to a not_logged_in session failed, with what the initiator said. Omitted before the node tried, and for every other state.
+     *
+     * @return self
+     */
+    public function setError($error)
+    {
+        if (is_null($error)) {
+            throw new \InvalidArgumentException('non-nullable error cannot be null');
+        }
+        $this->container['error'] = $error;
+
+        return $this;
+    }
+
+    /**
      * Gets path
      *
      * @return int|null
@@ -432,7 +466,7 @@ class ISCSISession implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets state
      *
-     * @param string|null $state The initiator's state for the session, in lower case. The usual values are logged_in, failed and free. The initiator can report others, which are passed on as it names them.
+     * @param string|null $state The initiator's state for the session, in lower case. The usual values are logged_in, failed (reconnecting) and free, and not_logged_in for a session the node should hold and does not. The initiator can report others, which are passed on as it names them.
      *
      * @return self
      */

@@ -96,6 +96,9 @@ class RoutersApi
         'getRouter' => [
             'application/json',
         ],
+        'getRouterUsage' => [
+            'application/json',
+        ],
         'listRouterInterfaces' => [
             'application/json',
         ],
@@ -109,6 +112,9 @@ class RoutersApi
             'application/json',
         ],
         'setRouterGateway' => [
+            'application/json',
+        ],
+        'updateRouter' => [
             'application/json',
         ],
     ];
@@ -3071,6 +3077,348 @@ class RoutersApi
     }
 
     /**
+     * Operation getRouterUsage
+     *
+     * Get router usage
+     *
+     * @param  string $id Router UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRouterUsage'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\RouterUsageEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function getRouterUsage($id, string $contentType = self::contentTypes['getRouterUsage'][0])
+    {
+        list($response) = $this->getRouterUsageWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getRouterUsageWithHttpInfo
+     *
+     * Get router usage
+     *
+     * @param  string $id Router UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRouterUsage'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\RouterUsageEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getRouterUsageWithHttpInfo($id, string $contentType = self::contentTypes['getRouterUsage'][0])
+    {
+        $request = $this->getRouterUsageRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\RouterUsageEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\RouterUsageEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\RouterUsageEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getRouterUsageAsync
+     *
+     * Get router usage
+     *
+     * @param  string $id Router UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRouterUsage'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getRouterUsageAsync($id, string $contentType = self::contentTypes['getRouterUsage'][0])
+    {
+        return $this->getRouterUsageAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getRouterUsageAsyncWithHttpInfo
+     *
+     * Get router usage
+     *
+     * @param  string $id Router UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRouterUsage'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getRouterUsageAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getRouterUsage'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\RouterUsageEnvelope';
+        $request = $this->getRouterUsageRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getRouterUsage'
+     *
+     * @param  string $id Router UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRouterUsage'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getRouterUsageRequest($id, string $contentType = self::contentTypes['getRouterUsage'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling getRouterUsage'
+            );
+        }
+
+
+        $resourcePath = '/routers/{id}/usage';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listRouterInterfaces
      *
      * List router interfaces
@@ -4792,6 +5140,395 @@ class RoutersApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateRouter
+     *
+     * Update router
+     *
+     * @param  string $id Router UUID (required)
+     * @param  \Uru\Sdk\V1\Model\UpdateRouterRequest $update_router_request Settings to change (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateRouter'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Uru\Sdk\V1\Model\RouterEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     */
+    public function updateRouter($id, $update_router_request, string $contentType = self::contentTypes['updateRouter'][0])
+    {
+        list($response) = $this->updateRouterWithHttpInfo($id, $update_router_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateRouterWithHttpInfo
+     *
+     * Update router
+     *
+     * @param  string $id Router UUID (required)
+     * @param  \Uru\Sdk\V1\Model\UpdateRouterRequest $update_router_request Settings to change (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateRouter'] to see the possible values for this operation
+     *
+     * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Uru\Sdk\V1\Model\RouterEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateRouterWithHttpInfo($id, $update_router_request, string $contentType = self::contentTypes['updateRouter'][0])
+    {
+        $request = $this->updateRouterRequest($id, $update_router_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\RouterEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Uru\Sdk\V1\Model\RouterEnvelope',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\RouterEnvelope',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateRouterAsync
+     *
+     * Update router
+     *
+     * @param  string $id Router UUID (required)
+     * @param  \Uru\Sdk\V1\Model\UpdateRouterRequest $update_router_request Settings to change (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateRouter'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateRouterAsync($id, $update_router_request, string $contentType = self::contentTypes['updateRouter'][0])
+    {
+        return $this->updateRouterAsyncWithHttpInfo($id, $update_router_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateRouterAsyncWithHttpInfo
+     *
+     * Update router
+     *
+     * @param  string $id Router UUID (required)
+     * @param  \Uru\Sdk\V1\Model\UpdateRouterRequest $update_router_request Settings to change (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateRouter'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateRouterAsyncWithHttpInfo($id, $update_router_request, string $contentType = self::contentTypes['updateRouter'][0])
+    {
+        $returnType = '\Uru\Sdk\V1\Model\RouterEnvelope';
+        $request = $this->updateRouterRequest($id, $update_router_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateRouter'
+     *
+     * @param  string $id Router UUID (required)
+     * @param  \Uru\Sdk\V1\Model\UpdateRouterRequest $update_router_request Settings to change (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateRouter'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateRouterRequest($id, $update_router_request, string $contentType = self::contentTypes['updateRouter'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling updateRouter'
+            );
+        }
+
+        // verify the required parameter 'update_router_request' is set
+        if ($update_router_request === null || (is_array($update_router_request) && count($update_router_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_router_request when calling updateRouter'
+            );
+        }
+
+
+        $resourcePath = '/routers/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_router_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_router_request));
+            } else {
+                $httpBody = $update_router_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

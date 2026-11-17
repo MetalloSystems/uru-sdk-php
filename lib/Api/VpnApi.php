@@ -188,7 +188,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\VPNClientCreatedEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\VPNClientCreatedEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function createVPNClient($id, $create_vpn_client_request, string $contentType = self::contentTypes['createVPNClient'][0])
     {
@@ -207,7 +207,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\VPNClientCreatedEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\VPNClientCreatedEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function createVPNClientWithHttpInfo($id, $create_vpn_client_request, string $contentType = self::contentTypes['createVPNClient'][0])
     {
@@ -286,12 +286,6 @@ class VpnApi
                         $response,
                     );
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 503:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -386,14 +380,6 @@ class VpnApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -605,7 +591,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\VPNConnectionEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\VPNConnectionEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function createVPNConnection($id, $create_vpn_connection_request, string $contentType = self::contentTypes['createVPNConnection'][0])
     {
@@ -624,7 +610,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\VPNConnectionEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\VPNConnectionEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function createVPNConnectionWithHttpInfo($id, $create_vpn_connection_request, string $contentType = self::contentTypes['createVPNConnection'][0])
     {
@@ -703,12 +689,6 @@ class VpnApi
                         $response,
                     );
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 503:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -803,14 +783,6 @@ class VpnApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -1104,7 +1076,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -1112,7 +1084,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -1394,7 +1366,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -1402,7 +1374,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -1679,13 +1651,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -1755,7 +1727,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -1763,7 +1735,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -2038,7 +2010,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -2046,7 +2018,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -2228,7 +2200,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\VPNGatewayEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\VPNGatewayEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function enableVPN($id, $enable_vpn_request, string $contentType = self::contentTypes['enableVPN'][0])
     {
@@ -2247,7 +2219,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\VPNGatewayEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\VPNGatewayEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function enableVPNWithHttpInfo($id, $enable_vpn_request, string $contentType = self::contentTypes['enableVPN'][0])
     {
@@ -2326,12 +2298,6 @@ class VpnApi
                         $response,
                     );
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 503:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -2426,14 +2392,6 @@ class VpnApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -2645,7 +2603,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\VPNRemoteAccessEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\VPNRemoteAccessEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function enableVPNRemoteAccess($id, $enable_vpn_remote_access_request, string $contentType = self::contentTypes['enableVPNRemoteAccess'][0])
     {
@@ -2664,7 +2622,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\VPNRemoteAccessEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\VPNRemoteAccessEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function enableVPNRemoteAccessWithHttpInfo($id, $enable_vpn_remote_access_request, string $contentType = self::contentTypes['enableVPNRemoteAccess'][0])
     {
@@ -2743,12 +2701,6 @@ class VpnApi
                         $response,
                     );
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 503:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -2843,14 +2795,6 @@ class VpnApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -3141,13 +3085,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -3217,7 +3161,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -3225,7 +3169,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -3515,13 +3459,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -3591,7 +3535,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -3599,7 +3543,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -3871,13 +3815,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -3947,7 +3891,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -3955,7 +3899,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -4227,13 +4171,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -4303,7 +4247,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -4311,7 +4255,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -4583,13 +4527,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -4659,7 +4603,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -4667,7 +4611,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -4939,13 +4883,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -5015,7 +4959,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -5023,7 +4967,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -5281,13 +5225,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -5341,7 +5285,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -5349,7 +5293,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -5615,13 +5559,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -5707,7 +5651,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -5715,7 +5659,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -5995,13 +5939,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -6079,7 +6023,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -6087,7 +6031,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -6386,13 +6330,13 @@ class VpnApi
                         $request,
                         $response,
                     );
-                case 500:
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 503:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -6470,7 +6414,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -6478,7 +6422,7 @@ class VpnApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 503:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -6709,7 +6653,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\VPNConnectionEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\VPNConnectionEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function updateVPNConnection($id, $connection_id, $create_vpn_connection_request, string $contentType = self::contentTypes['updateVPNConnection'][0])
     {
@@ -6729,7 +6673,7 @@ class VpnApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\VPNConnectionEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\VPNConnectionEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateVPNConnectionWithHttpInfo($id, $connection_id, $create_vpn_connection_request, string $contentType = self::contentTypes['updateVPNConnection'][0])
     {
@@ -6808,12 +6752,6 @@ class VpnApi
                         $response,
                     );
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 503:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -6908,14 +6846,6 @@ class VpnApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',

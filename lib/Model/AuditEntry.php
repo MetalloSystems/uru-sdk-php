@@ -57,6 +57,7 @@ class AuditEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'action' => 'string',
         'actor' => '\Uru\Sdk\V1\Model\AuditActor',
+        'cluster_id' => 'string',
         'credential_id' => 'string',
         'error' => 'string',
         'id' => 'string',
@@ -76,6 +77,7 @@ class AuditEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'action' => null,
         'actor' => null,
+        'cluster_id' => null,
         'credential_id' => null,
         'error' => null,
         'id' => null,
@@ -93,6 +95,7 @@ class AuditEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'action' => false,
         'actor' => false,
+        'cluster_id' => false,
         'credential_id' => false,
         'error' => false,
         'id' => false,
@@ -190,6 +193,7 @@ class AuditEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'action' => 'action',
         'actor' => 'actor',
+        'cluster_id' => 'cluster_id',
         'credential_id' => 'credential_id',
         'error' => 'error',
         'id' => 'id',
@@ -207,6 +211,7 @@ class AuditEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'action' => 'setAction',
         'actor' => 'setActor',
+        'cluster_id' => 'setClusterId',
         'credential_id' => 'setCredentialId',
         'error' => 'setError',
         'id' => 'setId',
@@ -224,6 +229,7 @@ class AuditEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'action' => 'getAction',
         'actor' => 'getActor',
+        'cluster_id' => 'getClusterId',
         'credential_id' => 'getCredentialId',
         'error' => 'getError',
         'id' => 'getId',
@@ -309,6 +315,7 @@ class AuditEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('action', $data ?? [], null);
         $this->setIfExists('actor', $data ?? [], null);
+        $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('credential_id', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
@@ -419,6 +426,33 @@ class AuditEntry implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable actor cannot be null');
         }
         $this->container['actor'] = $actor;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_id
+     *
+     * @return string|null
+     */
+    public function getClusterId()
+    {
+        return $this->container['cluster_id'];
+    }
+
+    /**
+     * Sets cluster_id
+     *
+     * @param string|null $cluster_id The UUID of the cluster the action happened in. Absent for an action on the whole fleet, such as a change to a person or the license, and for a refused request with no target.
+     *
+     * @return self
+     */
+    public function setClusterId($cluster_id)
+    {
+        if (is_null($cluster_id)) {
+            throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
+        }
+        $this->container['cluster_id'] = $cluster_id;
 
         return $this;
     }

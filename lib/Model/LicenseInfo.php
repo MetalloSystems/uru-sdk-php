@@ -60,6 +60,7 @@ class LicenseInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'eval' => 'bool',
         'expires_at' => 'string',
         'features' => 'string[]',
+        'installation_id' => 'string',
         'license_id' => 'string',
         'limits' => 'array<string,int>',
         'revoked_at' => 'string',
@@ -81,6 +82,7 @@ class LicenseInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'eval' => null,
         'expires_at' => null,
         'features' => null,
+        'installation_id' => null,
         'license_id' => null,
         'limits' => null,
         'revoked_at' => null,
@@ -100,6 +102,7 @@ class LicenseInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'eval' => false,
         'expires_at' => false,
         'features' => false,
+        'installation_id' => false,
         'license_id' => false,
         'limits' => false,
         'revoked_at' => false,
@@ -199,6 +202,7 @@ class LicenseInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'eval' => 'eval',
         'expires_at' => 'expires_at',
         'features' => 'features',
+        'installation_id' => 'installation_id',
         'license_id' => 'license_id',
         'limits' => 'limits',
         'revoked_at' => 'revoked_at',
@@ -218,6 +222,7 @@ class LicenseInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'eval' => 'setEval',
         'expires_at' => 'setExpiresAt',
         'features' => 'setFeatures',
+        'installation_id' => 'setInstallationId',
         'license_id' => 'setLicenseId',
         'limits' => 'setLimits',
         'revoked_at' => 'setRevokedAt',
@@ -237,6 +242,7 @@ class LicenseInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'eval' => 'getEval',
         'expires_at' => 'getExpiresAt',
         'features' => 'getFeatures',
+        'installation_id' => 'getInstallationId',
         'license_id' => 'getLicenseId',
         'limits' => 'getLimits',
         'revoked_at' => 'getRevokedAt',
@@ -328,6 +334,7 @@ class LicenseInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('eval', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
         $this->setIfExists('features', $data ?? [], null);
+        $this->setIfExists('installation_id', $data ?? [], null);
         $this->setIfExists('license_id', $data ?? [], null);
         $this->setIfExists('limits', $data ?? [], null);
         $this->setIfExists('revoked_at', $data ?? [], null);
@@ -520,6 +527,33 @@ class LicenseInfo implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
         $this->container['features'] = $features;
+
+        return $this;
+    }
+
+    /**
+     * Gets installation_id
+     *
+     * @return string|null
+     */
+    public function getInstallationId()
+    {
+        return $this->container['installation_id'];
+    }
+
+    /**
+     * Sets installation_id
+     *
+     * @param string|null $installation_id This deployment's id, the installation a license key is allocated to in the Metallo Customer Portal. A key allocated to another installation does not install. Present with or without a key installed.
+     *
+     * @return self
+     */
+    public function setInstallationId($installation_id)
+    {
+        if (is_null($installation_id)) {
+            throw new \InvalidArgumentException('non-nullable installation_id cannot be null');
+        }
+        $this->container['installation_id'] = $installation_id;
 
         return $this;
     }

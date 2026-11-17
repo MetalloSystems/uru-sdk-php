@@ -56,9 +56,11 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'cluster_id' => 'string',
+        'cluster_ids' => 'string[]',
         'gateway' => '\Uru\Sdk\V1\Model\RouterGateway',
         'name' => 'string',
         'networks' => '\Uru\Sdk\V1\Model\RouterNetwork[]',
+        'other_cluster_count' => 'int',
         'uuid' => 'string'
     ];
 
@@ -71,9 +73,11 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'cluster_id' => null,
+        'cluster_ids' => null,
         'gateway' => null,
         'name' => null,
         'networks' => null,
+        'other_cluster_count' => null,
         'uuid' => null
     ];
 
@@ -84,9 +88,11 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'cluster_id' => false,
+        'cluster_ids' => false,
         'gateway' => false,
         'name' => false,
         'networks' => false,
+        'other_cluster_count' => false,
         'uuid' => false
     ];
 
@@ -177,9 +183,11 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'cluster_id' => 'cluster_id',
+        'cluster_ids' => 'cluster_ids',
         'gateway' => 'gateway',
         'name' => 'name',
         'networks' => 'networks',
+        'other_cluster_count' => 'other_cluster_count',
         'uuid' => 'uuid'
     ];
 
@@ -190,9 +198,11 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'cluster_id' => 'setClusterId',
+        'cluster_ids' => 'setClusterIds',
         'gateway' => 'setGateway',
         'name' => 'setName',
         'networks' => 'setNetworks',
+        'other_cluster_count' => 'setOtherClusterCount',
         'uuid' => 'setUuid'
     ];
 
@@ -203,9 +213,11 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'cluster_id' => 'getClusterId',
+        'cluster_ids' => 'getClusterIds',
         'gateway' => 'getGateway',
         'name' => 'getName',
         'networks' => 'getNetworks',
+        'other_cluster_count' => 'getOtherClusterCount',
         'uuid' => 'getUuid'
     ];
 
@@ -267,9 +279,11 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('cluster_id', $data ?? [], null);
+        $this->setIfExists('cluster_ids', $data ?? [], null);
         $this->setIfExists('gateway', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('networks', $data ?? [], null);
+        $this->setIfExists('other_cluster_count', $data ?? [], null);
         $this->setIfExists('uuid', $data ?? [], null);
     }
 
@@ -328,7 +342,7 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cluster_id
      *
-     * @param string|null $cluster_id The UUID of the cluster the router belongs to.
+     * @param string|null $cluster_id Deprecated, read cluster_ids instead. One cluster of cluster_ids: the router's primary cluster when the caller can read it, else the first of cluster_ids.
      *
      * @return self
      */
@@ -338,6 +352,35 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
         }
         $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_ids
+     *
+     * @return string[]|null
+     */
+    public function getClusterIds()
+    {
+        return $this->container['cluster_ids'];
+    }
+
+    /**
+     * Sets cluster_ids
+     *
+     * @param string[]|null $cluster_ids The clusters the router is available in that the caller can read. It routes networks of these clusters, and has its gateway in each.
+     *
+     * @return self
+     */
+    public function setClusterIds($cluster_ids)
+    {
+        if (is_null($cluster_ids)) {
+            throw new \InvalidArgumentException('non-nullable cluster_ids cannot be null');
+        }
+
+
+        $this->container['cluster_ids'] = $cluster_ids;
 
         return $this;
     }
@@ -421,6 +464,33 @@ class RouterInfo implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
         $this->container['networks'] = $networks;
+
+        return $this;
+    }
+
+    /**
+     * Gets other_cluster_count
+     *
+     * @return int|null
+     */
+    public function getOtherClusterCount()
+    {
+        return $this->container['other_cluster_count'];
+    }
+
+    /**
+     * Sets other_cluster_count
+     *
+     * @param int|null $other_cluster_count How many more clusters the router is available in, which the caller cannot read and are not named.
+     *
+     * @return self
+     */
+    public function setOtherClusterCount($other_cluster_count)
+    {
+        if (is_null($other_cluster_count)) {
+            throw new \InvalidArgumentException('non-nullable other_cluster_count cannot be null');
+        }
+        $this->container['other_cluster_count'] = $other_cluster_count;
 
         return $this;
     }

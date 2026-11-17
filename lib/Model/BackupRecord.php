@@ -61,8 +61,10 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'string',
         'id' => 'string',
         'name' => 'string',
+        'prefix' => 'string',
         'quiesced' => 'bool',
         'status' => 'string',
+        'storage_endpoint_id' => 'string',
         'vm_id' => 'string',
         'vm_name' => 'string'
     ];
@@ -81,8 +83,10 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => null,
         'id' => null,
         'name' => null,
+        'prefix' => null,
         'quiesced' => null,
         'status' => null,
+        'storage_endpoint_id' => null,
         'vm_id' => null,
         'vm_name' => null
     ];
@@ -99,8 +103,10 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => false,
         'id' => false,
         'name' => false,
+        'prefix' => false,
         'quiesced' => false,
         'status' => false,
+        'storage_endpoint_id' => false,
         'vm_id' => false,
         'vm_name' => false
     ];
@@ -197,8 +203,10 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'error',
         'id' => 'id',
         'name' => 'name',
+        'prefix' => 'prefix',
         'quiesced' => 'quiesced',
         'status' => 'status',
+        'storage_endpoint_id' => 'storage_endpoint_id',
         'vm_id' => 'vm_id',
         'vm_name' => 'vm_name'
     ];
@@ -215,8 +223,10 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'setError',
         'id' => 'setId',
         'name' => 'setName',
+        'prefix' => 'setPrefix',
         'quiesced' => 'setQuiesced',
         'status' => 'setStatus',
+        'storage_endpoint_id' => 'setStorageEndpointId',
         'vm_id' => 'setVmId',
         'vm_name' => 'setVmName'
     ];
@@ -233,8 +243,10 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'getError',
         'id' => 'getId',
         'name' => 'getName',
+        'prefix' => 'getPrefix',
         'quiesced' => 'getQuiesced',
         'status' => 'getStatus',
+        'storage_endpoint_id' => 'getStorageEndpointId',
         'vm_id' => 'getVmId',
         'vm_name' => 'getVmName'
     ];
@@ -321,8 +333,10 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('prefix', $data ?? [], null);
         $this->setIfExists('quiesced', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('storage_endpoint_id', $data ?? [], null);
         $this->setIfExists('vm_id', $data ?? [], null);
         $this->setIfExists('vm_name', $data ?? [], null);
     }
@@ -418,7 +432,7 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets datastore_id
      *
-     * @param string|null $datastore_id The UUID of the datastore that holds the backup's data.
+     * @param string|null $datastore_id The UUID of the datastore that holds the backup's data. Absent for a backup on a storage endpoint.
      *
      * @return self
      */
@@ -541,6 +555,33 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets prefix
+     *
+     * @return string|null
+     */
+    public function getPrefix()
+    {
+        return $this->container['prefix'];
+    }
+
+    /**
+     * Sets prefix
+     *
+     * @param string|null $prefix The key prefix the backup's objects are under in the endpoint's bucket. Absent when empty.
+     *
+     * @return self
+     */
+    public function setPrefix($prefix)
+    {
+        if (is_null($prefix)) {
+            throw new \InvalidArgumentException('non-nullable prefix cannot be null');
+        }
+        $this->container['prefix'] = $prefix;
+
+        return $this;
+    }
+
+    /**
      * Gets quiesced
      *
      * @return bool|null
@@ -600,6 +641,33 @@ class BackupRecord implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets storage_endpoint_id
+     *
+     * @return string|null
+     */
+    public function getStorageEndpointId()
+    {
+        return $this->container['storage_endpoint_id'];
+    }
+
+    /**
+     * Sets storage_endpoint_id
+     *
+     * @param string|null $storage_endpoint_id The UUID of the storage endpoint whose bucket holds the backup's data. Absent for a backup on a datastore.
+     *
+     * @return self
+     */
+    public function setStorageEndpointId($storage_endpoint_id)
+    {
+        if (is_null($storage_endpoint_id)) {
+            throw new \InvalidArgumentException('non-nullable storage_endpoint_id cannot be null');
+        }
+        $this->container['storage_endpoint_id'] = $storage_endpoint_id;
 
         return $this;
     }

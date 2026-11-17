@@ -55,6 +55,7 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
+        'cluster_id' => 'string',
         'created_at' => 'string',
         'datastore_id' => 'string',
         'dest_node_id' => 'string',
@@ -82,6 +83,7 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'cluster_id' => null,
         'created_at' => null,
         'datastore_id' => null,
         'dest_node_id' => null,
@@ -107,6 +109,7 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'cluster_id' => true,
         'created_at' => false,
         'datastore_id' => true,
         'dest_node_id' => true,
@@ -212,6 +215,7 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_id' => 'cluster_id',
         'created_at' => 'created_at',
         'datastore_id' => 'datastore_id',
         'dest_node_id' => 'dest_node_id',
@@ -237,6 +241,7 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'cluster_id' => 'setClusterId',
         'created_at' => 'setCreatedAt',
         'datastore_id' => 'setDatastoreId',
         'dest_node_id' => 'setDestNodeId',
@@ -262,6 +267,7 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'cluster_id' => 'getClusterId',
         'created_at' => 'getCreatedAt',
         'datastore_id' => 'getDatastoreId',
         'dest_node_id' => 'getDestNodeId',
@@ -393,6 +399,7 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('datastore_id', $data ?? [], null);
         $this->setIfExists('dest_node_id', $data ?? [], null);
@@ -480,6 +487,40 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cluster_id
+     *
+     * @return string|null
+     */
+    public function getClusterId()
+    {
+        return $this->container['cluster_id'];
+    }
+
+    /**
+     * Sets cluster_id
+     *
+     * @param string|null $cluster_id The cluster the task was created in, which it keeps once its VM, node or datastore is deleted. For a datastore in several clusters it is the datastore's primary cluster. Null for a task in no cluster, such as a detached backup's.
+     *
+     * @return self
+     */
+    public function setClusterId($cluster_id)
+    {
+        if (is_null($cluster_id)) {
+            array_push($this->openAPINullablesSetToNull, 'cluster_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cluster_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
 
     /**
      * Gets created_at

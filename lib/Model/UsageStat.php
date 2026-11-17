@@ -33,7 +33,7 @@ use \Uru\Sdk\V1\ObjectSerializer;
  * UsageStat Class Doc Comment
  *
  * @category Class
- * @description Each summarize one measurement over the window as avg, p95 and max: the CPU time used as a share of the VM&#39;s allocated vCPUs (0 to 1), the guest&#39;s memory in use (bytes), the bytes read plus written per second over all disks, and the bytes received plus sent per second over all nics. Omitted with no data. Memory also needs the guest&#39;s balloon driver to report it, and without it memory cannot be judged.
+ * @description The CPU time the VM cost its node, as a share of what its CPU limit lets it use (0 to 1, where 1 is at the limit), summarized as avg, p95 and max. It is read against the limit and the node the VM has now. Omitted without a limit, with a limit its vCPUs could not reach anyway, while its node has not reported its CPU clock, or with no data.
  * @package  Uru\Sdk\V1
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

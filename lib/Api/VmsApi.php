@@ -3282,7 +3282,7 @@ class VmsApi
      * @param  string|null $end end of an explicit window, as RFC 3339 or unix seconds, which needs start and is cut back to now if later (optional)
      * @param  string|null $step sampling resolution, as a duration or whole days; left out, the smallest of 15s, 30s, 1m, 5m, 10m, 15m, 30m, 1h, 3h, 6h, 12h or 24h giving at most 240 samples (1h every 15s, 24h every 10m, 7d every 1h, 30d every 3h); over 11000 samples is refused (optional)
      * @param  string|null $sort_by resource to rank by, highest first (optional, default to 'cpu')
-     * @param  string|null $include which VMs to list (optional, default to 'all')
+     * @param  string|null $include which VMs to list: all, the idle ones, the oversized ones, or those held at their CPU limit (optional, default to 'all')
      * @param  int|null $limit how many VMs to list, 1 to 100 (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getClusterVMUsage'] to see the possible values for this operation
      *
@@ -3307,7 +3307,7 @@ class VmsApi
      * @param  string|null $end end of an explicit window, as RFC 3339 or unix seconds, which needs start and is cut back to now if later (optional)
      * @param  string|null $step sampling resolution, as a duration or whole days; left out, the smallest of 15s, 30s, 1m, 5m, 10m, 15m, 30m, 1h, 3h, 6h, 12h or 24h giving at most 240 samples (1h every 15s, 24h every 10m, 7d every 1h, 30d every 3h); over 11000 samples is refused (optional)
      * @param  string|null $sort_by resource to rank by, highest first (optional, default to 'cpu')
-     * @param  string|null $include which VMs to list (optional, default to 'all')
+     * @param  string|null $include which VMs to list: all, the idle ones, the oversized ones, or those held at their CPU limit (optional, default to 'all')
      * @param  int|null $limit how many VMs to list, 1 to 100 (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getClusterVMUsage'] to see the possible values for this operation
      *
@@ -3483,7 +3483,7 @@ class VmsApi
      * @param  string|null $end end of an explicit window, as RFC 3339 or unix seconds, which needs start and is cut back to now if later (optional)
      * @param  string|null $step sampling resolution, as a duration or whole days; left out, the smallest of 15s, 30s, 1m, 5m, 10m, 15m, 30m, 1h, 3h, 6h, 12h or 24h giving at most 240 samples (1h every 15s, 24h every 10m, 7d every 1h, 30d every 3h); over 11000 samples is refused (optional)
      * @param  string|null $sort_by resource to rank by, highest first (optional, default to 'cpu')
-     * @param  string|null $include which VMs to list (optional, default to 'all')
+     * @param  string|null $include which VMs to list: all, the idle ones, the oversized ones, or those held at their CPU limit (optional, default to 'all')
      * @param  int|null $limit how many VMs to list, 1 to 100 (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getClusterVMUsage'] to see the possible values for this operation
      *
@@ -3511,7 +3511,7 @@ class VmsApi
      * @param  string|null $end end of an explicit window, as RFC 3339 or unix seconds, which needs start and is cut back to now if later (optional)
      * @param  string|null $step sampling resolution, as a duration or whole days; left out, the smallest of 15s, 30s, 1m, 5m, 10m, 15m, 30m, 1h, 3h, 6h, 12h or 24h giving at most 240 samples (1h every 15s, 24h every 10m, 7d every 1h, 30d every 3h); over 11000 samples is refused (optional)
      * @param  string|null $sort_by resource to rank by, highest first (optional, default to 'cpu')
-     * @param  string|null $include which VMs to list (optional, default to 'all')
+     * @param  string|null $include which VMs to list: all, the idle ones, the oversized ones, or those held at their CPU limit (optional, default to 'all')
      * @param  int|null $limit how many VMs to list, 1 to 100 (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getClusterVMUsage'] to see the possible values for this operation
      *
@@ -3568,7 +3568,7 @@ class VmsApi
      * @param  string|null $end end of an explicit window, as RFC 3339 or unix seconds, which needs start and is cut back to now if later (optional)
      * @param  string|null $step sampling resolution, as a duration or whole days; left out, the smallest of 15s, 30s, 1m, 5m, 10m, 15m, 30m, 1h, 3h, 6h, 12h or 24h giving at most 240 samples (1h every 15s, 24h every 10m, 7d every 1h, 30d every 3h); over 11000 samples is refused (optional)
      * @param  string|null $sort_by resource to rank by, highest first (optional, default to 'cpu')
-     * @param  string|null $include which VMs to list (optional, default to 'all')
+     * @param  string|null $include which VMs to list: all, the idle ones, the oversized ones, or those held at their CPU limit (optional, default to 'all')
      * @param  int|null $limit how many VMs to list, 1 to 100 (optional, default to 20)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getClusterVMUsage'] to see the possible values for this operation
      *
@@ -4885,15 +4885,16 @@ class VmsApi
      * @param  bool|null $include_system Also return system VMs (optional)
      * @param  int|null $limit How many VMs to return, at least 1; all of them when left out (optional)
      * @param  int|null $offset How many VMs to skip first, at least 0; the next page starts at offset plus limit (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s VMs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listVMs'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\VMListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\VMListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
-    public function listVMs($include_system = null, $limit = null, $offset = null, string $contentType = self::contentTypes['listVMs'][0])
+    public function listVMs($include_system = null, $limit = null, $offset = null, $cluster_id = null, string $contentType = self::contentTypes['listVMs'][0])
     {
-        list($response) = $this->listVMsWithHttpInfo($include_system, $limit, $offset, $contentType);
+        list($response) = $this->listVMsWithHttpInfo($include_system, $limit, $offset, $cluster_id, $contentType);
         return $response;
     }
 
@@ -4905,15 +4906,16 @@ class VmsApi
      * @param  bool|null $include_system Also return system VMs (optional)
      * @param  int|null $limit How many VMs to return, at least 1; all of them when left out (optional)
      * @param  int|null $offset How many VMs to skip first, at least 0; the next page starts at offset plus limit (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s VMs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listVMs'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\VMListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\VMListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVMsWithHttpInfo($include_system = null, $limit = null, $offset = null, string $contentType = self::contentTypes['listVMs'][0])
+    public function listVMsWithHttpInfo($include_system = null, $limit = null, $offset = null, $cluster_id = null, string $contentType = self::contentTypes['listVMs'][0])
     {
-        $request = $this->listVMsRequest($include_system, $limit, $offset, $contentType);
+        $request = $this->listVMsRequest($include_system, $limit, $offset, $cluster_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4942,6 +4944,12 @@ class VmsApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\VMListEnvelope',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
@@ -5001,6 +5009,14 @@ class VmsApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -5048,14 +5064,15 @@ class VmsApi
      * @param  bool|null $include_system Also return system VMs (optional)
      * @param  int|null $limit How many VMs to return, at least 1; all of them when left out (optional)
      * @param  int|null $offset How many VMs to skip first, at least 0; the next page starts at offset plus limit (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s VMs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listVMs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVMsAsync($include_system = null, $limit = null, $offset = null, string $contentType = self::contentTypes['listVMs'][0])
+    public function listVMsAsync($include_system = null, $limit = null, $offset = null, $cluster_id = null, string $contentType = self::contentTypes['listVMs'][0])
     {
-        return $this->listVMsAsyncWithHttpInfo($include_system, $limit, $offset, $contentType)
+        return $this->listVMsAsyncWithHttpInfo($include_system, $limit, $offset, $cluster_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5071,15 +5088,16 @@ class VmsApi
      * @param  bool|null $include_system Also return system VMs (optional)
      * @param  int|null $limit How many VMs to return, at least 1; all of them when left out (optional)
      * @param  int|null $offset How many VMs to skip first, at least 0; the next page starts at offset plus limit (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s VMs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listVMs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVMsAsyncWithHttpInfo($include_system = null, $limit = null, $offset = null, string $contentType = self::contentTypes['listVMs'][0])
+    public function listVMsAsyncWithHttpInfo($include_system = null, $limit = null, $offset = null, $cluster_id = null, string $contentType = self::contentTypes['listVMs'][0])
     {
         $returnType = '\Uru\Sdk\V1\Model\VMListEnvelope';
-        $request = $this->listVMsRequest($include_system, $limit, $offset, $contentType);
+        $request = $this->listVMsRequest($include_system, $limit, $offset, $cluster_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5123,13 +5141,15 @@ class VmsApi
      * @param  bool|null $include_system Also return system VMs (optional)
      * @param  int|null $limit How many VMs to return, at least 1; all of them when left out (optional)
      * @param  int|null $offset How many VMs to skip first, at least 0; the next page starts at offset plus limit (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s VMs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listVMs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVMsRequest($include_system = null, $limit = null, $offset = null, string $contentType = self::contentTypes['listVMs'][0])
+    public function listVMsRequest($include_system = null, $limit = null, $offset = null, $cluster_id = null, string $contentType = self::contentTypes['listVMs'][0])
     {
+
 
 
 
@@ -5165,6 +5185,15 @@ class VmsApi
             $offset,
             'offset', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cluster_id,
+            'cluster_id', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required

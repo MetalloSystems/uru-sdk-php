@@ -55,7 +55,7 @@ class RoleListEnvelope implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Uru\Sdk\V1\Model\RoleInfo[]'
+        'data' => '\Uru\Sdk\V1\Model\Role[]'
     ];
 
     /**
@@ -290,7 +290,7 @@ class RoleListEnvelope implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets data
      *
-     * @return \Uru\Sdk\V1\Model\RoleInfo[]|null
+     * @return \Uru\Sdk\V1\Model\Role[]|null
      */
     public function getData()
     {
@@ -300,7 +300,7 @@ class RoleListEnvelope implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param \Uru\Sdk\V1\Model\RoleInfo[]|null $data data
+     * @param \Uru\Sdk\V1\Model\Role[]|null $data data
      *
      * @return self
      */

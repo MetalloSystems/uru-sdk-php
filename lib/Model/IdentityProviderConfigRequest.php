@@ -33,7 +33,7 @@ use \Uru\Sdk\V1\ObjectSerializer;
  * IdentityProviderConfigRequest Class Doc Comment
  *
  * @category Class
- * @description Holds the settings that depend on the provider type: issuer, tenant or hosted_domain.
+ * @description Holds the settings that depend on the provider type: issuer and groups_claim, tenant, hosted_domain or the directory settings.
  * @package  Uru\Sdk\V1
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -56,9 +56,22 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
       * @var string[]
       */
     protected static $openAPITypes = [
+        'bind_dn' => 'string',
+        'ca_cert' => 'string',
+        'email_attr' => 'string',
+        'group_base_dn' => 'string',
+        'group_filter' => 'string',
+        'group_member_attr' => 'string',
+        'groups_claim' => 'string',
+        'host' => 'string',
         'hosted_domain' => 'string',
+        'insecure_skip_verify' => 'bool',
         'issuer' => 'string',
-        'tenant' => 'string'
+        'security' => 'string',
+        'tenant' => 'string',
+        'user_base_dn' => 'string',
+        'user_filter' => 'string',
+        'username_attr' => 'string'
     ];
 
     /**
@@ -69,9 +82,22 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'bind_dn' => null,
+        'ca_cert' => null,
+        'email_attr' => null,
+        'group_base_dn' => null,
+        'group_filter' => null,
+        'group_member_attr' => null,
+        'groups_claim' => null,
+        'host' => null,
         'hosted_domain' => null,
+        'insecure_skip_verify' => null,
         'issuer' => null,
-        'tenant' => null
+        'security' => null,
+        'tenant' => null,
+        'user_base_dn' => null,
+        'user_filter' => null,
+        'username_attr' => null
     ];
 
     /**
@@ -80,9 +106,22 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'bind_dn' => false,
+        'ca_cert' => false,
+        'email_attr' => false,
+        'group_base_dn' => false,
+        'group_filter' => false,
+        'group_member_attr' => false,
+        'groups_claim' => false,
+        'host' => false,
         'hosted_domain' => false,
+        'insecure_skip_verify' => false,
         'issuer' => false,
-        'tenant' => false
+        'security' => false,
+        'tenant' => false,
+        'user_base_dn' => false,
+        'user_filter' => false,
+        'username_attr' => false
     ];
 
     /**
@@ -171,9 +210,22 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $attributeMap = [
+        'bind_dn' => 'bind_dn',
+        'ca_cert' => 'ca_cert',
+        'email_attr' => 'email_attr',
+        'group_base_dn' => 'group_base_dn',
+        'group_filter' => 'group_filter',
+        'group_member_attr' => 'group_member_attr',
+        'groups_claim' => 'groups_claim',
+        'host' => 'host',
         'hosted_domain' => 'hosted_domain',
+        'insecure_skip_verify' => 'insecure_skip_verify',
         'issuer' => 'issuer',
-        'tenant' => 'tenant'
+        'security' => 'security',
+        'tenant' => 'tenant',
+        'user_base_dn' => 'user_base_dn',
+        'user_filter' => 'user_filter',
+        'username_attr' => 'username_attr'
     ];
 
     /**
@@ -182,9 +234,22 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $setters = [
+        'bind_dn' => 'setBindDn',
+        'ca_cert' => 'setCaCert',
+        'email_attr' => 'setEmailAttr',
+        'group_base_dn' => 'setGroupBaseDn',
+        'group_filter' => 'setGroupFilter',
+        'group_member_attr' => 'setGroupMemberAttr',
+        'groups_claim' => 'setGroupsClaim',
+        'host' => 'setHost',
         'hosted_domain' => 'setHostedDomain',
+        'insecure_skip_verify' => 'setInsecureSkipVerify',
         'issuer' => 'setIssuer',
-        'tenant' => 'setTenant'
+        'security' => 'setSecurity',
+        'tenant' => 'setTenant',
+        'user_base_dn' => 'setUserBaseDn',
+        'user_filter' => 'setUserFilter',
+        'username_attr' => 'setUsernameAttr'
     ];
 
     /**
@@ -193,9 +258,22 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $getters = [
+        'bind_dn' => 'getBindDn',
+        'ca_cert' => 'getCaCert',
+        'email_attr' => 'getEmailAttr',
+        'group_base_dn' => 'getGroupBaseDn',
+        'group_filter' => 'getGroupFilter',
+        'group_member_attr' => 'getGroupMemberAttr',
+        'groups_claim' => 'getGroupsClaim',
+        'host' => 'getHost',
         'hosted_domain' => 'getHostedDomain',
+        'insecure_skip_verify' => 'getInsecureSkipVerify',
         'issuer' => 'getIssuer',
-        'tenant' => 'getTenant'
+        'security' => 'getSecurity',
+        'tenant' => 'getTenant',
+        'user_base_dn' => 'getUserBaseDn',
+        'user_filter' => 'getUserFilter',
+        'username_attr' => 'getUsernameAttr'
     ];
 
     /**
@@ -239,6 +317,23 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
         return self::$openAPIModelName;
     }
 
+    public const SECURITY_LDAPS = 'ldaps';
+    public const SECURITY_STARTTLS = 'starttls';
+    public const SECURITY_PLAIN = 'plain';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSecurityAllowableValues()
+    {
+        return [
+            self::SECURITY_LDAPS,
+            self::SECURITY_STARTTLS,
+            self::SECURITY_PLAIN,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -255,9 +350,22 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('bind_dn', $data ?? [], null);
+        $this->setIfExists('ca_cert', $data ?? [], null);
+        $this->setIfExists('email_attr', $data ?? [], null);
+        $this->setIfExists('group_base_dn', $data ?? [], null);
+        $this->setIfExists('group_filter', $data ?? [], null);
+        $this->setIfExists('group_member_attr', $data ?? [], null);
+        $this->setIfExists('groups_claim', $data ?? [], null);
+        $this->setIfExists('host', $data ?? [], null);
         $this->setIfExists('hosted_domain', $data ?? [], null);
+        $this->setIfExists('insecure_skip_verify', $data ?? [], null);
         $this->setIfExists('issuer', $data ?? [], null);
+        $this->setIfExists('security', $data ?? [], null);
         $this->setIfExists('tenant', $data ?? [], null);
+        $this->setIfExists('user_base_dn', $data ?? [], null);
+        $this->setIfExists('user_filter', $data ?? [], null);
+        $this->setIfExists('username_attr', $data ?? [], null);
     }
 
     /**
@@ -287,6 +395,15 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
     {
         $invalidProperties = [];
 
+        $allowedValues = $this->getSecurityAllowableValues();
+        if (!is_null($this->container['security']) && !in_array($this->container['security'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'security', must be one of '%s'",
+                $this->container['security'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -301,6 +418,222 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets bind_dn
+     *
+     * @return string|null
+     */
+    public function getBindDn()
+    {
+        return $this->container['bind_dn'];
+    }
+
+    /**
+     * Sets bind_dn
+     *
+     * @param string|null $bind_dn The account Uru searches the directory as. Empty, with no bind password, searches anonymously.
+     *
+     * @return self
+     */
+    public function setBindDn($bind_dn)
+    {
+        if (is_null($bind_dn)) {
+            throw new \InvalidArgumentException('non-nullable bind_dn cannot be null');
+        }
+        $this->container['bind_dn'] = $bind_dn;
+
+        return $this;
+    }
+
+    /**
+     * Gets ca_cert
+     *
+     * @return string|null
+     */
+    public function getCaCert()
+    {
+        return $this->container['ca_cert'];
+    }
+
+    /**
+     * Sets ca_cert
+     *
+     * @param string|null $ca_cert The PEM certificate of the authority that issued the directory's certificate. Empty means the system's trusted authorities. Not with plain.
+     *
+     * @return self
+     */
+    public function setCaCert($ca_cert)
+    {
+        if (is_null($ca_cert)) {
+            throw new \InvalidArgumentException('non-nullable ca_cert cannot be null');
+        }
+        $this->container['ca_cert'] = $ca_cert;
+
+        return $this;
+    }
+
+    /**
+     * Gets email_attr
+     *
+     * @return string|null
+     */
+    public function getEmailAttr()
+    {
+        return $this->container['email_attr'];
+    }
+
+    /**
+     * Sets email_attr
+     *
+     * @param string|null $email_attr The attribute holding a user's email. Empty means mail for ldap and userPrincipalName for active_directory.
+     *
+     * @return self
+     */
+    public function setEmailAttr($email_attr)
+    {
+        if (is_null($email_attr)) {
+            throw new \InvalidArgumentException('non-nullable email_attr cannot be null');
+        }
+        $this->container['email_attr'] = $email_attr;
+
+        return $this;
+    }
+
+    /**
+     * Gets group_base_dn
+     *
+     * @return string|null
+     */
+    public function getGroupBaseDn()
+    {
+        return $this->container['group_base_dn'];
+    }
+
+    /**
+     * Sets group_base_dn
+     *
+     * @param string|null $group_base_dn Where groups are searched. Empty means no groups are read.
+     *
+     * @return self
+     */
+    public function setGroupBaseDn($group_base_dn)
+    {
+        if (is_null($group_base_dn)) {
+            throw new \InvalidArgumentException('non-nullable group_base_dn cannot be null');
+        }
+        $this->container['group_base_dn'] = $group_base_dn;
+
+        return $this;
+    }
+
+    /**
+     * Gets group_filter
+     *
+     * @return string|null
+     */
+    public function getGroupFilter()
+    {
+        return $this->container['group_filter'];
+    }
+
+    /**
+     * Sets group_filter
+     *
+     * @param string|null $group_filter Narrows which entries are groups. Empty means the directory type's usual filter.
+     *
+     * @return self
+     */
+    public function setGroupFilter($group_filter)
+    {
+        if (is_null($group_filter)) {
+            throw new \InvalidArgumentException('non-nullable group_filter cannot be null');
+        }
+        $this->container['group_filter'] = $group_filter;
+
+        return $this;
+    }
+
+    /**
+     * Gets group_member_attr
+     *
+     * @return string|null
+     */
+    public function getGroupMemberAttr()
+    {
+        return $this->container['group_member_attr'];
+    }
+
+    /**
+     * Sets group_member_attr
+     *
+     * @param string|null $group_member_attr The group attribute that lists its members' DNs. Empty means member, and for active_directory its form that includes nested groups.
+     *
+     * @return self
+     */
+    public function setGroupMemberAttr($group_member_attr)
+    {
+        if (is_null($group_member_attr)) {
+            throw new \InvalidArgumentException('non-nullable group_member_attr cannot be null');
+        }
+        $this->container['group_member_attr'] = $group_member_attr;
+
+        return $this;
+    }
+
+    /**
+     * Gets groups_claim
+     *
+     * @return string|null
+     */
+    public function getGroupsClaim()
+    {
+        return $this->container['groups_claim'];
+    }
+
+    /**
+     * Sets groups_claim
+     *
+     * @param string|null $groups_claim The ID token claim holding the user's groups. Optional, for okta, keycloak and generic_oidc. Each value must name exactly one group at the provider, such as a group ID or a unique full path, never a name two groups can share. Empty means no groups are read.
+     *
+     * @return self
+     */
+    public function setGroupsClaim($groups_claim)
+    {
+        if (is_null($groups_claim)) {
+            throw new \InvalidArgumentException('non-nullable groups_claim cannot be null');
+        }
+        $this->container['groups_claim'] = $groups_claim;
+
+        return $this;
+    }
+
+    /**
+     * Gets host
+     *
+     * @return string|null
+     */
+    public function getHost()
+    {
+        return $this->container['host'];
+    }
+
+    /**
+     * Sets host
+     *
+     * @param string|null $host The directory server as host:port. Required for ldap and active_directory.
+     *
+     * @return self
+     */
+    public function setHost($host)
+    {
+        if (is_null($host)) {
+            throw new \InvalidArgumentException('non-nullable host cannot be null');
+        }
+        $this->container['host'] = $host;
+
+        return $this;
+    }
 
     /**
      * Gets hosted_domain
@@ -325,6 +658,33 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable hosted_domain cannot be null');
         }
         $this->container['hosted_domain'] = $hosted_domain;
+
+        return $this;
+    }
+
+    /**
+     * Gets insecure_skip_verify
+     *
+     * @return bool|null
+     */
+    public function getInsecureSkipVerify()
+    {
+        return $this->container['insecure_skip_verify'];
+    }
+
+    /**
+     * Sets insecure_skip_verify
+     *
+     * @param bool|null $insecure_skip_verify Accepts any server certificate without checking it. Only with ldaps or starttls, and only for test labs.
+     *
+     * @return self
+     */
+    public function setInsecureSkipVerify($insecure_skip_verify)
+    {
+        if (is_null($insecure_skip_verify)) {
+            throw new \InvalidArgumentException('non-nullable insecure_skip_verify cannot be null');
+        }
+        $this->container['insecure_skip_verify'] = $insecure_skip_verify;
 
         return $this;
     }
@@ -357,6 +717,43 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
     }
 
     /**
+     * Gets security
+     *
+     * @return string|null
+     */
+    public function getSecurity()
+    {
+        return $this->container['security'];
+    }
+
+    /**
+     * Sets security
+     *
+     * @param string|null $security How the connection to the directory is secured: ldaps, starttls or plain. Required for ldap and active_directory. Plain sends passwords unencrypted.
+     *
+     * @return self
+     */
+    public function setSecurity($security)
+    {
+        if (is_null($security)) {
+            throw new \InvalidArgumentException('non-nullable security cannot be null');
+        }
+        $allowedValues = $this->getSecurityAllowableValues();
+        if (!in_array($security, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'security', must be one of '%s'",
+                    $security,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['security'] = $security;
+
+        return $this;
+    }
+
+    /**
      * Gets tenant
      *
      * @return string|null
@@ -379,6 +776,87 @@ class IdentityProviderConfigRequest implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable tenant cannot be null');
         }
         $this->container['tenant'] = $tenant;
+
+        return $this;
+    }
+
+    /**
+     * Gets user_base_dn
+     *
+     * @return string|null
+     */
+    public function getUserBaseDn()
+    {
+        return $this->container['user_base_dn'];
+    }
+
+    /**
+     * Sets user_base_dn
+     *
+     * @param string|null $user_base_dn Where user accounts are searched. Required for ldap and active_directory.
+     *
+     * @return self
+     */
+    public function setUserBaseDn($user_base_dn)
+    {
+        if (is_null($user_base_dn)) {
+            throw new \InvalidArgumentException('non-nullable user_base_dn cannot be null');
+        }
+        $this->container['user_base_dn'] = $user_base_dn;
+
+        return $this;
+    }
+
+    /**
+     * Gets user_filter
+     *
+     * @return string|null
+     */
+    public function getUserFilter()
+    {
+        return $this->container['user_filter'];
+    }
+
+    /**
+     * Sets user_filter
+     *
+     * @param string|null $user_filter Narrows which entries are user accounts. Empty means the directory type's usual filter.
+     *
+     * @return self
+     */
+    public function setUserFilter($user_filter)
+    {
+        if (is_null($user_filter)) {
+            throw new \InvalidArgumentException('non-nullable user_filter cannot be null');
+        }
+        $this->container['user_filter'] = $user_filter;
+
+        return $this;
+    }
+
+    /**
+     * Gets username_attr
+     *
+     * @return string|null
+     */
+    public function getUsernameAttr()
+    {
+        return $this->container['username_attr'];
+    }
+
+    /**
+     * Sets username_attr
+     *
+     * @param string|null $username_attr The attribute users sign in with. Empty means uid for ldap and sAMAccountName for active_directory.
+     *
+     * @return self
+     */
+    public function setUsernameAttr($username_attr)
+    {
+        if (is_null($username_attr)) {
+            throw new \InvalidArgumentException('non-nullable username_attr cannot be null');
+        }
+        $this->container['username_attr'] = $username_attr;
 
         return $this;
     }

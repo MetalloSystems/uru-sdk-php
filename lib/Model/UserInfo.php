@@ -63,6 +63,8 @@ class UserInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'idp_id' => 'string',
         'idp_name' => 'string',
         'label' => 'string',
+        'mfa_enrolled' => 'bool',
+        'password_link' => '\Uru\Sdk\V1\Model\PasswordLinkState',
         'source' => 'string',
         'terms_version' => 'string',
         'username' => 'string'
@@ -84,6 +86,8 @@ class UserInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'idp_id' => null,
         'idp_name' => null,
         'label' => null,
+        'mfa_enrolled' => null,
+        'password_link' => null,
         'source' => null,
         'terms_version' => null,
         'username' => null
@@ -103,6 +107,8 @@ class UserInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'idp_id' => false,
         'idp_name' => false,
         'label' => false,
+        'mfa_enrolled' => false,
+        'password_link' => false,
         'source' => false,
         'terms_version' => false,
         'username' => false
@@ -202,6 +208,8 @@ class UserInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'idp_id' => 'idp_id',
         'idp_name' => 'idp_name',
         'label' => 'label',
+        'mfa_enrolled' => 'mfa_enrolled',
+        'password_link' => 'password_link',
         'source' => 'source',
         'terms_version' => 'terms_version',
         'username' => 'username'
@@ -221,6 +229,8 @@ class UserInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'idp_id' => 'setIdpId',
         'idp_name' => 'setIdpName',
         'label' => 'setLabel',
+        'mfa_enrolled' => 'setMfaEnrolled',
+        'password_link' => 'setPasswordLink',
         'source' => 'setSource',
         'terms_version' => 'setTermsVersion',
         'username' => 'setUsername'
@@ -240,6 +250,8 @@ class UserInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'idp_id' => 'getIdpId',
         'idp_name' => 'getIdpName',
         'label' => 'getLabel',
+        'mfa_enrolled' => 'getMfaEnrolled',
+        'password_link' => 'getPasswordLink',
         'source' => 'getSource',
         'terms_version' => 'getTermsVersion',
         'username' => 'getUsername'
@@ -325,6 +337,8 @@ class UserInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('idp_id', $data ?? [], null);
         $this->setIfExists('idp_name', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
+        $this->setIfExists('mfa_enrolled', $data ?? [], null);
+        $this->setIfExists('password_link', $data ?? [], null);
         $this->setIfExists('source', $data ?? [], null);
         $this->setIfExists('terms_version', $data ?? [], null);
         $this->setIfExists('username', $data ?? [], null);
@@ -593,6 +607,60 @@ class UserInfo implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable label cannot be null');
         }
         $this->container['label'] = $label;
+
+        return $this;
+    }
+
+    /**
+     * Gets mfa_enrolled
+     *
+     * @return bool|null
+     */
+    public function getMfaEnrolled()
+    {
+        return $this->container['mfa_enrolled'];
+    }
+
+    /**
+     * Sets mfa_enrolled
+     *
+     * @param bool|null $mfa_enrolled True when the user has a second factor. Set in the user list only.
+     *
+     * @return self
+     */
+    public function setMfaEnrolled($mfa_enrolled)
+    {
+        if (is_null($mfa_enrolled)) {
+            throw new \InvalidArgumentException('non-nullable mfa_enrolled cannot be null');
+        }
+        $this->container['mfa_enrolled'] = $mfa_enrolled;
+
+        return $this;
+    }
+
+    /**
+     * Gets password_link
+     *
+     * @return \Uru\Sdk\V1\Model\PasswordLinkState|null
+     */
+    public function getPasswordLink()
+    {
+        return $this->container['password_link'];
+    }
+
+    /**
+     * Sets password_link
+     *
+     * @param \Uru\Sdk\V1\Model\PasswordLinkState|null $password_link password_link
+     *
+     * @return self
+     */
+    public function setPasswordLink($password_link)
+    {
+        if (is_null($password_link)) {
+            throw new \InvalidArgumentException('non-nullable password_link cannot be null');
+        }
+        $this->container['password_link'] = $password_link;
 
         return $this;
     }

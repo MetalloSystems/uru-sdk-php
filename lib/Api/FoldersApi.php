@@ -1203,16 +1203,15 @@ class FoldersApi
      * Get the folder tree
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['folderTree'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Uru\Sdk\V1\Model\FolderTreeEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
-    public function folderTree($resource_type, $cluster_id, string $contentType = self::contentTypes['folderTree'][0])
+    public function folderTree($resource_type, string $contentType = self::contentTypes['folderTree'][0])
     {
-        list($response) = $this->folderTreeWithHttpInfo($resource_type, $cluster_id, $contentType);
+        list($response) = $this->folderTreeWithHttpInfo($resource_type, $contentType);
         return $response;
     }
 
@@ -1222,16 +1221,15 @@ class FoldersApi
      * Get the folder tree
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['folderTree'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Uru\Sdk\V1\Model\FolderTreeEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function folderTreeWithHttpInfo($resource_type, $cluster_id, string $contentType = self::contentTypes['folderTree'][0])
+    public function folderTreeWithHttpInfo($resource_type, string $contentType = self::contentTypes['folderTree'][0])
     {
-        $request = $this->folderTreeRequest($resource_type, $cluster_id, $contentType);
+        $request = $this->folderTreeRequest($resource_type, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1364,15 +1362,14 @@ class FoldersApi
      * Get the folder tree
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['folderTree'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function folderTreeAsync($resource_type, $cluster_id, string $contentType = self::contentTypes['folderTree'][0])
+    public function folderTreeAsync($resource_type, string $contentType = self::contentTypes['folderTree'][0])
     {
-        return $this->folderTreeAsyncWithHttpInfo($resource_type, $cluster_id, $contentType)
+        return $this->folderTreeAsyncWithHttpInfo($resource_type, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1386,16 +1383,15 @@ class FoldersApi
      * Get the folder tree
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['folderTree'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function folderTreeAsyncWithHttpInfo($resource_type, $cluster_id, string $contentType = self::contentTypes['folderTree'][0])
+    public function folderTreeAsyncWithHttpInfo($resource_type, string $contentType = self::contentTypes['folderTree'][0])
     {
         $returnType = '\Uru\Sdk\V1\Model\FolderTreeEnvelope';
-        $request = $this->folderTreeRequest($resource_type, $cluster_id, $contentType);
+        $request = $this->folderTreeRequest($resource_type, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1437,26 +1433,18 @@ class FoldersApi
      * Create request for operation 'folderTree'
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['folderTree'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function folderTreeRequest($resource_type, $cluster_id, string $contentType = self::contentTypes['folderTree'][0])
+    public function folderTreeRequest($resource_type, string $contentType = self::contentTypes['folderTree'][0])
     {
 
         // verify the required parameter 'resource_type' is set
         if ($resource_type === null || (is_array($resource_type) && count($resource_type) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $resource_type when calling folderTree'
-            );
-        }
-
-        // verify the required parameter 'cluster_id' is set
-        if ($cluster_id === null || (is_array($cluster_id) && count($cluster_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $cluster_id when calling folderTree'
             );
         }
 
@@ -1472,15 +1460,6 @@ class FoldersApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $resource_type,
             'resource_type', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            true // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cluster_id,
-            'cluster_id', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -1895,7 +1874,6 @@ class FoldersApi
      * List folders
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string|null $parent_id Parent folder UUID; omitted means root-level (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listFolders'] to see the possible values for this operation
      *
@@ -1903,9 +1881,9 @@ class FoldersApi
      * @throws \InvalidArgumentException
      * @return \Uru\Sdk\V1\Model\FolderListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
-    public function listFolders($resource_type, $cluster_id, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
+    public function listFolders($resource_type, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
     {
-        list($response) = $this->listFoldersWithHttpInfo($resource_type, $cluster_id, $parent_id, $contentType);
+        list($response) = $this->listFoldersWithHttpInfo($resource_type, $parent_id, $contentType);
         return $response;
     }
 
@@ -1915,7 +1893,6 @@ class FoldersApi
      * List folders
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string|null $parent_id Parent folder UUID; omitted means root-level (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listFolders'] to see the possible values for this operation
      *
@@ -1923,9 +1900,9 @@ class FoldersApi
      * @throws \InvalidArgumentException
      * @return array of \Uru\Sdk\V1\Model\FolderListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listFoldersWithHttpInfo($resource_type, $cluster_id, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
+    public function listFoldersWithHttpInfo($resource_type, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
     {
-        $request = $this->listFoldersRequest($resource_type, $cluster_id, $parent_id, $contentType);
+        $request = $this->listFoldersRequest($resource_type, $parent_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2058,16 +2035,15 @@ class FoldersApi
      * List folders
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string|null $parent_id Parent folder UUID; omitted means root-level (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listFolders'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listFoldersAsync($resource_type, $cluster_id, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
+    public function listFoldersAsync($resource_type, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
     {
-        return $this->listFoldersAsyncWithHttpInfo($resource_type, $cluster_id, $parent_id, $contentType)
+        return $this->listFoldersAsyncWithHttpInfo($resource_type, $parent_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2081,17 +2057,16 @@ class FoldersApi
      * List folders
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string|null $parent_id Parent folder UUID; omitted means root-level (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listFolders'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listFoldersAsyncWithHttpInfo($resource_type, $cluster_id, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
+    public function listFoldersAsyncWithHttpInfo($resource_type, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
     {
         $returnType = '\Uru\Sdk\V1\Model\FolderListEnvelope';
-        $request = $this->listFoldersRequest($resource_type, $cluster_id, $parent_id, $contentType);
+        $request = $this->listFoldersRequest($resource_type, $parent_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2133,27 +2108,19 @@ class FoldersApi
      * Create request for operation 'listFolders'
      *
      * @param  string $resource_type vm or datastore (required)
-     * @param  string $cluster_id Cluster UUID (required)
      * @param  string|null $parent_id Parent folder UUID; omitted means root-level (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listFolders'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listFoldersRequest($resource_type, $cluster_id, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
+    public function listFoldersRequest($resource_type, $parent_id = null, string $contentType = self::contentTypes['listFolders'][0])
     {
 
         // verify the required parameter 'resource_type' is set
         if ($resource_type === null || (is_array($resource_type) && count($resource_type) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $resource_type when calling listFolders'
-            );
-        }
-
-        // verify the required parameter 'cluster_id' is set
-        if ($cluster_id === null || (is_array($cluster_id) && count($cluster_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $cluster_id when calling listFolders'
             );
         }
 
@@ -2170,15 +2137,6 @@ class FoldersApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $resource_type,
             'resource_type', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            true // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cluster_id,
-            'cluster_id', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

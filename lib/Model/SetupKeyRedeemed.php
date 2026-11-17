@@ -59,7 +59,8 @@ class SetupKeyRedeemed implements ModelInterface, ArrayAccess, \JsonSerializable
         'controller_endpoint' => 'string',
         'encap_type' => 'string',
         'message_bus_url' => 'string',
-        'node_cert' => 'string'
+        'node_cert' => 'string',
+        'tunnel' => '\Uru\Sdk\V1\Model\NodeTunnel'
     ];
 
     /**
@@ -74,7 +75,8 @@ class SetupKeyRedeemed implements ModelInterface, ArrayAccess, \JsonSerializable
         'controller_endpoint' => null,
         'encap_type' => null,
         'message_bus_url' => null,
-        'node_cert' => null
+        'node_cert' => null,
+        'tunnel' => null
     ];
 
     /**
@@ -87,7 +89,8 @@ class SetupKeyRedeemed implements ModelInterface, ArrayAccess, \JsonSerializable
         'controller_endpoint' => false,
         'encap_type' => false,
         'message_bus_url' => false,
-        'node_cert' => false
+        'node_cert' => false,
+        'tunnel' => false
     ];
 
     /**
@@ -180,7 +183,8 @@ class SetupKeyRedeemed implements ModelInterface, ArrayAccess, \JsonSerializable
         'controller_endpoint' => 'controller_endpoint',
         'encap_type' => 'encap_type',
         'message_bus_url' => 'message_bus_url',
-        'node_cert' => 'node_cert'
+        'node_cert' => 'node_cert',
+        'tunnel' => 'tunnel'
     ];
 
     /**
@@ -193,7 +197,8 @@ class SetupKeyRedeemed implements ModelInterface, ArrayAccess, \JsonSerializable
         'controller_endpoint' => 'setControllerEndpoint',
         'encap_type' => 'setEncapType',
         'message_bus_url' => 'setMessageBusUrl',
-        'node_cert' => 'setNodeCert'
+        'node_cert' => 'setNodeCert',
+        'tunnel' => 'setTunnel'
     ];
 
     /**
@@ -206,7 +211,8 @@ class SetupKeyRedeemed implements ModelInterface, ArrayAccess, \JsonSerializable
         'controller_endpoint' => 'getControllerEndpoint',
         'encap_type' => 'getEncapType',
         'message_bus_url' => 'getMessageBusUrl',
-        'node_cert' => 'getNodeCert'
+        'node_cert' => 'getNodeCert',
+        'tunnel' => 'getTunnel'
     ];
 
     /**
@@ -271,6 +277,7 @@ class SetupKeyRedeemed implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('encap_type', $data ?? [], null);
         $this->setIfExists('message_bus_url', $data ?? [], null);
         $this->setIfExists('node_cert', $data ?? [], null);
+        $this->setIfExists('tunnel', $data ?? [], null);
     }
 
     /**
@@ -446,6 +453,33 @@ class SetupKeyRedeemed implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable node_cert cannot be null');
         }
         $this->container['node_cert'] = $node_cert;
+
+        return $this;
+    }
+
+    /**
+     * Gets tunnel
+     *
+     * @return \Uru\Sdk\V1\Model\NodeTunnel|null
+     */
+    public function getTunnel()
+    {
+        return $this->container['tunnel'];
+    }
+
+    /**
+     * Sets tunnel
+     *
+     * @param \Uru\Sdk\V1\Model\NodeTunnel|null $tunnel tunnel
+     *
+     * @return self
+     */
+    public function setTunnel($tunnel)
+    {
+        if (is_null($tunnel)) {
+            throw new \InvalidArgumentException('non-nullable tunnel cannot be null');
+        }
+        $this->container['tunnel'] = $tunnel;
 
         return $this;
     }

@@ -2318,7 +2318,7 @@ class UplinksApi
      *
      * List uplinks
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2336,7 +2336,7 @@ class UplinksApi
      *
      * List uplinks
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2477,7 +2477,7 @@ class UplinksApi
      *
      * List uplinks
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2498,7 +2498,7 @@ class UplinksApi
      *
      * List uplinks
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2548,7 +2548,7 @@ class UplinksApi
     /**
      * Create request for operation 'listUplinks'
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s uplinks, with the Management uplink as it is in this cluster, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listUplinks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

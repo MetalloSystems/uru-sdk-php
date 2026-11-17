@@ -55,7 +55,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'cluster_id' => 'string',
         'name' => 'string',
         'parent_id' => 'string',
         'resource_type' => 'string'
@@ -69,7 +68,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'cluster_id' => null,
         'name' => null,
         'parent_id' => null,
         'resource_type' => null
@@ -81,7 +79,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'cluster_id' => false,
         'name' => false,
         'parent_id' => false,
         'resource_type' => false
@@ -173,7 +170,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
-        'cluster_id' => 'cluster_id',
         'name' => 'name',
         'parent_id' => 'parent_id',
         'resource_type' => 'resource_type'
@@ -185,7 +181,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
-        'cluster_id' => 'setClusterId',
         'name' => 'setName',
         'parent_id' => 'setParentId',
         'resource_type' => 'setResourceType'
@@ -197,7 +192,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
-        'cluster_id' => 'getClusterId',
         'name' => 'getName',
         'parent_id' => 'getParentId',
         'resource_type' => 'getResourceType'
@@ -275,7 +269,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('parent_id', $data ?? [], null);
         $this->setIfExists('resource_type', $data ?? [], null);
@@ -308,9 +301,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
-        if ($this->container['cluster_id'] === null) {
-            $invalidProperties[] = "'cluster_id' can't be null";
-        }
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
         }
@@ -350,33 +340,6 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
 
 
     /**
-     * Gets cluster_id
-     *
-     * @return string
-     */
-    public function getClusterId()
-    {
-        return $this->container['cluster_id'];
-    }
-
-    /**
-     * Sets cluster_id
-     *
-     * @param string $cluster_id The UUID of the cluster the folder belongs to.
-     *
-     * @return self
-     */
-    public function setClusterId($cluster_id)
-    {
-        if (is_null($cluster_id)) {
-            throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
-        }
-        $this->container['cluster_id'] = $cluster_id;
-
-        return $this;
-    }
-
-    /**
      * Gets name
      *
      * @return string
@@ -389,7 +352,7 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets name
      *
-     * @param string $name The folder's display name, 1 to 100 characters.
+     * @param string $name The folder's display name, 1 to 100 characters, unique among the folders of its resource_type under its parent.
      *
      * @return self
      */
@@ -423,7 +386,7 @@ class CreateFolderRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets parent_id
      *
-     * @param string|null $parent_id The UUID of the folder to create this one inside. Null or omitted creates it at the root. The parent must have the same resource_type and cluster_id.
+     * @param string|null $parent_id The UUID of the folder to create this one inside. Null or omitted creates it at the root. The parent must have the same resource_type.
      *
      * @return self
      */

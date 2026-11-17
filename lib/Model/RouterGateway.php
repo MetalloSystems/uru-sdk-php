@@ -56,6 +56,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
+        'cluster_gateways' => '\Uru\Sdk\V1\Model\ClusterGateway[]',
         'ip_address' => 'string',
         'network_id' => 'string',
         'network_name' => 'string',
@@ -71,6 +72,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'cluster_gateways' => null,
         'ip_address' => null,
         'network_id' => null,
         'network_name' => null,
@@ -84,6 +86,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'cluster_gateways' => false,
         'ip_address' => false,
         'network_id' => false,
         'network_name' => false,
@@ -177,6 +180,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_gateways' => 'cluster_gateways',
         'ip_address' => 'ip_address',
         'network_id' => 'network_id',
         'network_name' => 'network_name',
@@ -190,6 +194,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'cluster_gateways' => 'setClusterGateways',
         'ip_address' => 'setIpAddress',
         'network_id' => 'setNetworkId',
         'network_name' => 'setNetworkName',
@@ -203,6 +208,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'cluster_gateways' => 'getClusterGateways',
         'ip_address' => 'getIpAddress',
         'network_id' => 'getNetworkId',
         'network_name' => 'getNetworkName',
@@ -267,6 +273,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cluster_gateways', $data ?? [], null);
         $this->setIfExists('ip_address', $data ?? [], null);
         $this->setIfExists('network_id', $data ?? [], null);
         $this->setIfExists('network_name', $data ?? [], null);
@@ -317,6 +324,35 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
+     * Gets cluster_gateways
+     *
+     * @return \Uru\Sdk\V1\Model\ClusterGateway[]|null
+     */
+    public function getClusterGateways()
+    {
+        return $this->container['cluster_gateways'];
+    }
+
+    /**
+     * Sets cluster_gateways
+     *
+     * @param \Uru\Sdk\V1\Model\ClusterGateway[]|null $cluster_gateways The gateway in each cluster of cluster_ids, the router's primary first.
+     *
+     * @return self
+     */
+    public function setClusterGateways($cluster_gateways)
+    {
+        if (is_null($cluster_gateways)) {
+            throw new \InvalidArgumentException('non-nullable cluster_gateways cannot be null');
+        }
+
+
+        $this->container['cluster_gateways'] = $cluster_gateways;
+
+        return $this;
+    }
+
+    /**
      * Gets ip_address
      *
      * @return string|null
@@ -329,7 +365,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ip_address
      *
-     * @param string|null $ip_address The router's address on the external network.
+     * @param string|null $ip_address Deprecated, read cluster_gateways instead. The address of the gateway in the cluster cluster_id shows.
      *
      * @return self
      */
@@ -410,7 +446,7 @@ class RouterGateway implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets node_ids
      *
-     * @param string[]|null $node_ids The gateway nodes, highest priority first: the first is the preferred active node, the rest standbys. They are the external network's uplink nodes, or every node of the cluster for a network on the built-in Management uplink.
+     * @param string[]|null $node_ids Deprecated, read cluster_gateways instead. The gateway nodes in the cluster cluster_id shows.
      *
      * @return self
      */

@@ -56,6 +56,8 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'balancer_enabled' => 'bool',
+        'cpu_baseline' => 'string',
+        'cpu_limit_mhz' => 'int',
         'created_at' => 'string',
         'disks' => '\Uru\Sdk\V1\Model\DiskRecord[]',
         'efi' => 'bool',
@@ -66,6 +68,7 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_host_devices' => 'bool',
         'hotplug' => 'bool',
         'interfaces' => '\Uru\Sdk\V1\Model\IfaceRecord[]',
+        'max_cpu_mhz' => 'int',
         'max_memory_mb' => 'int',
         'max_vcpus' => 'int',
         'memory_mb' => 'int',
@@ -92,6 +95,8 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'balancer_enabled' => null,
+        'cpu_baseline' => null,
+        'cpu_limit_mhz' => null,
         'created_at' => null,
         'disks' => null,
         'efi' => null,
@@ -102,6 +107,7 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_host_devices' => null,
         'hotplug' => null,
         'interfaces' => null,
+        'max_cpu_mhz' => null,
         'max_memory_mb' => null,
         'max_vcpus' => null,
         'memory_mb' => null,
@@ -126,6 +132,8 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'balancer_enabled' => false,
+        'cpu_baseline' => false,
+        'cpu_limit_mhz' => false,
         'created_at' => false,
         'disks' => false,
         'efi' => false,
@@ -136,6 +144,7 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_host_devices' => false,
         'hotplug' => false,
         'interfaces' => false,
+        'max_cpu_mhz' => false,
         'max_memory_mb' => false,
         'max_vcpus' => false,
         'memory_mb' => false,
@@ -240,6 +249,8 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'balancer_enabled' => 'balancer_enabled',
+        'cpu_baseline' => 'cpu_baseline',
+        'cpu_limit_mhz' => 'cpu_limit_mhz',
         'created_at' => 'created_at',
         'disks' => 'disks',
         'efi' => 'efi',
@@ -250,6 +261,7 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_host_devices' => 'has_host_devices',
         'hotplug' => 'hotplug',
         'interfaces' => 'interfaces',
+        'max_cpu_mhz' => 'max_cpu_mhz',
         'max_memory_mb' => 'max_memory_mb',
         'max_vcpus' => 'max_vcpus',
         'memory_mb' => 'memory_mb',
@@ -274,6 +286,8 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'balancer_enabled' => 'setBalancerEnabled',
+        'cpu_baseline' => 'setCpuBaseline',
+        'cpu_limit_mhz' => 'setCpuLimitMhz',
         'created_at' => 'setCreatedAt',
         'disks' => 'setDisks',
         'efi' => 'setEfi',
@@ -284,6 +298,7 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_host_devices' => 'setHasHostDevices',
         'hotplug' => 'setHotplug',
         'interfaces' => 'setInterfaces',
+        'max_cpu_mhz' => 'setMaxCpuMhz',
         'max_memory_mb' => 'setMaxMemoryMb',
         'max_vcpus' => 'setMaxVcpus',
         'memory_mb' => 'setMemoryMb',
@@ -308,6 +323,8 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'balancer_enabled' => 'getBalancerEnabled',
+        'cpu_baseline' => 'getCpuBaseline',
+        'cpu_limit_mhz' => 'getCpuLimitMhz',
         'created_at' => 'getCreatedAt',
         'disks' => 'getDisks',
         'efi' => 'getEfi',
@@ -318,6 +335,7 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_host_devices' => 'getHasHostDevices',
         'hotplug' => 'getHotplug',
         'interfaces' => 'getInterfaces',
+        'max_cpu_mhz' => 'getMaxCpuMhz',
         'max_memory_mb' => 'getMaxMemoryMb',
         'max_vcpus' => 'getMaxVcpus',
         'memory_mb' => 'getMemoryMb',
@@ -473,6 +491,8 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('balancer_enabled', $data ?? [], null);
+        $this->setIfExists('cpu_baseline', $data ?? [], null);
+        $this->setIfExists('cpu_limit_mhz', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('disks', $data ?? [], null);
         $this->setIfExists('efi', $data ?? [], null);
@@ -483,6 +503,7 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('has_host_devices', $data ?? [], null);
         $this->setIfExists('hotplug', $data ?? [], null);
         $this->setIfExists('interfaces', $data ?? [], null);
+        $this->setIfExists('max_cpu_mhz', $data ?? [], null);
         $this->setIfExists('max_memory_mb', $data ?? [], null);
         $this->setIfExists('max_vcpus', $data ?? [], null);
         $this->setIfExists('memory_mb', $data ?? [], null);
@@ -601,6 +622,60 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable balancer_enabled cannot be null');
         }
         $this->container['balancer_enabled'] = $balancer_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpu_baseline
+     *
+     * @return string|null
+     */
+    public function getCpuBaseline()
+    {
+        return $this->container['cpu_baseline'];
+    }
+
+    /**
+     * Sets cpu_baseline
+     *
+     * @param string|null $cpu_baseline The CPU the VM booted with when it last started from off: host (its node's own CPU) or the model of the cluster CPU baseline it took then. It keeps it until it next starts from off, so a running VM may still have another than its cluster's cpu_baseline.
+     *
+     * @return self
+     */
+    public function setCpuBaseline($cpu_baseline)
+    {
+        if (is_null($cpu_baseline)) {
+            throw new \InvalidArgumentException('non-nullable cpu_baseline cannot be null');
+        }
+        $this->container['cpu_baseline'] = $cpu_baseline;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpu_limit_mhz
+     *
+     * @return int|null
+     */
+    public function getCpuLimitMhz()
+    {
+        return $this->container['cpu_limit_mhz'];
+    }
+
+    /**
+     * Sets cpu_limit_mhz
+     *
+     * @param int|null $cpu_limit_mhz The most CPU the whole VM may use, in MHz of its node's CPU clock, shared by all its vCPUs. 0 is no limit.
+     *
+     * @return self
+     */
+    public function setCpuLimitMhz($cpu_limit_mhz)
+    {
+        if (is_null($cpu_limit_mhz)) {
+            throw new \InvalidArgumentException('non-nullable cpu_limit_mhz cannot be null');
+        }
+        $this->container['cpu_limit_mhz'] = $cpu_limit_mhz;
 
         return $this;
     }
@@ -895,6 +970,33 @@ class VMRecord implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
         $this->container['interfaces'] = $interfaces;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_cpu_mhz
+     *
+     * @return int|null
+     */
+    public function getMaxCpuMhz()
+    {
+        return $this->container['max_cpu_mhz'];
+    }
+
+    /**
+     * Sets max_cpu_mhz
+     *
+     * @param int|null $max_cpu_mhz The most CPU the VM's vCPUs can use on its node without a limit, in MHz: its vCPUs times its node's CPU clock, 0 until the node has reported its clock. Read-only, from the node.
+     *
+     * @return self
+     */
+    public function setMaxCpuMhz($max_cpu_mhz)
+    {
+        if (is_null($max_cpu_mhz)) {
+            throw new \InvalidArgumentException('non-nullable max_cpu_mhz cannot be null');
+        }
+        $this->container['max_cpu_mhz'] = $max_cpu_mhz;
 
         return $this;
     }

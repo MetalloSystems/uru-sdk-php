@@ -506,7 +506,7 @@ class ReservedIpsApi
      *
      * List reserved IPs
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listReservedIPs'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
@@ -524,7 +524,7 @@ class ReservedIpsApi
      *
      * List reserved IPs
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listReservedIPs'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
@@ -665,7 +665,7 @@ class ReservedIpsApi
      *
      * List reserved IPs
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listReservedIPs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -686,7 +686,7 @@ class ReservedIpsApi
      *
      * List reserved IPs
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listReservedIPs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -736,7 +736,7 @@ class ReservedIpsApi
     /**
      * Create request for operation 'listReservedIPs'
      *
-     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs (optional)
+     * @param  string|null $cluster_id Only this cluster&#39;s reserved IPs, inside the caller&#39;s scope (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listReservedIPs'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

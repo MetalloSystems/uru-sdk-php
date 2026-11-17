@@ -379,7 +379,7 @@ class IfaceInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ip_address
      *
-     * @param string|null $ip_address Requests a fixed address on a network with a managed subnet (422 elsewhere, or outside the subnet/range; 409 when taken). Empty allocates the next free one, or none on an unmanaged network.
+     * @param string|null $ip_address Requests a fixed address on a network with a managed subnet (422 elsewhere or outside the subnet/range, 409 when taken). Empty allocates a free one picked at random, or none on an unmanaged network.
      *
      * @return self
      */

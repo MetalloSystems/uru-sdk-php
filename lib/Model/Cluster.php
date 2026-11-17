@@ -55,6 +55,7 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
+        'access' => 'string',
         'color' => 'string',
         'created_at' => 'string',
         'description' => 'string',
@@ -70,6 +71,7 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'access' => null,
         'color' => null,
         'created_at' => null,
         'description' => null,
@@ -83,6 +85,7 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'access' => false,
         'color' => false,
         'created_at' => false,
         'description' => false,
@@ -176,6 +179,7 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'access' => 'access',
         'color' => 'color',
         'created_at' => 'created_at',
         'description' => 'description',
@@ -189,6 +193,7 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'access' => 'setAccess',
         'color' => 'setColor',
         'created_at' => 'setCreatedAt',
         'description' => 'setDescription',
@@ -202,6 +207,7 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'access' => 'getAccess',
         'color' => 'getColor',
         'created_at' => 'getCreatedAt',
         'description' => 'getDescription',
@@ -250,6 +256,19 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const ACCESS_PATH = 'path';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAccessAllowableValues()
+    {
+        return [
+            self::ACCESS_PATH,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -266,6 +285,7 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('access', $data ?? [], null);
         $this->setIfExists('color', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
@@ -300,6 +320,15 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!is_null($this->container['access']) && !in_array($this->container['access'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'access', must be one of '%s'",
+                $this->container['access'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -314,6 +343,43 @@ class Cluster implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets access
+     *
+     * @return string|null
+     */
+    public function getAccess()
+    {
+        return $this->container['access'];
+    }
+
+    /**
+     * Sets access
+     *
+     * @param string|null $access path for a cluster the caller does not read but sees because something it reads is in it: only its id and name are given. Absent otherwise.
+     *
+     * @return self
+     */
+    public function setAccess($access)
+    {
+        if (is_null($access)) {
+            throw new \InvalidArgumentException('non-nullable access cannot be null');
+        }
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!in_array($access, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'access', must be one of '%s'",
+                    $access,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['access'] = $access;
+
+        return $this;
+    }
 
     /**
      * Gets color

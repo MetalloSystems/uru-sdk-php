@@ -55,8 +55,8 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
+        'access' => 'string',
         'children' => '\Uru\Sdk\V1\Model\FolderNode[]',
-        'cluster_id' => 'string',
         'created_at' => 'string',
         'id' => 'string',
         'item_count' => 'int',
@@ -74,8 +74,8 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'access' => null,
         'children' => null,
-        'cluster_id' => null,
         'created_at' => null,
         'id' => null,
         'item_count' => null,
@@ -91,8 +91,8 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'access' => false,
         'children' => false,
-        'cluster_id' => false,
         'created_at' => false,
         'id' => false,
         'item_count' => false,
@@ -188,8 +188,8 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'access' => 'access',
         'children' => 'children',
-        'cluster_id' => 'cluster_id',
         'created_at' => 'created_at',
         'id' => 'id',
         'item_count' => 'item_count',
@@ -205,8 +205,8 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'access' => 'setAccess',
         'children' => 'setChildren',
-        'cluster_id' => 'setClusterId',
         'created_at' => 'setCreatedAt',
         'id' => 'setId',
         'item_count' => 'setItemCount',
@@ -222,8 +222,8 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'access' => 'getAccess',
         'children' => 'getChildren',
-        'cluster_id' => 'getClusterId',
         'created_at' => 'getCreatedAt',
         'id' => 'getId',
         'item_count' => 'getItemCount',
@@ -274,8 +274,21 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const ACCESS_PATH = 'path';
     public const RESOURCE_TYPE_VM = 'vm';
     public const RESOURCE_TYPE_DATASTORE = 'datastore';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAccessAllowableValues()
+    {
+        return [
+            self::ACCESS_PATH,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -305,8 +318,8 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('access', $data ?? [], null);
         $this->setIfExists('children', $data ?? [], null);
-        $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('item_count', $data ?? [], null);
@@ -343,6 +356,15 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!is_null($this->container['access']) && !in_array($this->container['access'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'access', must be one of '%s'",
+                $this->container['access'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         $allowedValues = $this->getResourceTypeAllowableValues();
         if (!is_null($this->container['resource_type']) && !in_array($this->container['resource_type'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -366,6 +388,43 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets access
+     *
+     * @return string|null
+     */
+    public function getAccess()
+    {
+        return $this->container['access'];
+    }
+
+    /**
+     * Sets access
+     *
+     * @param string|null $access path for a folder the caller does not read but sees because something it reads is inside: only its id, name, resource type and parent are given. Absent otherwise.
+     *
+     * @return self
+     */
+    public function setAccess($access)
+    {
+        if (is_null($access)) {
+            throw new \InvalidArgumentException('non-nullable access cannot be null');
+        }
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!in_array($access, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'access', must be one of '%s'",
+                    $access,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['access'] = $access;
+
+        return $this;
+    }
 
     /**
      * Gets children
@@ -392,33 +451,6 @@ class FolderNode implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
         $this->container['children'] = $children;
-
-        return $this;
-    }
-
-    /**
-     * Gets cluster_id
-     *
-     * @return string|null
-     */
-    public function getClusterId()
-    {
-        return $this->container['cluster_id'];
-    }
-
-    /**
-     * Sets cluster_id
-     *
-     * @param string|null $cluster_id The cluster this folder is attached to, not part of its identity.
-     *
-     * @return self
-     */
-    public function setClusterId($cluster_id)
-    {
-        if (is_null($cluster_id)) {
-            throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
-        }
-        $this->container['cluster_id'] = $cluster_id;
 
         return $this;
     }

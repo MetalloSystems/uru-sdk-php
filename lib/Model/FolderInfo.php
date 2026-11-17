@@ -55,7 +55,7 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'cluster_id' => 'string',
+        'access' => 'string',
         'created_at' => 'string',
         'id' => 'string',
         'name' => 'string',
@@ -72,7 +72,7 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'cluster_id' => null,
+        'access' => null,
         'created_at' => null,
         'id' => null,
         'name' => null,
@@ -87,7 +87,7 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'cluster_id' => false,
+        'access' => false,
         'created_at' => false,
         'id' => false,
         'name' => false,
@@ -182,7 +182,7 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'cluster_id' => 'cluster_id',
+        'access' => 'access',
         'created_at' => 'created_at',
         'id' => 'id',
         'name' => 'name',
@@ -197,7 +197,7 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'cluster_id' => 'setClusterId',
+        'access' => 'setAccess',
         'created_at' => 'setCreatedAt',
         'id' => 'setId',
         'name' => 'setName',
@@ -212,7 +212,7 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'cluster_id' => 'getClusterId',
+        'access' => 'getAccess',
         'created_at' => 'getCreatedAt',
         'id' => 'getId',
         'name' => 'getName',
@@ -262,8 +262,21 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const ACCESS_PATH = 'path';
     public const RESOURCE_TYPE_VM = 'vm';
     public const RESOURCE_TYPE_DATASTORE = 'datastore';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAccessAllowableValues()
+    {
+        return [
+            self::ACCESS_PATH,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -293,7 +306,7 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('cluster_id', $data ?? [], null);
+        $this->setIfExists('access', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
@@ -329,6 +342,15 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!is_null($this->container['access']) && !in_array($this->container['access'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'access', must be one of '%s'",
+                $this->container['access'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         $allowedValues = $this->getResourceTypeAllowableValues();
         if (!is_null($this->container['resource_type']) && !in_array($this->container['resource_type'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -354,28 +376,38 @@ class FolderInfo implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets cluster_id
+     * Gets access
      *
      * @return string|null
      */
-    public function getClusterId()
+    public function getAccess()
     {
-        return $this->container['cluster_id'];
+        return $this->container['access'];
     }
 
     /**
-     * Sets cluster_id
+     * Sets access
      *
-     * @param string|null $cluster_id The cluster this folder is attached to, not part of its identity.
+     * @param string|null $access path for a folder the caller does not read but sees because something it reads is inside: only its id, name, resource type and parent are given. Absent otherwise.
      *
      * @return self
      */
-    public function setClusterId($cluster_id)
+    public function setAccess($access)
     {
-        if (is_null($cluster_id)) {
-            throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
+        if (is_null($access)) {
+            throw new \InvalidArgumentException('non-nullable access cannot be null');
         }
-        $this->container['cluster_id'] = $cluster_id;
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!in_array($access, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'access', must be one of '%s'",
+                    $access,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['access'] = $access;
 
         return $this;
     }

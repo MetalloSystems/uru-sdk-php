@@ -58,7 +58,9 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'datastore_id' => 'string',
         'description' => 'string',
         'mode' => 'string',
-        'name' => 'string'
+        'name' => 'string',
+        'prefix' => 'string',
+        'storage_endpoint_id' => 'string'
     ];
 
     /**
@@ -72,7 +74,9 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'datastore_id' => null,
         'description' => null,
         'mode' => null,
-        'name' => null
+        'name' => null,
+        'prefix' => null,
+        'storage_endpoint_id' => null
     ];
 
     /**
@@ -84,7 +88,9 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'datastore_id' => false,
         'description' => false,
         'mode' => false,
-        'name' => false
+        'name' => false,
+        'prefix' => false,
+        'storage_endpoint_id' => false
     ];
 
     /**
@@ -176,7 +182,9 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'datastore_id' => 'datastore_id',
         'description' => 'description',
         'mode' => 'mode',
-        'name' => 'name'
+        'name' => 'name',
+        'prefix' => 'prefix',
+        'storage_endpoint_id' => 'storage_endpoint_id'
     ];
 
     /**
@@ -188,7 +196,9 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'datastore_id' => 'setDatastoreId',
         'description' => 'setDescription',
         'mode' => 'setMode',
-        'name' => 'setName'
+        'name' => 'setName',
+        'prefix' => 'setPrefix',
+        'storage_endpoint_id' => 'setStorageEndpointId'
     ];
 
     /**
@@ -200,7 +210,9 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         'datastore_id' => 'getDatastoreId',
         'description' => 'getDescription',
         'mode' => 'getMode',
-        'name' => 'getName'
+        'name' => 'getName',
+        'prefix' => 'getPrefix',
+        'storage_endpoint_id' => 'getStorageEndpointId'
     ];
 
     /**
@@ -281,6 +293,8 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('mode', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('prefix', $data ?? [], null);
+        $this->setIfExists('storage_endpoint_id', $data ?? [], null);
     }
 
     /**
@@ -310,9 +324,6 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
-        if ($this->container['datastore_id'] === null) {
-            $invalidProperties[] = "'datastore_id' can't be null";
-        }
         $allowedValues = $this->getModeAllowableValues();
         if (!is_null($this->container['mode']) && !in_array($this->container['mode'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -343,7 +354,7 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets datastore_id
      *
-     * @return string
+     * @return string|null
      */
     public function getDatastoreId()
     {
@@ -353,7 +364,7 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets datastore_id
      *
-     * @param string $datastore_id The UUID of the datastore the backup is stored in.
+     * @param string|null $datastore_id The UUID of the datastore the backup is stored in. Exactly one of datastore_id and storage_endpoint_id is required.
      *
      * @return self
      */
@@ -407,7 +418,7 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets mode
      *
-     * @param string|null $mode How the backup is built. auto (the default when empty) is incremental when a usable chain exists, else full. full reads the whole disk again and ends the existing chain. synthetic_full merges the existing chain without reading the guest. A VM with a disk on an lvmthin datastore only backs up in full, so auto becomes full and synthetic_full is refused.
+     * @param string|null $mode How the backup is built. auto (the default when empty) is incremental when a usable chain exists, else full. full reads the whole disk again and ends the existing chain. synthetic_full merges the existing chain without reading the guest. A VM with a disk on an lvmthin datastore, and a backup to a storage endpoint, are only taken in full, so auto becomes full and synthetic_full is refused.
      *
      * @return self
      */
@@ -454,6 +465,60 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess, \JsonSerializa
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets prefix
+     *
+     * @return string|null
+     */
+    public function getPrefix()
+    {
+        return $this->container['prefix'];
+    }
+
+    /**
+     * Sets prefix
+     *
+     * @param string|null $prefix The key prefix the backup's objects go under in the endpoint's bucket, as <prefix>/<backup id>/. Only with storage_endpoint_id. At most 512 bytes of printable ASCII, no leading slash, and no empty, \".\" or \"..\" segment. A trailing slash is dropped.
+     *
+     * @return self
+     */
+    public function setPrefix($prefix)
+    {
+        if (is_null($prefix)) {
+            throw new \InvalidArgumentException('non-nullable prefix cannot be null');
+        }
+        $this->container['prefix'] = $prefix;
+
+        return $this;
+    }
+
+    /**
+     * Gets storage_endpoint_id
+     *
+     * @return string|null
+     */
+    public function getStorageEndpointId()
+    {
+        return $this->container['storage_endpoint_id'];
+    }
+
+    /**
+     * Sets storage_endpoint_id
+     *
+     * @param string|null $storage_endpoint_id The UUID of the storage endpoint whose bucket the backup is stored in. Needs the fleet privilege storage_endpoint.use on top of backup.manage on the VM.
+     *
+     * @return self
+     */
+    public function setStorageEndpointId($storage_endpoint_id)
+    {
+        if (is_null($storage_endpoint_id)) {
+            throw new \InvalidArgumentException('non-nullable storage_endpoint_id cannot be null');
+        }
+        $this->container['storage_endpoint_id'] = $storage_endpoint_id;
 
         return $this;
     }
