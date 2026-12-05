@@ -10,13 +10,12 @@ Client for the Uru HTTP API: a client generated from its OpenAPI specification, 
 ## Install
 
 ```sh
-composer config repositories.uru-sdk vcs https://github.com/MetalloSystems/uru-sdk-php
-composer require metallo-systems/uru-sdk:X.Y.Z
+composer require metallo-systems/uru-sdk
 ```
 
-The API client lives in the `Uru\Sdk\V1` namespace.
+Pin the release matching your Uru line, for example `composer require "metallo-systems/uru-sdk:~0.7.0"`. Release candidates (`0.7.0-rc.2`) are installed only when required exactly or with `"minimum-stability": "RC"`.
 
-Replace `X.Y.Z` with a version from this repository's tags. The repository is private, so Composer needs access to it, for example an SSH key (use the `git@github.com:MetalloSystems/uru-sdk-php.git` URL in the `composer config` line) or a GitHub token in `auth.json`.
+The API client lives in the `Uru\Sdk\V1` namespace.
 
 ## Usage
 
