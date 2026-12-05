@@ -11,7 +11,7 @@ Client for the Uru HTTP API: a client generated from its OpenAPI specification, 
 
 ```sh
 composer config repositories.uru-sdk vcs https://github.com/MetalloSystems/uru-sdk-php
-composer require metallosystems/uru-sdk:X.Y.Z
+composer require metallo-systems/uru-sdk:X.Y.Z
 ```
 
 The API client lives in the `Uru\Sdk\V1` namespace.

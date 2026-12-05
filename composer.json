@@ -1,5 +1,5 @@
 {
-    "name": "metallosystems/uru-sdk",
+    "name": "metallo-systems/uru-sdk",
     "version": "0.7.0-rc.1",
     "description": "PHP client for the Uru API",
     "type": "library",
