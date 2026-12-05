@@ -30,7 +30,7 @@ run -v "$spec:/spec/openapi.json:ro" \
 	-v "$gen:/out" \
 	"$generator" generate \
 	-i /spec/openapi.json -g php -t /templates -o /out \
-	--additional-properties="invokerPackage=Uru\\Sdk\\V1,composerPackageName=metallosystems/uru-sdk,artifactVersion=$version"
+	--additional-properties="invokerPackage=Uru\\Sdk\\V1,composerPackageName=metallo-systems/uru-sdk,artifactVersion=$version"
 
 rm -rf "$out/lib"
 mv "$gen/lib" "$out/lib"
