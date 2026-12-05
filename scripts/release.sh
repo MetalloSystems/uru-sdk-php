@@ -1,9 +1,9 @@
 #!/bin/sh
 # Releases the SDK for the version in spec/VERSION: regenerates lib/ from
-# spec/openapi.json, stamps the version into composer.json, validates, runs the
-# unit tests, adds a CHANGELOG heading, commits all of it as "SDK <version>",
-# tags v<version> on that commit and pushes both, then creates its GitHub Release
-# (scripts/github-release.sh). Never forces a push.
+# spec/openapi.json, validates, runs the unit tests, adds a CHANGELOG heading,
+# commits all of it as "SDK <version>", tags v<version> on that commit and pushes
+# both, then creates its GitHub Release (scripts/github-release.sh). Never forces
+# a push.
 #
 #   scripts/release.sh
 #
@@ -36,9 +36,6 @@ if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
 fi
 
 scripts/generate.sh spec/openapi.json
-
-sed -i.bak "s/^    \"version\": \".*\",/    \"version\": \"$version\",/" composer.json
-rm composer.json.bak
 
 scripts/validate.sh
 scripts/test-deprecations.sh
