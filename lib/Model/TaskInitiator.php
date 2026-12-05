@@ -33,7 +33,7 @@ use \Uru\Sdk\V1\ObjectSerializer;
  * TaskInitiator Class Doc Comment
  *
  * @category Class
- * @description Who started the task. Served to any holder of task.read on it, as vSphere shows who started a task, so the name reaches MCP clients&#39; read tools too. Null for a task whose initiator is unknown: one started before initiators were recorded, with no audit entry to recover it from, or one still running when they began to be.
+ * @description Who started the task. Served to any holder of task.read on it, so the name reaches MCP clients&#39; read tools too. Null for a task whose initiator is unknown: one started before initiators were recorded, with no audit entry to recover it from, or one still running when they began to be.
  * @package  Uru\Sdk\V1
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

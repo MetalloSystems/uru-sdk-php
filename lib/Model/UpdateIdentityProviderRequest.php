@@ -359,7 +359,7 @@ class UpdateIdentityProviderRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets client_secret
      *
-     * @param string|null $client_secret The new OIDC client secret, or bind password for ldap and active_directory. Empty keeps the stored one. It is never returned.
+     * @param string|null $client_secret The new OIDC client secret, or bind password for ldap and active_directory. Empty keeps the stored one, except when config.issuer, config.host, config.security, config.insecure_skip_verify or config.ca_cert changes, which needs it again (422 without). It is never returned.
      *
      * @return self
      */

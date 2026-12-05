@@ -3196,7 +3196,7 @@ class ImagesApi
     /**
      * Operation openImageUpload
      *
-     * Start an image upload into a block datastore
+     * Start an image upload
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\OpenImageUploadRequest $open_image_upload_request The file (required)
@@ -3215,7 +3215,7 @@ class ImagesApi
     /**
      * Operation openImageUploadWithHttpInfo
      *
-     * Start an image upload into a block datastore
+     * Start an image upload
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\OpenImageUploadRequest $open_image_upload_request The file (required)
@@ -3413,7 +3413,7 @@ class ImagesApi
     /**
      * Operation openImageUploadAsync
      *
-     * Start an image upload into a block datastore
+     * Start an image upload
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\OpenImageUploadRequest $open_image_upload_request The file (required)
@@ -3435,7 +3435,7 @@ class ImagesApi
     /**
      * Operation openImageUploadAsyncWithHttpInfo
      *
-     * Start an image upload into a block datastore
+     * Start an image upload
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\OpenImageUploadRequest $open_image_upload_request The file (required)

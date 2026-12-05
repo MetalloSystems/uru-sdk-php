@@ -989,7 +989,7 @@ class Task implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets result
      *
-     * @param object|null $result The operation's own result, a JSON object whose shape depends on Type. Null when the task has none.
+     * @param object|null $result The operation's own result, a JSON object whose shape depends on Type. Null when the task has none, and for a vm.exec task (what the command printed) to a caller without vm.guest.write on its VM.
      *
      * @return self
      */

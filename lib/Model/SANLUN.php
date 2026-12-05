@@ -471,7 +471,7 @@ class SANLUN implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets findings
      *
-     * @param \Uru\Sdk\V1\Model\HostDiskFinding[]|null $findings Everything found on it, as the first node that sees it reports.
+     * @param \Uru\Sdk\V1\Model\HostDiskFinding[]|null $findings Everything found on it, as the first node that sees it reports. A volume group of a datastore the caller may not read is listed without its name, which carries the datastore's id.
      *
      * @return self
      */

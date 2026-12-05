@@ -318,7 +318,7 @@ class OpenImageUploadRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets node_id
      *
-     * @param string|null $node_id The node to stage the upload on, for a SAN or Ceph RBD datastore. Left out, control picks one; an LVM-Thin datastore's is its own node.
+     * @param string|null $node_id The node to stage the upload on: required for a Directory datastore, whose image is kept on that node, optional for an NFS, SAN or Ceph RBD one, where control picks one when it is left out. An LVM-Thin datastore's is its own node.
      *
      * @return self
      */

@@ -207,16 +207,17 @@ class DatastoresApi
     /**
      * Operation abortDatastoreUpload
      *
-     * Abort a datastore upload
+     * Abort a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abortDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\Envelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\Envelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @deprecated
      */
     public function abortDatastoreUpload($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['abortDatastoreUpload'][0])
     {
@@ -227,16 +228,17 @@ class DatastoresApi
     /**
      * Operation abortDatastoreUploadWithHttpInfo
      *
-     * Abort a datastore upload
+     * Abort a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abortDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\Envelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\Envelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function abortDatastoreUploadWithHttpInfo($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['abortDatastoreUpload'][0])
     {
@@ -272,43 +274,13 @@ class DatastoresApi
                         $request,
                         $response,
                     );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 422:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -346,14 +318,6 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -362,39 +326,7 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -412,15 +344,16 @@ class DatastoresApi
     /**
      * Operation abortDatastoreUploadAsync
      *
-     * Abort a datastore upload
+     * Abort a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abortDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function abortDatastoreUploadAsync($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['abortDatastoreUpload'][0])
     {
@@ -435,15 +368,16 @@ class DatastoresApi
     /**
      * Operation abortDatastoreUploadAsyncWithHttpInfo
      *
-     * Abort a datastore upload
+     * Abort a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abortDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function abortDatastoreUploadAsyncWithHttpInfo($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['abortDatastoreUpload'][0])
     {
@@ -491,11 +425,12 @@ class DatastoresApi
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abortDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function abortDatastoreUploadRequest($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['abortDatastoreUpload'][0])
     {
@@ -1404,16 +1339,17 @@ class DatastoresApi
     /**
      * Operation completeDatastoreUpload
      *
-     * Complete a datastore upload
+     * Complete a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['completeDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @deprecated
      */
     public function completeDatastoreUpload($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['completeDatastoreUpload'][0])
     {
@@ -1424,16 +1360,17 @@ class DatastoresApi
     /**
      * Operation completeDatastoreUploadWithHttpInfo
      *
-     * Complete a datastore upload
+     * Complete a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['completeDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function completeDatastoreUploadWithHttpInfo($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['completeDatastoreUpload'][0])
     {
@@ -1469,43 +1406,13 @@ class DatastoresApi
                         $request,
                         $response,
                     );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 422:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -1543,14 +1450,6 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -1559,39 +1458,7 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -1609,15 +1476,16 @@ class DatastoresApi
     /**
      * Operation completeDatastoreUploadAsync
      *
-     * Complete a datastore upload
+     * Complete a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['completeDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function completeDatastoreUploadAsync($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['completeDatastoreUpload'][0])
     {
@@ -1632,15 +1500,16 @@ class DatastoresApi
     /**
      * Operation completeDatastoreUploadAsyncWithHttpInfo
      *
-     * Complete a datastore upload
+     * Complete a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['completeDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function completeDatastoreUploadAsyncWithHttpInfo($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['completeDatastoreUpload'][0])
     {
@@ -1688,11 +1557,12 @@ class DatastoresApi
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['completeDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function completeDatastoreUploadRequest($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['completeDatastoreUpload'][0])
     {
@@ -2965,16 +2835,17 @@ class DatastoresApi
     /**
      * Operation deleteDatastoreFile
      *
-     * Delete datastore file
+     * Delete datastore file (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $path File path relative to the datastore (required)
-     * @param  string|null $node_id Node holding the file; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the file, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteDatastoreFile'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\Envelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\Envelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @deprecated
      */
     public function deleteDatastoreFile($id, $path, $node_id = null, string $contentType = self::contentTypes['deleteDatastoreFile'][0])
     {
@@ -2985,16 +2856,17 @@ class DatastoresApi
     /**
      * Operation deleteDatastoreFileWithHttpInfo
      *
-     * Delete datastore file
+     * Delete datastore file (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $path File path relative to the datastore (required)
-     * @param  string|null $node_id Node holding the file; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the file, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteDatastoreFile'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\Envelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\Envelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function deleteDatastoreFileWithHttpInfo($id, $path, $node_id = null, string $contentType = self::contentTypes['deleteDatastoreFile'][0])
     {
@@ -3030,43 +2902,13 @@ class DatastoresApi
                         $request,
                         $response,
                     );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 422:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -3104,14 +2946,6 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -3120,39 +2954,7 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -3170,15 +2972,16 @@ class DatastoresApi
     /**
      * Operation deleteDatastoreFileAsync
      *
-     * Delete datastore file
+     * Delete datastore file (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $path File path relative to the datastore (required)
-     * @param  string|null $node_id Node holding the file; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the file, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteDatastoreFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function deleteDatastoreFileAsync($id, $path, $node_id = null, string $contentType = self::contentTypes['deleteDatastoreFile'][0])
     {
@@ -3193,15 +2996,16 @@ class DatastoresApi
     /**
      * Operation deleteDatastoreFileAsyncWithHttpInfo
      *
-     * Delete datastore file
+     * Delete datastore file (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $path File path relative to the datastore (required)
-     * @param  string|null $node_id Node holding the file; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the file, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteDatastoreFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function deleteDatastoreFileAsyncWithHttpInfo($id, $path, $node_id = null, string $contentType = self::contentTypes['deleteDatastoreFile'][0])
     {
@@ -3249,11 +3053,12 @@ class DatastoresApi
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $path File path relative to the datastore (required)
-     * @param  string|null $node_id Node holding the file; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the file, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteDatastoreFile'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function deleteDatastoreFileRequest($id, $path, $node_id = null, string $contentType = self::contentTypes['deleteDatastoreFile'][0])
     {
@@ -3379,7 +3184,7 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function deleteDatastoreVolume($id, $disk_id, string $contentType = self::contentTypes['deleteDatastoreVolume'][0])
     {
@@ -3398,7 +3203,7 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\DatastoreTaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteDatastoreVolumeWithHttpInfo($id, $disk_id, string $contentType = self::contentTypes['deleteDatastoreVolume'][0])
     {
@@ -3471,6 +3276,12 @@ class DatastoresApi
                         $response,
                     );
                 case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -3557,6 +3368,14 @@ class DatastoresApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -4930,7 +4749,7 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\DatastoreStatsEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\DatastoreStatsEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function getDatastoreStats($id, string $contentType = self::contentTypes['getDatastoreStats'][0])
     {
@@ -4948,7 +4767,7 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\DatastoreStatsEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\DatastoreStatsEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getDatastoreStatsWithHttpInfo($id, string $contentType = self::contentTypes['getDatastoreStats'][0])
     {
@@ -5015,6 +4834,12 @@ class DatastoresApi
                         $response,
                     );
                 case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -5093,6 +4918,14 @@ class DatastoresApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -5279,16 +5112,17 @@ class DatastoresApi
     /**
      * Operation getDatastoreUpload
      *
-     * Get a datastore upload
+     * Get a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @deprecated
      */
     public function getDatastoreUpload($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['getDatastoreUpload'][0])
     {
@@ -5299,16 +5133,17 @@ class DatastoresApi
     /**
      * Operation getDatastoreUploadWithHttpInfo
      *
-     * Get a datastore upload
+     * Get a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function getDatastoreUploadWithHttpInfo($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['getDatastoreUpload'][0])
     {
@@ -5344,43 +5179,13 @@ class DatastoresApi
                         $request,
                         $response,
                     );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 422:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -5418,14 +5223,6 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -5434,39 +5231,7 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -5484,15 +5249,16 @@ class DatastoresApi
     /**
      * Operation getDatastoreUploadAsync
      *
-     * Get a datastore upload
+     * Get a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function getDatastoreUploadAsync($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['getDatastoreUpload'][0])
     {
@@ -5507,15 +5273,16 @@ class DatastoresApi
     /**
      * Operation getDatastoreUploadAsyncWithHttpInfo
      *
-     * Get a datastore upload
+     * Get a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function getDatastoreUploadAsyncWithHttpInfo($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['getDatastoreUpload'][0])
     {
@@ -5563,11 +5330,12 @@ class DatastoresApi
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDatastoreUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function getDatastoreUploadRequest($id, $upload_id, $node_id = null, string $contentType = self::contentTypes['getDatastoreUpload'][0])
     {
@@ -6396,7 +6164,7 @@ class DatastoresApi
     /**
      * Operation importDatastoreFile
      *
-     * Import a datastore file from a URL
+     * Import a datastore file from a URL (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\ImportDatastoreFileRequest $import_datastore_file_request Source URL and target file (required)
@@ -6404,7 +6172,8 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\TaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\TaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @deprecated
      */
     public function importDatastoreFile($id, $import_datastore_file_request, string $contentType = self::contentTypes['importDatastoreFile'][0])
     {
@@ -6415,7 +6184,7 @@ class DatastoresApi
     /**
      * Operation importDatastoreFileWithHttpInfo
      *
-     * Import a datastore file from a URL
+     * Import a datastore file from a URL (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\ImportDatastoreFileRequest $import_datastore_file_request Source URL and target file (required)
@@ -6423,7 +6192,8 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\TaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\TaskRefEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function importDatastoreFileWithHttpInfo($id, $import_datastore_file_request, string $contentType = self::contentTypes['importDatastoreFile'][0])
     {
@@ -6459,49 +6229,13 @@ class DatastoresApi
                         $request,
                         $response,
                     );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 413:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 422:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -6539,14 +6273,6 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -6555,47 +6281,7 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 413:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -6613,7 +6299,7 @@ class DatastoresApi
     /**
      * Operation importDatastoreFileAsync
      *
-     * Import a datastore file from a URL
+     * Import a datastore file from a URL (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\ImportDatastoreFileRequest $import_datastore_file_request Source URL and target file (required)
@@ -6621,6 +6307,7 @@ class DatastoresApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function importDatastoreFileAsync($id, $import_datastore_file_request, string $contentType = self::contentTypes['importDatastoreFile'][0])
     {
@@ -6635,7 +6322,7 @@ class DatastoresApi
     /**
      * Operation importDatastoreFileAsyncWithHttpInfo
      *
-     * Import a datastore file from a URL
+     * Import a datastore file from a URL (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\ImportDatastoreFileRequest $import_datastore_file_request Source URL and target file (required)
@@ -6643,6 +6330,7 @@ class DatastoresApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function importDatastoreFileAsyncWithHttpInfo($id, $import_datastore_file_request, string $contentType = self::contentTypes['importDatastoreFile'][0])
     {
@@ -6694,6 +6382,7 @@ class DatastoresApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function importDatastoreFileRequest($id, $import_datastore_file_request, string $contentType = self::contentTypes['importDatastoreFile'][0])
     {
@@ -6799,16 +6488,17 @@ class DatastoresApi
     /**
      * Operation listDatastoreFiles
      *
-     * List datastore files
+     * List datastore files (refused)
      *
      * @param  string $id Datastore UUID (required)
-     * @param  string|null $path Directory relative to the datastore; empty is its root (optional)
-     * @param  string|null $node_id Node to read from; required for a node-local (dir) datastore (optional)
+     * @param  string|null $path Directory relative to the datastore, empty for its root (optional)
+     * @param  string|null $node_id Node to read from, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDatastoreFiles'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\DatastoreFileListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\DatastoreFileListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @deprecated
      */
     public function listDatastoreFiles($id, $path = null, $node_id = null, string $contentType = self::contentTypes['listDatastoreFiles'][0])
     {
@@ -6819,16 +6509,17 @@ class DatastoresApi
     /**
      * Operation listDatastoreFilesWithHttpInfo
      *
-     * List datastore files
+     * List datastore files (refused)
      *
      * @param  string $id Datastore UUID (required)
-     * @param  string|null $path Directory relative to the datastore; empty is its root (optional)
-     * @param  string|null $node_id Node to read from; required for a node-local (dir) datastore (optional)
+     * @param  string|null $path Directory relative to the datastore, empty for its root (optional)
+     * @param  string|null $node_id Node to read from, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDatastoreFiles'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\DatastoreFileListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\DatastoreFileListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function listDatastoreFilesWithHttpInfo($id, $path = null, $node_id = null, string $contentType = self::contentTypes['listDatastoreFiles'][0])
     {
@@ -6864,43 +6555,13 @@ class DatastoresApi
                         $request,
                         $response,
                     );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 422:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -6938,14 +6599,6 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -6954,39 +6607,7 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -7004,15 +6625,16 @@ class DatastoresApi
     /**
      * Operation listDatastoreFilesAsync
      *
-     * List datastore files
+     * List datastore files (refused)
      *
      * @param  string $id Datastore UUID (required)
-     * @param  string|null $path Directory relative to the datastore; empty is its root (optional)
-     * @param  string|null $node_id Node to read from; required for a node-local (dir) datastore (optional)
+     * @param  string|null $path Directory relative to the datastore, empty for its root (optional)
+     * @param  string|null $node_id Node to read from, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDatastoreFiles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function listDatastoreFilesAsync($id, $path = null, $node_id = null, string $contentType = self::contentTypes['listDatastoreFiles'][0])
     {
@@ -7027,15 +6649,16 @@ class DatastoresApi
     /**
      * Operation listDatastoreFilesAsyncWithHttpInfo
      *
-     * List datastore files
+     * List datastore files (refused)
      *
      * @param  string $id Datastore UUID (required)
-     * @param  string|null $path Directory relative to the datastore; empty is its root (optional)
-     * @param  string|null $node_id Node to read from; required for a node-local (dir) datastore (optional)
+     * @param  string|null $path Directory relative to the datastore, empty for its root (optional)
+     * @param  string|null $node_id Node to read from, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDatastoreFiles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function listDatastoreFilesAsyncWithHttpInfo($id, $path = null, $node_id = null, string $contentType = self::contentTypes['listDatastoreFiles'][0])
     {
@@ -7082,12 +6705,13 @@ class DatastoresApi
      * Create request for operation 'listDatastoreFiles'
      *
      * @param  string $id Datastore UUID (required)
-     * @param  string|null $path Directory relative to the datastore; empty is its root (optional)
-     * @param  string|null $node_id Node to read from; required for a node-local (dir) datastore (optional)
+     * @param  string|null $path Directory relative to the datastore, empty for its root (optional)
+     * @param  string|null $node_id Node to read from, required for a node-local (dir) datastore (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDatastoreFiles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function listDatastoreFilesRequest($id, $path = null, $node_id = null, string $contentType = self::contentTypes['listDatastoreFiles'][0])
     {
@@ -7206,7 +6830,7 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\VolumeListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\VolumeListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
      */
     public function listDatastoreVolumes($id, string $contentType = self::contentTypes['listDatastoreVolumes'][0])
     {
@@ -7224,7 +6848,7 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\VolumeListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\VolumeListEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function listDatastoreVolumesWithHttpInfo($id, string $contentType = self::contentTypes['listDatastoreVolumes'][0])
     {
@@ -7297,6 +6921,12 @@ class DatastoresApi
                         $response,
                     );
                 case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -7383,6 +7013,14 @@ class DatastoresApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Uru\Sdk\V1\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -8278,7 +7916,7 @@ class DatastoresApi
     /**
      * Operation openDatastoreUpload
      *
-     * Start a datastore upload
+     * Start a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\OpenDatastoreUploadRequest $open_datastore_upload_request Target file (required)
@@ -8286,7 +7924,8 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @deprecated
      */
     public function openDatastoreUpload($id, $open_datastore_upload_request, string $contentType = self::contentTypes['openDatastoreUpload'][0])
     {
@@ -8297,7 +7936,7 @@ class DatastoresApi
     /**
      * Operation openDatastoreUploadWithHttpInfo
      *
-     * Start a datastore upload
+     * Start a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\OpenDatastoreUploadRequest $open_datastore_upload_request Target file (required)
@@ -8305,7 +7944,8 @@ class DatastoresApi
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\DatastoreUploadEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function openDatastoreUploadWithHttpInfo($id, $open_datastore_upload_request, string $contentType = self::contentTypes['openDatastoreUpload'][0])
     {
@@ -8341,49 +7981,13 @@ class DatastoresApi
                         $request,
                         $response,
                     );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 413:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 422:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 500:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -8421,14 +8025,6 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -8437,47 +8033,7 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 413:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -8495,7 +8051,7 @@ class DatastoresApi
     /**
      * Operation openDatastoreUploadAsync
      *
-     * Start a datastore upload
+     * Start a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\OpenDatastoreUploadRequest $open_datastore_upload_request Target file (required)
@@ -8503,6 +8059,7 @@ class DatastoresApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function openDatastoreUploadAsync($id, $open_datastore_upload_request, string $contentType = self::contentTypes['openDatastoreUpload'][0])
     {
@@ -8517,7 +8074,7 @@ class DatastoresApi
     /**
      * Operation openDatastoreUploadAsyncWithHttpInfo
      *
-     * Start a datastore upload
+     * Start a datastore upload (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  \Uru\Sdk\V1\Model\OpenDatastoreUploadRequest $open_datastore_upload_request Target file (required)
@@ -8525,6 +8082,7 @@ class DatastoresApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function openDatastoreUploadAsyncWithHttpInfo($id, $open_datastore_upload_request, string $contentType = self::contentTypes['openDatastoreUpload'][0])
     {
@@ -8576,6 +8134,7 @@ class DatastoresApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function openDatastoreUploadRequest($id, $open_datastore_upload_request, string $contentType = self::contentTypes['openDatastoreUpload'][0])
     {
@@ -10261,18 +9820,19 @@ class DatastoresApi
     /**
      * Operation uploadDatastoreChunk
      *
-     * Upload a datastore chunk
+     * Upload a datastore chunk (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
      * @param  int $offset Byte offset this chunk starts at (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  \SplFileObject|null $body body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadDatastoreChunk'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Uru\Sdk\V1\Model\DatastoreChunkEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @return \Uru\Sdk\V1\Model\DatastoreChunkEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse
+     * @deprecated
      */
     public function uploadDatastoreChunk($id, $upload_id, $offset, $node_id = null, $body = null, string $contentType = self::contentTypes['uploadDatastoreChunk'][0])
     {
@@ -10283,18 +9843,19 @@ class DatastoresApi
     /**
      * Operation uploadDatastoreChunkWithHttpInfo
      *
-     * Upload a datastore chunk
+     * Upload a datastore chunk (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
      * @param  int $offset Byte offset this chunk starts at (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  \SplFileObject|null $body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadDatastoreChunk'] to see the possible values for this operation
      *
      * @throws \Uru\Sdk\V1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Uru\Sdk\V1\Model\DatastoreChunkEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Uru\Sdk\V1\Model\DatastoreChunkEnvelope|\Uru\Sdk\V1\Model\ErrorResponse|\Uru\Sdk\V1\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function uploadDatastoreChunkWithHttpInfo($id, $upload_id, $offset, $node_id = null, $body = null, string $contentType = self::contentTypes['uploadDatastoreChunk'][0])
     {
@@ -10330,49 +9891,13 @@ class DatastoresApi
                         $request,
                         $response,
                     );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
                 case 422:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $request,
-                        $response,
-                    );
-                case 502:
                     return $this->handleResponseWithDataType(
                         '\Uru\Sdk\V1\Model\ErrorResponse',
                         $request,
@@ -10410,14 +9935,6 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -10426,47 +9943,7 @@ class DatastoresApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Uru\Sdk\V1\Model\ErrorResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Uru\Sdk\V1\Model\ErrorResponse',
@@ -10484,17 +9961,18 @@ class DatastoresApi
     /**
      * Operation uploadDatastoreChunkAsync
      *
-     * Upload a datastore chunk
+     * Upload a datastore chunk (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
      * @param  int $offset Byte offset this chunk starts at (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  \SplFileObject|null $body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadDatastoreChunk'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function uploadDatastoreChunkAsync($id, $upload_id, $offset, $node_id = null, $body = null, string $contentType = self::contentTypes['uploadDatastoreChunk'][0])
     {
@@ -10509,17 +9987,18 @@ class DatastoresApi
     /**
      * Operation uploadDatastoreChunkAsyncWithHttpInfo
      *
-     * Upload a datastore chunk
+     * Upload a datastore chunk (refused)
      *
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
      * @param  int $offset Byte offset this chunk starts at (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  \SplFileObject|null $body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadDatastoreChunk'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function uploadDatastoreChunkAsyncWithHttpInfo($id, $upload_id, $offset, $node_id = null, $body = null, string $contentType = self::contentTypes['uploadDatastoreChunk'][0])
     {
@@ -10568,12 +10047,13 @@ class DatastoresApi
      * @param  string $id Datastore UUID (required)
      * @param  string $upload_id Upload UUID (required)
      * @param  int $offset Byte offset this chunk starts at (required)
-     * @param  string|null $node_id Node holding the upload; required for a node-local (dir) datastore (optional)
+     * @param  string|null $node_id Node holding the upload, required for a node-local (dir) datastore (optional)
      * @param  \SplFileObject|null $body (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadDatastoreChunk'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function uploadDatastoreChunkRequest($id, $upload_id, $offset, $node_id = null, $body = null, string $contentType = self::contentTypes['uploadDatastoreChunk'][0])
     {

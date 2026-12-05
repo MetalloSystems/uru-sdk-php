@@ -66,6 +66,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
         'phase_since' => 'string',
         'script' => 'string',
         'script_exit_code' => 'int',
+        'script_hidden' => 'bool',
         'script_output' => 'string',
         'script_ran' => 'bool',
         'steps' => '\Uru\Sdk\V1\Model\WindowsSetupStep[]',
@@ -92,6 +93,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
         'phase_since' => null,
         'script' => null,
         'script_exit_code' => null,
+        'script_hidden' => null,
         'script_output' => null,
         'script_ran' => null,
         'steps' => null,
@@ -116,6 +118,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
         'phase_since' => false,
         'script' => false,
         'script_exit_code' => false,
+        'script_hidden' => false,
         'script_output' => false,
         'script_ran' => false,
         'steps' => false,
@@ -220,6 +223,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
         'phase_since' => 'phase_since',
         'script' => 'script',
         'script_exit_code' => 'script_exit_code',
+        'script_hidden' => 'script_hidden',
         'script_output' => 'script_output',
         'script_ran' => 'script_ran',
         'steps' => 'steps',
@@ -244,6 +248,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
         'phase_since' => 'setPhaseSince',
         'script' => 'setScript',
         'script_exit_code' => 'setScriptExitCode',
+        'script_hidden' => 'setScriptHidden',
         'script_output' => 'setScriptOutput',
         'script_ran' => 'setScriptRan',
         'steps' => 'setSteps',
@@ -268,6 +273,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
         'phase_since' => 'getPhaseSince',
         'script' => 'getScript',
         'script_exit_code' => 'getScriptExitCode',
+        'script_hidden' => 'getScriptHidden',
         'script_output' => 'getScriptOutput',
         'script_ran' => 'getScriptRan',
         'steps' => 'getSteps',
@@ -370,6 +376,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('phase_since', $data ?? [], null);
         $this->setIfExists('script', $data ?? [], null);
         $this->setIfExists('script_exit_code', $data ?? [], null);
+        $this->setIfExists('script_hidden', $data ?? [], null);
         $this->setIfExists('script_output', $data ?? [], null);
         $this->setIfExists('script_ran', $data ?? [], null);
         $this->setIfExists('steps', $data ?? [], null);
@@ -696,7 +703,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets script
      *
-     * @param string|null $script The script the tools run after the setup.
+     * @param string|null $script The script the tools run after the setup. Empty when script_hidden.
      *
      * @return self
      */
@@ -738,6 +745,33 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets script_hidden
+     *
+     * @return bool|null
+     */
+    public function getScriptHidden()
+    {
+        return $this->container['script_hidden'];
+    }
+
+    /**
+     * Sets script_hidden
+     *
+     * @param bool|null $script_hidden True when the caller may not change the VM's settings (vm.reconfigure): the script and what it wrote, which may hold passwords and keys, are then left out.
+     *
+     * @return self
+     */
+    public function setScriptHidden($script_hidden)
+    {
+        if (is_null($script_hidden)) {
+            throw new \InvalidArgumentException('non-nullable script_hidden cannot be null');
+        }
+        $this->container['script_hidden'] = $script_hidden;
+
+        return $this;
+    }
+
+    /**
      * Gets script_output
      *
      * @return string|null
@@ -750,7 +784,7 @@ class WindowsSetup implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets script_output
      *
-     * @param string|null $script_output The end of what the script wrote, at most 2 KiB.
+     * @param string|null $script_output The end of what the script wrote, at most 2 KiB. Empty when script_hidden.
      *
      * @return self
      */

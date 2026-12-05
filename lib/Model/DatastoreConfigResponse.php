@@ -581,7 +581,7 @@ class DatastoreConfigResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets path
      *
-     * @param string|null $path The directory on the node that a dir datastore uses.
+     * @param string|null $path The directory on each node that a dir datastore uses, set only on one made with a path of its own before paths were refused. Empty means its default directory.
      *
      * @return self
      */

@@ -431,7 +431,7 @@ class HostDisk implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets datastore_id
      *
-     * @param string|null $datastore_id Name the lvmthin datastore already built on the disk, if any.
+     * @param string|null $datastore_id Name the datastore already built on the disk, if any. Left out, with its name, for a datastore the caller may not read, and the reason then says only that a datastore uses the disk.
      *
      * @return self
      */
@@ -485,7 +485,7 @@ class HostDisk implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets findings
      *
-     * @param \Uru\Sdk\V1\Model\HostDiskFinding[]|null $findings Everything found on the disk.
+     * @param \Uru\Sdk\V1\Model\HostDiskFinding[]|null $findings Everything found on the disk. A finding that names a datastore the caller may not read is listed without its detail, which carries the datastore's id.
      *
      * @return self
      */

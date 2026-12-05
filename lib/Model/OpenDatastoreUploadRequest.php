@@ -300,17 +300,6 @@ class OpenDatastoreUploadRequest implements ModelInterface, ArrayAccess, \JsonSe
     {
         $invalidProperties = [];
 
-        if ($this->container['path'] === null) {
-            $invalidProperties[] = "'path' can't be null";
-        }
-        if ((mb_strlen($this->container['path']) > 1024)) {
-            $invalidProperties[] = "invalid value for 'path', the character length must be smaller than or equal to 1024.";
-        }
-
-        if (!is_null($this->container['size']) && ($this->container['size'] < 0)) {
-            $invalidProperties[] = "invalid value for 'size', must be bigger than or equal to 0.";
-        }
-
         return $invalidProperties;
     }
 
@@ -383,7 +372,7 @@ class OpenDatastoreUploadRequest implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets path
      *
-     * @return string
+     * @return string|null
      */
     public function getPath()
     {
@@ -393,7 +382,7 @@ class OpenDatastoreUploadRequest implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets path
      *
-     * @param string $path Relative to the datastore, e.g. \"iso/debian-13.iso\".
+     * @param string|null $path Relative to the datastore, e.g. \"iso/debian-13.iso\".
      *
      * @return self
      */
@@ -402,10 +391,6 @@ class OpenDatastoreUploadRequest implements ModelInterface, ArrayAccess, \JsonSe
         if (is_null($path)) {
             throw new \InvalidArgumentException('non-nullable path cannot be null');
         }
-        if ((mb_strlen($path) > 1024)) {
-            throw new \InvalidArgumentException('invalid length for $path when calling OpenDatastoreUploadRequest., must be smaller than or equal to 1024.');
-        }
-
         $this->container['path'] = $path;
 
         return $this;
@@ -460,11 +445,6 @@ class OpenDatastoreUploadRequest implements ModelInterface, ArrayAccess, \JsonSe
         if (is_null($size)) {
             throw new \InvalidArgumentException('non-nullable size cannot be null');
         }
-
-        if (($size < 0)) {
-            throw new \InvalidArgumentException('invalid value for $size when calling OpenDatastoreUploadRequest., must be bigger than or equal to 0.');
-        }
-
         $this->container['size'] = $size;
 
         return $this;

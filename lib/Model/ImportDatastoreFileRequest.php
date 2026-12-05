@@ -300,20 +300,6 @@ class ImportDatastoreFileRequest implements ModelInterface, ArrayAccess, \JsonSe
     {
         $invalidProperties = [];
 
-        if ($this->container['path'] === null) {
-            $invalidProperties[] = "'path' can't be null";
-        }
-        if ((mb_strlen($this->container['path']) > 1024)) {
-            $invalidProperties[] = "invalid value for 'path', the character length must be smaller than or equal to 1024.";
-        }
-
-        if ($this->container['url'] === null) {
-            $invalidProperties[] = "'url' can't be null";
-        }
-        if ((mb_strlen($this->container['url']) > 4096)) {
-            $invalidProperties[] = "invalid value for 'url', the character length must be smaller than or equal to 4096.";
-        }
-
         return $invalidProperties;
     }
 
@@ -386,7 +372,7 @@ class ImportDatastoreFileRequest implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets path
      *
-     * @return string
+     * @return string|null
      */
     public function getPath()
     {
@@ -396,7 +382,7 @@ class ImportDatastoreFileRequest implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets path
      *
-     * @param string $path Where the file is stored, relative to the datastore, such as iso/debian-13.iso.
+     * @param string|null $path Where the file is stored, relative to the datastore, such as iso/debian-13.iso.
      *
      * @return self
      */
@@ -405,10 +391,6 @@ class ImportDatastoreFileRequest implements ModelInterface, ArrayAccess, \JsonSe
         if (is_null($path)) {
             throw new \InvalidArgumentException('non-nullable path cannot be null');
         }
-        if ((mb_strlen($path) > 1024)) {
-            throw new \InvalidArgumentException('invalid length for $path when calling ImportDatastoreFileRequest., must be smaller than or equal to 1024.');
-        }
-
         $this->container['path'] = $path;
 
         return $this;
@@ -444,7 +426,7 @@ class ImportDatastoreFileRequest implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets url
      *
-     * @return string
+     * @return string|null
      */
     public function getUrl()
     {
@@ -454,7 +436,7 @@ class ImportDatastoreFileRequest implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets url
      *
-     * @param string $url The http or https address the node downloads the file from.
+     * @param string|null $url The http or https address the node downloads the file from.
      *
      * @return self
      */
@@ -463,10 +445,6 @@ class ImportDatastoreFileRequest implements ModelInterface, ArrayAccess, \JsonSe
         if (is_null($url)) {
             throw new \InvalidArgumentException('non-nullable url cannot be null');
         }
-        if ((mb_strlen($url) > 4096)) {
-            throw new \InvalidArgumentException('invalid length for $url when calling ImportDatastoreFileRequest., must be smaller than or equal to 4096.');
-        }
-
         $this->container['url'] = $url;
 
         return $this;

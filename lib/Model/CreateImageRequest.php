@@ -399,10 +399,6 @@ class CreateImageRequest implements ModelInterface, ArrayAccess, \JsonSerializab
             $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 255.";
         }
 
-        if (!is_null($this->container['path']) && (mb_strlen($this->container['path']) > 1024)) {
-            $invalidProperties[] = "invalid value for 'path', the character length must be smaller than or equal to 1024.";
-        }
-
         if (!is_null($this->container['url']) && (mb_strlen($this->container['url']) > 4096)) {
             $invalidProperties[] = "invalid value for 'url', the character length must be smaller than or equal to 4096.";
         }
@@ -588,7 +584,7 @@ class CreateImageRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets node_id
      *
-     * @param string|null $node_id The node of a Directory datastore whose copy holds the upload and the image, or the node a SAN or Ceph RBD upload was staged on. Leave it out otherwise.
+     * @param string|null $node_id The node the upload was staged on, which upload_id needs on any datastore but an LVM-Thin one, and the node of a Directory datastore whose copy holds the image. Leave it out otherwise.
      *
      * @return self
      */
@@ -606,6 +602,7 @@ class CreateImageRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      * Gets path
      *
      * @return string|null
+     * @deprecated
      */
     public function getPath()
     {
@@ -615,19 +612,16 @@ class CreateImageRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets path
      *
-     * @param string|null $path A file already uploaded to a Directory or NFS datastore, relative to it, such as uploads/noble.img (POST /datastores/{id}/files/uploads), which also needs datastore.files. Give one of path, upload_id, url and vm_id.
+     * @param string|null $path Deprecated, and refused (422) when set: a file already on a datastore is no longer an image's source. Leave it out, then stage the file with POST /datastores/{id}/image-uploads and give its upload_id.
      *
      * @return self
+     * @deprecated
      */
     public function setPath($path)
     {
         if (is_null($path)) {
             throw new \InvalidArgumentException('non-nullable path cannot be null');
         }
-        if ((mb_strlen($path) > 1024)) {
-            throw new \InvalidArgumentException('invalid length for $path when calling CreateImageRequest., must be smaller than or equal to 1024.');
-        }
-
         $this->container['path'] = $path;
 
         return $this;
@@ -637,6 +631,7 @@ class CreateImageRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      * Gets remove_source
      *
      * @return bool|null
+     * @deprecated
      */
     public function getRemoveSource()
     {
@@ -646,9 +641,10 @@ class CreateImageRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets remove_source
      *
-     * @param bool|null $remove_source Delete the uploaded file once the image is written. Refused while a VM's CD/DVD drive holds it.
+     * @param bool|null $remove_source Deprecated, and refused (422) when set: an upload is taken whole by the image, so no source file is left to remove. Leave it out.
      *
      * @return self
+     * @deprecated
      */
     public function setRemoveSource($remove_source)
     {
@@ -700,7 +696,7 @@ class CreateImageRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets upload_id
      *
-     * @param string|null $upload_id An upload staged in a volume of an LVM-Thin, SAN or Ceph RBD datastore (POST /datastores/{id}/image-uploads).
+     * @param string|null $upload_id An upload staged on a node of the datastore (POST /datastores/{id}/image-uploads), with the node_id it answered for any datastore but an LVM-Thin one. Give one of upload_id, url and vm_id.
      *
      * @return self
      */

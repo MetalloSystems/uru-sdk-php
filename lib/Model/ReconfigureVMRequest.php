@@ -446,7 +446,7 @@ class ReconfigureVMRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets disks
      *
-     * @param \Uru\Sdk\V1\Model\DiskInput[]|null $disks Disks, as in createVMRequest: a kept disk is named by its serial, and a larger size_gb grows a kept volume (0 keeps its size).
+     * @param \Uru\Sdk\V1\Model\DiskInput[]|null $disks Disks, as in createVMRequest: a kept disk is named by its serial, and a larger size_gb grows a kept volume (0 keeps its size). Leaving it out (or null) keeps every disk the VM has, and an empty list removes them all.
      *
      * @return self
      */
@@ -529,7 +529,7 @@ class ReconfigureVMRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets interfaces
      *
-     * @param \Uru\Sdk\V1\Model\IfaceInput[]|null $interfaces Interfaces, as in createVMRequest: a NIC keeping its port_id keeps its port, one with only network_id gets a new one, and a port no longer listed is released once the reconfigure succeeds.
+     * @param \Uru\Sdk\V1\Model\IfaceInput[]|null $interfaces Interfaces, as in createVMRequest: a NIC keeping its port_id keeps its port, one with only network_id gets a new one, and a port no longer listed is released once the reconfigure succeeds. Leaving it out (or null) keeps every NIC the VM has, and an empty list removes them all.
      *
      * @return self
      */

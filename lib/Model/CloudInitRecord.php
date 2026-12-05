@@ -60,6 +60,7 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'network_config' => 'string',
         'updated_at' => 'string',
         'user_data' => 'string',
+        'user_data_hidden' => 'bool',
         'vm_id' => 'string'
     ];
 
@@ -76,6 +77,7 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'network_config' => null,
         'updated_at' => null,
         'user_data' => null,
+        'user_data_hidden' => null,
         'vm_id' => null
     ];
 
@@ -90,6 +92,7 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'network_config' => false,
         'updated_at' => false,
         'user_data' => false,
+        'user_data_hidden' => false,
         'vm_id' => false
     ];
 
@@ -184,6 +187,7 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'network_config' => 'network_config',
         'updated_at' => 'updated_at',
         'user_data' => 'user_data',
+        'user_data_hidden' => 'user_data_hidden',
         'vm_id' => 'vm_id'
     ];
 
@@ -198,6 +202,7 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'network_config' => 'setNetworkConfig',
         'updated_at' => 'setUpdatedAt',
         'user_data' => 'setUserData',
+        'user_data_hidden' => 'setUserDataHidden',
         'vm_id' => 'setVmId'
     ];
 
@@ -212,6 +217,7 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'network_config' => 'getNetworkConfig',
         'updated_at' => 'getUpdatedAt',
         'user_data' => 'getUserData',
+        'user_data_hidden' => 'getUserDataHidden',
         'vm_id' => 'getVmId'
     ];
 
@@ -277,6 +283,7 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('network_config', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('user_data', $data ?? [], null);
+        $this->setIfExists('user_data_hidden', $data ?? [], null);
         $this->setIfExists('vm_id', $data ?? [], null);
     }
 
@@ -443,7 +450,7 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets user_data
      *
-     * @param string|null $user_data The cloud-init user-data document.
+     * @param string|null $user_data The cloud-init user-data document. Empty when user_data_hidden.
      *
      * @return self
      */
@@ -453,6 +460,33 @@ class CloudInitRecord implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable user_data cannot be null');
         }
         $this->container['user_data'] = $user_data;
+
+        return $this;
+    }
+
+    /**
+     * Gets user_data_hidden
+     *
+     * @return bool|null
+     */
+    public function getUserDataHidden()
+    {
+        return $this->container['user_data_hidden'];
+    }
+
+    /**
+     * Sets user_data_hidden
+     *
+     * @param bool|null $user_data_hidden True when the caller may not change the VM's settings (vm.reconfigure): the user data, which often holds passwords and keys, is then left out.
+     *
+     * @return self
+     */
+    public function setUserDataHidden($user_data_hidden)
+    {
+        if (is_null($user_data_hidden)) {
+            throw new \InvalidArgumentException('non-nullable user_data_hidden cannot be null');
+        }
+        $this->container['user_data_hidden'] = $user_data_hidden;
 
         return $this;
     }

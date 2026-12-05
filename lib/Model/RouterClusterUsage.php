@@ -56,6 +56,7 @@ class RouterClusterUsage implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPITypes = [
         'cluster_id' => 'string',
+        'load_balancers' => '\Uru\Sdk\V1\Model\UsageNames',
         'networks' => '\Uru\Sdk\V1\Model\UsageNames',
         'reserved_ips' => '\Uru\Sdk\V1\Model\UsageNames',
         'vpn' => 'bool'
@@ -70,6 +71,7 @@ class RouterClusterUsage implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPIFormats = [
         'cluster_id' => null,
+        'load_balancers' => null,
         'networks' => null,
         'reserved_ips' => null,
         'vpn' => null
@@ -82,6 +84,7 @@ class RouterClusterUsage implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static array $openAPINullables = [
         'cluster_id' => false,
+        'load_balancers' => false,
         'networks' => false,
         'reserved_ips' => false,
         'vpn' => false
@@ -174,6 +177,7 @@ class RouterClusterUsage implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $attributeMap = [
         'cluster_id' => 'cluster_id',
+        'load_balancers' => 'load_balancers',
         'networks' => 'networks',
         'reserved_ips' => 'reserved_ips',
         'vpn' => 'vpn'
@@ -186,6 +190,7 @@ class RouterClusterUsage implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $setters = [
         'cluster_id' => 'setClusterId',
+        'load_balancers' => 'setLoadBalancers',
         'networks' => 'setNetworks',
         'reserved_ips' => 'setReservedIps',
         'vpn' => 'setVpn'
@@ -198,6 +203,7 @@ class RouterClusterUsage implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $getters = [
         'cluster_id' => 'getClusterId',
+        'load_balancers' => 'getLoadBalancers',
         'networks' => 'getNetworks',
         'reserved_ips' => 'getReservedIps',
         'vpn' => 'getVpn'
@@ -261,6 +267,7 @@ class RouterClusterUsage implements ModelInterface, ArrayAccess, \JsonSerializab
     public function __construct(?array $data = null)
     {
         $this->setIfExists('cluster_id', $data ?? [], null);
+        $this->setIfExists('load_balancers', $data ?? [], null);
         $this->setIfExists('networks', $data ?? [], null);
         $this->setIfExists('reserved_ips', $data ?? [], null);
         $this->setIfExists('vpn', $data ?? [], null);
@@ -331,6 +338,33 @@ class RouterClusterUsage implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable cluster_id cannot be null');
         }
         $this->container['cluster_id'] = $cluster_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets load_balancers
+     *
+     * @return \Uru\Sdk\V1\Model\UsageNames|null
+     */
+    public function getLoadBalancers()
+    {
+        return $this->container['load_balancers'];
+    }
+
+    /**
+     * Sets load_balancers
+     *
+     * @param \Uru\Sdk\V1\Model\UsageNames|null $load_balancers load_balancers
+     *
+     * @return self
+     */
+    public function setLoadBalancers($load_balancers)
+    {
+        if (is_null($load_balancers)) {
+            throw new \InvalidArgumentException('non-nullable load_balancers cannot be null');
+        }
+        $this->container['load_balancers'] = $load_balancers;
 
         return $this;
     }

@@ -33,7 +33,7 @@ use \Uru\Sdk\V1\ObjectSerializer;
  * UsageNames Class Doc Comment
  *
  * @category Class
- * @description The reserved IPs of the cluster associated through the router, named by address.
+ * @description The router&#39;s load balancers whose address its gateway in the cluster serves from outside.
  * @package  Uru\Sdk\V1
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

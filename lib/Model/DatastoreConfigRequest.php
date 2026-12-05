@@ -575,7 +575,7 @@ class DatastoreConfigRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets path
      *
-     * @param string|null $path The absolute directory on the node that a dir datastore uses. Empty means a default directory named after the datastore.
+     * @param string|null $path Leave empty. A dir datastore always uses a default directory named after the datastore on each node, so a create giving a path is refused, and an update may only send back the path the datastore already has.
      *
      * @return self
      */

@@ -522,7 +522,7 @@ class DiskRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets id
      *
-     * @param string|null $id The platform's UUID of this disk. Use it to keep the disk on a reconfigure.
+     * @param string|null $id The platform's UUID of this disk. Send it back as the disk's id to keep the disk on a reconfigure.
      *
      * @return self
      */
@@ -740,7 +740,7 @@ class DiskRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets serial
      *
-     * @param string|null $serial Names the disk within its VM. It is unique in the VM.
+     * @param string|null $serial Names the disk within its VM. Disks of a VM from before serials had to be unique may share one.
      *
      * @return self
      */
@@ -848,7 +848,7 @@ class DiskRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets type
      *
-     * @param string|null $type What the disk is: volume (a disk the platform created and owns), cdrom (a CD-ROM drive), file (an image file on the node), block (a block device of the node) or rbd (a Ceph image).
+     * @param string|null $type What the disk is: volume (a disk the platform created and owns), cdrom (a CD-ROM drive), rbd (a Ceph image), or, on a VM made before they were retired, file (an image file on the node) or block (a block device of the node). A request can no longer add a file or block disk.
      *
      * @return self
      */

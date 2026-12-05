@@ -332,8 +332,6 @@ class DiskInput implements ModelInterface, ArrayAccess, \JsonSerializable
     public const FORMAT_EMPTY = '';
     public const TYPE_VOLUME = 'volume';
     public const TYPE_CDROM = 'cdrom';
-    public const TYPE_FILE = 'file';
-    public const TYPE_BLOCK = 'block';
     public const TYPE_RBD = 'rbd';
 
     /**
@@ -376,8 +374,6 @@ class DiskInput implements ModelInterface, ArrayAccess, \JsonSerializable
         return [
             self::TYPE_VOLUME,
             self::TYPE_CDROM,
-            self::TYPE_FILE,
-            self::TYPE_BLOCK,
             self::TYPE_RBD,
         ];
     }
@@ -570,7 +566,7 @@ class DiskInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets format
      *
-     * @param string|null $format The image format of a file or block disk: qcow2 or raw. Empty, or any other value, is read as raw.
+     * @param string|null $format Not used: it was the image format of a file or block disk, which a request can no longer add, and it is not stored.
      *
      * @return self
      */
@@ -607,7 +603,7 @@ class DiskInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets id
      *
-     * @param string|null $id The platform's id of an existing disk. Leave it out when creating.
+     * @param string|null $id The platform's id of a disk the VM has, its disk record's id. A reconfigure keeps that disk, and refuses (422) an id that is none of the VM's disks, one sent twice, or one sent with another serial than its disk's: a kept disk keeps its serial, so to give a disk another one, remove it and add a new disk. Leave it out when creating and for a disk a reconfigure adds, a disk taken over (volume_id) among them.
      *
      * @return self
      */
@@ -830,7 +826,7 @@ class DiskInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets serial
      *
-     * @param string|null $serial Names the disk within its VM, and is how a reconfigure tells which disk is which. It must be unique in the VM.
+     * @param string|null $serial Names the disk within its VM. It must be unique in the VM: a create with two disks sharing one, or a disk a reconfigure adds under one another disk of the request has, is refused (422). A reconfigure keeps a disk sent without an id by its serial: of the VM's disks no id names, the first with that serial, so disks sharing one, from before serials were unique, pair in their order.
      *
      * @return self
      */
@@ -884,7 +880,7 @@ class DiskInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets source
      *
-     * @param string|null $source What the disk opens, by type: /usr/share/uru/media/uru-tools.iso with no datastore_id for a cdrom holding the Uru Tools disc with the Windows VirtIO drivers (/usr/share/uru/media/virtio-win.iso, their older path, is still accepted), the absolute path of a file or block disk on the node, or the image of an rbd disk. Empty for a volume and for a cdrom holding an ISO image. A cdrom that already holds a datastore's ISO file keeps its path here, relative to the datastore.
+     * @param string|null $source What the disk opens, by type: /usr/share/uru/media/uru-tools.iso with no datastore_id for a cdrom holding the Uru Tools disc with the Windows VirtIO drivers (/usr/share/uru/media/virtio-win.iso, their older path, is still accepted), or the image of an rbd disk. Empty for a volume and for a cdrom holding an ISO image. A cdrom that already holds a datastore's ISO file keeps its path here, relative to the datastore, and a file or block disk a VM already has its absolute path on the node.
      *
      * @return self
      */
@@ -943,7 +939,7 @@ class DiskInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets type
      *
-     * @param string|null $type What the disk is: volume, cdrom, file, block or rbd. It decides which of the other fields apply.
+     * @param string|null $type What the disk is: volume, cdrom or rbd. It decides which of the other fields apply. A file or block disk a VM already has is sent back as it is on a reconfigure.
      *
      * @return self
      */
@@ -980,7 +976,7 @@ class DiskInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets volume_id
      *
-     * @param string|null $volume_id Takes over a disk no VM uses on datastore_id (as GET /datastores/{id}/volumes lists it), a disk made before any VM or one a deleted VM left, instead of creating one: the disk keeps its id, its size and what it holds. Only a volume disk takes one over, on create or as a disk a reconfigure adds, and only one with no snapshots. size_gb may be left out. A disk on a Directory datastore is on one node, which the VM is created on, and a reconfigure takes it over only for a VM on that node. Needs datastore.allocate on the datastore.
+     * @param string|null $volume_id Takes over a disk no VM uses on datastore_id (as GET /datastores/{id}/volumes lists it), a disk made before any VM or one a deleted VM left, instead of creating one: the disk keeps its id, its size and what it holds. Only a volume disk takes one over, on create or as a disk a reconfigure adds, so one sent with an id is refused (422), and only one with no snapshots. size_gb may be left out. A disk on a Directory datastore is on one node, which the VM is created on, and a reconfigure takes it over only for a VM on that node. Needs datastore.allocate on the datastore.
      *
      * @return self
      */

@@ -524,7 +524,7 @@ class IfaceInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets port_id
      *
-     * @param string|null $port_id The UUID of the network port the NIC uses (see the network's ports). Leave it out when creating: it is allocated from network_id. Send it back unchanged on a reconfigure to keep the NIC's port.
+     * @param string|null $port_id The UUID of the network port the NIC uses (see the network's ports). Leave it out when creating: it is allocated from network_id. Send it back unchanged on a reconfigure to keep the NIC's port. A port the VM does not have needs network_id beside it, naming its network (422 without).
      *
      * @return self
      */
